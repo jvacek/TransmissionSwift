@@ -55,9 +55,9 @@ test-app: _kill-stale
 # Alias for the full local test pass: packages + app.
 test: test-packages test-app
 
-# Run only the daemon-free snapshot UI tests (no credentials, no daemon).
+# Run only the daemon-free snapshot UI tests (no credentials, no daemon; the E2E test skips itself).
 test-snapshot: _kill-stale
-    set -o pipefail; xcodebuild -project {{ project }} -scheme {{ scheme }} -destination 'platform=macOS' test -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotMainWindow -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotTorrentMenuAndCopyShortcut -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotCopyAndViewCommands -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotTypeSelectJumpsToTorrent -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotFilesTabListsEveryFile -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotFilesTabTakesKeyboardFocus -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotTableClearsToolbarAndStatusBar -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotToolbarLabels -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotPeersTableFitsInspector -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotFilesTabSortMenu -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests/testSnapshotHeaderFlipsSortOnEveryFastClick | (command -v xcbeautify >/dev/null && xcbeautify || cat)
+    set -o pipefail; xcodebuild -project {{ project }} -scheme {{ scheme }} -destination 'platform=macOS' test -only-testing:TransmissionSwiftUITests/TransmissionSwiftUITests | (command -v xcbeautify >/dev/null && xcbeautify || cat)
 
 # Start the local dev daemon (needs `brew install transmission-cli`).
 daemon:
