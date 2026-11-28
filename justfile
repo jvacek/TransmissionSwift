@@ -88,6 +88,44 @@ serve:
     uv run --no-project scripts/build_site.py
     python3 -m http.server 4000 --directory build/site
 
+# Release the version at the top of CHANGELOG.md: gate on a clean, green main, then dispatch the release pipeline.
+release:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fail() { echo "error: $*" >&2; exit 1; }
+
+    [ -z "$(git status --porcelain)" ] || fail "commit or stash your changes first"
+    [ "$(git branch --show-current)" = main ] || fail "release from main"
+    git fetch --quiet origin main
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || fail "main is not in sync with origin/main"
+
+    version=$(grep -m1 -E '^## ' CHANGELOG.md | cut -d' ' -f2)
+    echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' \
+        || fail "the first '## ' heading in CHANGELOG.md must be '## X.Y.Z', not '## $version'"
+    if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+        fail "v$version is already tagged — bump the CHANGELOG heading, or re-run the failed release from the Actions tab"
+    fi
+
+    # The pipeline publishes whatever commit main points at, so it must be the
+    # commit CI passed on.
+    notes=$(awk -v v="$version" '/^## / { p = ($2 == v); next } p' CHANGELOG.md)
+    grep -q '^- ' <<< "$notes" || fail "the $version section in CHANGELOG.md has no entries"
+
+    sha=$(git rev-parse HEAD)
+    conclusion=$(gh run list --workflow ci.yml --commit "$sha" --limit 1 --json conclusion -q '.[0].conclusion')
+    [ "$conclusion" = success ] \
+        || fail "CI for $(git rev-parse --short "$sha") is not green ($conclusion) — wait for it, then run this again"
+
+    echo "Release notes for $version:"
+    echo "$notes"
+    echo
+    read -rp "Dispatch the release for $version? [y/N] " answer
+    [ "$answer" = y ] || fail "cancelled"
+
+    gh workflow run release.yml -f version="$version"
+    echo "Dispatched. If it stops part-way, use 'Re-run failed jobs' on that run:"
+    echo "a fresh dispatch fails once the GitHub release exists."
+
 # Fast verification: formatting + package tests.
 check: lint test-packages
 
