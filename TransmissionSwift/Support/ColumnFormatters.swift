@@ -6,61 +6,71 @@ import Foundation
 import TransmissionCore
 
 nonisolated enum ColumnFormatters {
-    static func humanizedSize(_ bytes: Int64) -> String {
-        let units = ["B", "KB", "MB", "GB", "TB", "PB"]
-        var value = Double(bytes)
-        var unitIndex = 0
-        while value >= 1024 && unitIndex < units.count - 1 {
-            value /= 1024
-            unitIndex += 1
-        }
-        if unitIndex == 0 {
-            return "\(Int(value)) \(units[unitIndex])"
-        }
-        return String(format: "%.1f %@", value, units[unitIndex])
+    private static func byteCountStyle(_ locale: Locale) -> ByteCountFormatStyle {
+        ByteCountFormatStyle(style: .binary, spellsOutZero: false, locale: locale)
     }
 
-    static func humanizedSpeed(_ bytesPerSecond: Int64) -> String {
+    static func humanizedSize(_ bytes: Int64, locale: Locale = .autoupdatingCurrent) -> String {
+        byteCountStyle(locale).format(bytes)
+    }
+
+    static func humanizedSpeed(_ bytesPerSecond: Int64, locale: Locale = .autoupdatingCurrent) -> String {
         if bytesPerSecond == 0 { return "\u{2014}" }
-        let units = ["B/s", "KB/s", "MB/s", "GB/s"]
-        var value = Double(bytesPerSecond)
-        var unitIndex = 0
-        while value >= 1024 && unitIndex < units.count - 1 {
-            value /= 1024
-            unitIndex += 1
-        }
-        return String(format: "%.1f %@", value, units[unitIndex])
+        let size = humanizedSize(bytesPerSecond, locale: locale)
+        return String(
+            localized: "\(size)/s", locale: locale, comment: "Transfer speed; the placeholder is a size such as 2.2 MB")
     }
 
-    /// Splits `humanizedSpeed` into its numeric and unit parts ("2.3", "MB/s")
+    /// Splits `humanizedSpeed` into its numeric and unit parts ("2.2", "MB/s")
     /// for the native two-part speed cell. The raw string is still used for the
     /// accessibility label.
-    static func speedParts(_ bytesPerSecond: Int64) -> (value: String, unit: String) {
-        let text = humanizedSpeed(bytesPerSecond)
-        guard let spaceIndex = text.firstIndex(of: " ") else { return (text, "") }
-        return (
-            String(text[..<spaceIndex]),
-            String(text[text.index(after: spaceIndex)...])
+    static func speedParts(_ bytesPerSecond: Int64, locale: Locale = .autoupdatingCurrent) -> (
+        value: String, unit: String
+    ) {
+        if bytesPerSecond == 0 { return ("\u{2014}", "") }
+        // The formatter's attributed runs mark number and unit, so the split
+        // holds for any separator or unit-first order.
+        let attributed = byteCountStyle(locale).attributed.format(bytesPerSecond)
+        var value = ""
+        var unit = ""
+        for run in attributed.runs {
+            let text = String(attributed[run.range].characters)
+            switch run.byteCount {
+            case .value?, .spelledOutValue?: value += text
+            case .unit?: unit += text
+            default: break
+            }
+        }
+        return (value, String(localized: "\(unit)/s", locale: locale, comment: "Transfer speed unit, such as MB/s"))
+    }
+
+    /// Two units, truncated, with zero units kept ("3d 0h") to match the
+    /// fixed-granularity text the columns had before.
+    private static func formatDuration(
+        _ duration: Duration, allowedUnits: Set<Duration.UnitsFormatStyle.Unit>, locale: Locale
+    ) -> String {
+        // Showing zero units would render a zero duration as "0d 0h 0m 0s".
+        let units: Set<Duration.UnitsFormatStyle.Unit> = duration < .seconds(1) ? [.seconds] : allowedUnits
+        let style = Duration.UnitsFormatStyle(
+            allowedUnits: units,
+            width: .narrow,
+            maximumUnitCount: 2,
+            zeroValueUnits: .show(length: 1),
+            fractionalPart: .hide(rounded: .towardZero)
         )
+        .locale(locale)
+        return duration.formatted(style)
     }
 
     /// Renders a total active-time span ("3d 4h", "12m 30s") for stats displays.
-    static func humanizedDuration(_ totalSeconds: Int64) -> String {
-        let days = totalSeconds / 86400
-        let hours = (totalSeconds % 86400) / 3600
-        let minutes = (totalSeconds % 3600) / 60
-        let seconds = totalSeconds % 60
-        if days > 0 {
-            return "\(days)d \(hours)h"
-        } else if hours > 0 {
-            return "\(hours)h \(minutes)m"
-        } else if minutes > 0 {
-            return "\(minutes)m \(seconds)s"
-        }
-        return "\(seconds)s"
+    static func humanizedDuration(_ totalSeconds: Int64, locale: Locale = .autoupdatingCurrent) -> String {
+        formatDuration(
+            .seconds(max(totalSeconds, 0)), allowedUnits: [.days, .hours, .minutes, .seconds], locale: locale)
     }
 
-    static func humanizedETA(_ eta: TimeInterval?, status: TorrentStatus) -> String {
+    static func humanizedETA(
+        _ eta: TimeInterval?, status: TorrentStatus, locale: Locale = .autoupdatingCurrent
+    ) -> String {
         guard let eta, eta.isFinite else {
             switch status {
             case .seeding, .completed: return "\u{221E}"
@@ -68,17 +78,7 @@ nonisolated enum ColumnFormatters {
             default: return "\u{2014}"
             }
         }
-        if eta <= 0 { return "0s" }
-        let hours = Int(eta) / 3600
-        let minutes = (Int(eta) % 3600) / 60
-        let seconds = Int(eta) % 60
-        if hours > 0 {
-            return "\(hours)h \(minutes)m"
-        } else if minutes > 0 {
-            return "\(minutes)m \(seconds)s"
-        } else {
-            return "\(seconds)s"
-        }
+        return formatDuration(.seconds(max(eta, 0)), allowedUnits: [.hours, .minutes, .seconds], locale: locale)
     }
 
     // A Sendable FormatStyle rather than a shared RelativeDateTimeFormatter: Swift 6
@@ -91,7 +91,7 @@ nonisolated enum ColumnFormatters {
         let now = Date.now
         // Seconds-level text changed on every poll, and a daemon clock slightly
         // ahead read "in 1 sec.".
-        guard now.timeIntervalSince(date) >= 60 else { return "Just now" }
+        guard now.timeIntervalSince(date) >= 60 else { return justNow }
         let minute = Int(now.timeIntervalSince1970 / 60)
         if minute != relativeDateCacheMinute {
             relativeDateCache.removeAll(keepingCapacity: true)
@@ -112,10 +112,14 @@ nonisolated enum ColumnFormatters {
 
     /// Under a minute (including small daemon clock skew) collapses to "Just now",
     /// so the text stays stable while `activityDate` moves on every poll.
-    static func lastActivity(_ date: Date?, now: Date = .now) -> String {
+    static func lastActivity(_ date: Date?, now: Date = .now, locale: Locale = .autoupdatingCurrent) -> String {
         guard let date else { return "\u{2014}" }
-        if now.timeIntervalSince(date) < 60 { return "Just now" }
-        return date.formatted(.relative(presentation: .named))
+        if now.timeIntervalSince(date) < 60 { return justNow }
+        return date.formatted(Date.RelativeFormatStyle(presentation: .named, locale: locale))
+    }
+
+    private static var justNow: String {
+        String(localized: "Just now", comment: "Relative time for an event less than a minute ago")
     }
 
     static func queuePosition(_ position: Int?) -> String {
@@ -125,13 +129,13 @@ nonisolated enum ColumnFormatters {
     /// Ratios are non-negative; zero (unknown / not started) renders as an em
     /// dash rather than a misleading "0.00". Negative values are treated the
     /// same way defensively.
-    static func ratio(_ value: Double) -> String {
+    static func ratio(_ value: Double, locale: Locale = .autoupdatingCurrent) -> String {
         guard value > 0 else { return "\u{2014}" }
-        return String(format: "%.2f", value)
+        return value.formatted(.number.precision(.fractionLength(2)).locale(locale))
     }
 
-    static func piecesText(have: Int, total: Int) -> String {
-        "\(have)/\(total)"
+    static func piecesText(have: Int, total: Int, locale: Locale = .autoupdatingCurrent) -> String {
+        "\(have.formatted(.number.locale(locale)))/\(total.formatted(.number.locale(locale)))"
     }
 
     static func truncatedPath(_ path: String, relativeTo base: String?) -> String {
