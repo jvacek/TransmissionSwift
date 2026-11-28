@@ -166,7 +166,8 @@ struct StatusBarView: View {
     }
 
     private func speedLabel(total: Int64, systemImage: String, color: Color, capKBps: Int?) -> some View {
-        HStack(spacing: 3) {
+        // The cap is caption-size; a centred stack would float it above the speed.
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
             Image(systemName: systemImage)
                 .foregroundStyle(color)
             Text(ColumnFormatters.humanizedSpeed(total))

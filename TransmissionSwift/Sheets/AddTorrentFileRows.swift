@@ -130,17 +130,21 @@ struct AddTorrentFileRow: View {
                 .foregroundStyle(isSelected ? Color.white : Color.secondary)
                 .frame(width: 16)
 
-            Text(name)
-                .font(.callout.monospaced())
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .foregroundStyle(fileTextColor)
+            // Name and size share a baseline; the checkbox and icon have none
+            // and stay centred in the outer row.
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(name)
+                    .font(.callout.monospaced())
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(fileTextColor)
 
-            Spacer(minLength: 8)
+                Spacer(minLength: 8)
 
-            Text(ColumnFormatters.humanizedSize(file.length))
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+                Text(ColumnFormatters.humanizedSize(file.length))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+            }
 
             FilePriorityPicker(
                 choice: Binding(
@@ -207,17 +211,19 @@ struct AddTorrentFolderRow: View {
                 .foregroundStyle(isSelected ? Color.white : Color.accentColor)
                 .frame(width: 16)
 
-            Text(name)
-                .font(.callout.weight(.medium))
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(name)
+                    .font(.callout.weight(.medium))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(isSelected ? Color.white : Color.primary)
 
-            Spacer(minLength: 8)
+                Spacer(minLength: 8)
 
-            Text(ColumnFormatters.humanizedSize(size))
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+                Text(ColumnFormatters.humanizedSize(size))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(isSelected ? Color.white.opacity(0.8) : Color.secondary)
+            }
 
             FilePriorityPicker(
                 choice: Binding(
