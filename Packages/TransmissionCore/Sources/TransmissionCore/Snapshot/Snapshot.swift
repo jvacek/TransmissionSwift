@@ -8,7 +8,7 @@ import TransmissionRPC
 /// Version of the snapshot envelope format. Bump on incompatible changes.
 public let snapshotFormatVersion = 1
 
-public enum SnapshotError: Error, LocalizedError, Sendable, Equatable {
+public enum SnapshotError: Error, Sendable, Equatable {
     /// The backing service can't capture snapshots (mock / snapshot-replay mode).
     case captureUnsupported
     /// The redacted output still contains something identifying. `details` lists
@@ -22,37 +22,6 @@ public enum SnapshotError: Error, LocalizedError, Sendable, Equatable {
     case torrentNotFound(Torrent.ID)
     /// A mutation was attempted against a read-only snapshot replay.
     case replayReadOnly
-
-    public var errorDescription: String? {
-        switch self {
-        case .captureUnsupported:
-            return "Snapshot capture requires a live server connection."
-        case .leakDetected(let details):
-            let shown = details.prefix(5).joined(separator: "\n")
-            let more =
-                details.count > 5
-                ? "\n" + String(localized: "…and \(details.count - 5) more.")
-                : ""
-            let found = LocalizedText.inflected("^[\(details.count) value](inflect: true)")
-            return String(
-                localized: """
-                    The snapshot was not saved: the privacy check still found \
-                    \(found) that looked identifying after redaction. This is a bug \
-                    in the app's redaction, not a problem with your server. Please \
-                    report it with this message.
-                    \(shown)\(more)
-                    """)
-        case .malformed(let message):
-            return "Snapshot could not be built: \(message)"
-        case .unsupportedVersion(let version):
-            return
-                "Snapshot format version \(version) is not supported by this build (expected \(snapshotFormatVersion))."
-        case .torrentNotFound(let id):
-            return "Snapshot does not contain torrent \(id)."
-        case .replayReadOnly:
-            return "Snapshot replays are read-only, so actions are disabled."
-        }
-    }
 }
 
 /// Provenance metadata embedded in every snapshot file.

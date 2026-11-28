@@ -186,16 +186,28 @@ public protocol TorrentMutating: Sendable {
 public protocol TorrentService: TorrentReading, TorrentMutating {}
 
 /// A client-side `torrent-add` failure that did not come from the daemon.
-public enum TorrentAddError: LocalizedError, Equatable, Sendable {
+public enum TorrentAddError: Error, Equatable, Sendable {
     /// The chosen `.torrent` file is larger than `TorrentMetainfoReader.maximumSize`.
     case fileTooLarge
     /// There is no connected daemon to send the add to.
     case notConnected
+}
 
-    public var errorDescription: String? {
-        switch self {
-        case .fileTooLarge: return "That torrent file is too large to add."
-        case .notConnected: return "Connect to a server before adding a torrent."
-        }
+/// A service-level failure that isn't a transport error. Like every package
+/// error it carries no copy; the app supplies the message.
+public enum TorrentServiceError: Error, Equatable, Sendable {
+    /// A daemon feature this service needs to gate on the RPC version.
+    public enum Feature: Sendable {
+        case labels
+        case trackerEditing
     }
+
+    /// No daemon is connected.
+    case notConnected
+    /// `session-get` failed, so support for `feature` couldn't be checked.
+    case featureSupportUnknown(Feature)
+    /// The daemon's RPC version is too old for `feature`.
+    case featureUnsupported(Feature, rpcVersion: Int)
+    /// The daemon returned no torrent for the requested id.
+    case torrentNotFound(Torrent.ID)
 }

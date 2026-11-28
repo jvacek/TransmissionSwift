@@ -115,7 +115,7 @@ struct RPCSessionCacheWarmTests {
             rpcVersion: 17, altSpeedEnabled: false, sessionGetError: .serverError("offline"))
         let service = RPCTorrentService(client: stub, pollingInterval: { 60 })
 
-        await #expect(throws: TransmissionError.self) {
+        await #expect(throws: TorrentServiceError.featureSupportUnknown(.labels)) {
             try await service.add(
                 fileURL: nil, linkURL: "magnet:?xt=urn:btih:abc",
                 destination: "", labels: ["Linux"], priority: .normal, startWhenAdded: true, files: [])

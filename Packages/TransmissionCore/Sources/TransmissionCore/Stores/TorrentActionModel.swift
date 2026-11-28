@@ -247,13 +247,13 @@ public final class TorrentActionModel {
     }
 
     private func connected() throws(ActionError) -> any TorrentMutating {
-        guard let mutations else { throw .failed(message: "Not connected to a server.") }
+        guard let mutations else { throw .notConnected }
         return mutations
     }
 
     private func listed(_ id: Torrent.ID) throws(ActionError) -> Torrent {
         guard let torrent = list.torrents.first(where: { $0.id == id }) else {
-            throw .failed(message: "The torrent is no longer in the list.")
+            throw .torrentNotInList
         }
         return torrent
     }

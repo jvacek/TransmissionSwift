@@ -14,19 +14,6 @@ public enum ServerProfileLoadError: Error, Equatable, Sendable {
     case unreadableNotMoved(fileName: String)
 }
 
-extension ServerProfileLoadError: LocalizedError {
-    public var errorDescription: String? {
-        switch self {
-        case .quarantined(let backupName):
-            return
-                "Your server list couldn't be read. A copy was saved as \(backupName) in the app's data folder."
-        case .unreadableNotMoved(let fileName):
-            return
-                "Your server list couldn't be read, and \(fileName) couldn't be moved aside. Changes to servers won't be saved until you move it out of the app's data folder and relaunch."
-        }
-    }
-}
-
 /// Owns the list of server profiles, persisted as JSON. Analogous to a tiny
 /// repository over a config file — every mutation writes through to disk.
 @MainActor

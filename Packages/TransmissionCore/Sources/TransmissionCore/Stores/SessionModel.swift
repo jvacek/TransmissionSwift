@@ -111,7 +111,7 @@ public final class SessionModel {
     public func testPort() async {
         guard let reading else { return }
         guard let result = await reading.isPortOpen() else {
-            onError?(.failed(message: "The connected server couldn't report its port status."))
+            onError?(.portStatusUnavailable)
             return
         }
         portIsOpen = result

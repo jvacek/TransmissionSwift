@@ -34,6 +34,6 @@ public struct EmptyTorrentService: TorrentReading {
     public func isPortOpen() async -> Bool? { true }
 
     public func inspectorData(for id: Torrent.ID) async throws -> Torrent {
-        throw TransmissionError.serverError("No server connected")
+        throw TorrentServiceError.notConnected
     }
 }

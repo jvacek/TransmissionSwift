@@ -169,7 +169,7 @@ public actor URLSessionTransmissionClient: TransmissionClient {
         // Stale or missing session ID: adopt the one the daemon offers, retry once.
         if response.statusCode == 409 {
             guard let freshId = response.value(forHTTPHeaderField: Self.sessionIdHeader) else {
-                throw .serverError("409 Conflict without a \(Self.sessionIdHeader) header")
+                throw .invalidResponse(detail: "409 Conflict without a \(Self.sessionIdHeader) header")
             }
             logger.debug("409 handshake: adopted fresh session ID, retrying once")
             sessionId = freshId
@@ -251,7 +251,7 @@ public actor URLSessionTransmissionClient: TransmissionClient {
             logger.error(
                 "✗ \(self.rpcURL.absoluteString, privacy: .public): non-HTTP response \(type(of: response), privacy: .public)"
             )
-            throw .serverError("Received a non-HTTP response")
+            throw .invalidResponse(detail: "Received a non-HTTP response")
         }
         logger.debug(
             "← HTTP \(httpResponse.statusCode) (\(data.count) bytes) from \(self.rpcURL.absoluteString, privacy: .public)"

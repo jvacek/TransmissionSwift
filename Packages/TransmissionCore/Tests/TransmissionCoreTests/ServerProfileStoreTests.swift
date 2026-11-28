@@ -98,7 +98,6 @@ struct ServerProfileStoreTests {
         #expect(backups.count == 1)
         let backup = try #require(backups.first)
         #expect(store.loadError == .quarantined(backupName: backup))
-        #expect(store.loadError?.localizedDescription.contains(backup) == true)
 
         store.acknowledgeLoadError()
         #expect(store.loadError == nil)

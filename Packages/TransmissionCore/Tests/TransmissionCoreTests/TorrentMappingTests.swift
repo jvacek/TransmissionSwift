@@ -1224,7 +1224,7 @@ struct RPCSetLabelsTests {
         let stub = StubClient(rpcVersion: 16)
         let service = RPCTorrentService(client: stub, pollingInterval: { 60 })
 
-        await #expect(throws: TransmissionError.self) {
+        await #expect(throws: TorrentServiceError.featureUnsupported(.labels, rpcVersion: 16)) {
             try await service.setLabels([1], labels: ["A"])
         }
         #expect(await stub.setCallCount == 0)

@@ -286,8 +286,6 @@ struct URLSessionTransmissionClientTests {
             }
             #expect(status == 404)
             #expect(detail.contains("Wrong RPC path"))
-            #expect(error.localizedDescription.contains("404"))
-            #expect(!error.localizedDescription.contains("Wrong RPC path"))
         }
     }
 

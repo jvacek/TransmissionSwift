@@ -199,7 +199,7 @@ struct MainWindow: View {
                 Text(removeDialogMessage(for: pending))
             }
             .alert(
-                store.lastActionError?.title ?? "Action Failed",
+                Text(store.lastActionError?.title ?? "Action Failed"),
                 isPresented: Binding(
                     get: { store.lastActionError != nil },
                     set: { if !$0 { store.lastActionError = nil } }

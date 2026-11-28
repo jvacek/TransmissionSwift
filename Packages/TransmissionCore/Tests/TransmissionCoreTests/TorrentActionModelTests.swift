@@ -108,7 +108,11 @@ struct TorrentActionModelTests {
                 labels: [], priority: .normal, startWhenAdded: true)
         }
 
-        #expect(error?.localizedDescription == TorrentAddError.notConnected.localizedDescription)
+        guard case .underlying(let underlying) = error else {
+            Issue.record("Expected .underlying, got \(String(describing: error))")
+            return
+        }
+        #expect(underlying as? TorrentAddError == .notConnected)
     }
 
     @Test("reportingFailure sends a thrown error to onError")
@@ -122,6 +126,10 @@ struct TorrentActionModelTests {
             try await actions.renameTorrent(1, newName: "x")
         }
 
-        #expect(captured.withLock { $0?.localizedDescription } == "Not connected to a server.")
+        let error = captured.withLock { $0 }
+        guard case .notConnected = error else {
+            Issue.record("Expected .notConnected, got \(String(describing: error))")
+            return
+        }
     }
 }

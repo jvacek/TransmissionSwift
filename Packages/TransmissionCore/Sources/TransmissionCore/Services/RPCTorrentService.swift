@@ -352,14 +352,13 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
         guard let session = await sessionWarmingCache() else {
             logger.warning(
                 "setLabels skipped — session unknown (cannot verify rpc-version); ids=\(ids, privacy: .public)")
-            throw TransmissionError.serverError("Cannot verify whether the daemon supports labels (session-get failed)")
+            throw TorrentServiceError.featureSupportUnknown(.labels)
         }
         guard session.rpcVersion >= 17 else {
             logger.warning(
                 "setLabels skipped — daemon rpc-version \(session.rpcVersion) < 17 does not support labels; ids=\(ids, privacy: .public)"
             )
-            throw TransmissionError.serverError(
-                "This daemon (rpc-version \(session.rpcVersion)) does not support labels")
+            throw TorrentServiceError.featureUnsupported(.labels, rpcVersion: session.rpcVersion)
         }
         logger.debug("setLabels: ids=\(ids, privacy: .public) labels=\(labels, privacy: .public)")
         var args = TorrentSetArguments(ids: ids)
@@ -373,12 +372,10 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
         // Like labels, trackerList is rpc-version 17 (Transmission 4.0). An older
         // daemon would silently ignore the key, so fail loudly instead.
         guard let session = await sessionWarmingCache() else {
-            throw TransmissionError.serverError(
-                "Cannot verify whether the daemon supports editing trackers (session-get failed)")
+            throw TorrentServiceError.featureSupportUnknown(.trackerEditing)
         }
         guard session.rpcVersion >= 17 else {
-            throw TransmissionError.serverError(
-                "This daemon (rpc-version \(session.rpcVersion)) does not support editing trackers")
+            throw TorrentServiceError.featureUnsupported(.trackerEditing, rpcVersion: session.rpcVersion)
         }
         var args = TorrentSetArguments(ids: [id])
         args.trackerList = list
@@ -454,7 +451,7 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
         let fields = TorrentGetResponse.listFields + TorrentGetResponse.inspectorFields
         let resp = try await client.torrentGet(fields: fields, ids: .list([id]))
         guard let wire = resp.torrents.first else {
-            throw TransmissionError.serverError("No torrent returned for id \(id)")
+            throw TorrentServiceError.torrentNotFound(id)
         }
         return Torrent(wire: wire)
     }
@@ -513,8 +510,7 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
             // fresh service (App Intents) can't silently drop the labels; if the
             // session can't be read we fail rather than add without them.
             guard let session = await sessionWarmingCache() else {
-                throw TransmissionError.serverError(
-                    "Cannot verify whether the daemon supports labels (session-get failed)")
+                throw TorrentServiceError.featureSupportUnknown(.labels)
             }
             wireLabels = session.rpcVersion >= 17 ? labels : nil
         } else {

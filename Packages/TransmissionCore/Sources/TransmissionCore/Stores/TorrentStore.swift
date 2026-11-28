@@ -7,28 +7,24 @@ import Observation
 import TransmissionRPC
 
 /// Surfaced to the UI when a user-initiated action fails. Identifiable so it
-/// can drive SwiftUI `.alert(item:)` directly.
+/// can drive SwiftUI `.alert(item:)` directly. The app supplies the title and
+/// message.
 public enum ActionError: Error, Identifiable, Sendable {
+    /// An app-side failure with its message already localised.
     case failed(message: String)
+    /// Any other thrown error; the app renders its `localizedDescription`.
+    case underlying(any Error)
+    /// No daemon is connected.
+    case notConnected
+    /// The torrent left the list before the action ran.
+    case torrentNotInList
+    /// The connected server couldn't report whether its peer port is open.
+    case portStatusUnavailable
     /// The torrent was already present on the daemon. The associated value is
     /// the torrent's name, for use in the alert message.
     case torrentDuplicate(name: String)
 
-    public var id: String { localizedDescription }
-
-    public var localizedDescription: String {
-        switch self {
-        case .failed(let message): return message
-        case .torrentDuplicate(let name): return "\u{201C}\(name)\u{201D} is already in your list."
-        }
-    }
-
-    public var title: String {
-        switch self {
-        case .failed: return "Action Failed"
-        case .torrentDuplicate: return "Already in List"
-        }
-    }
+    public var id: String { String(describing: self) }
 
     /// Map any thrown error to the alert to show.
     public static func from(_ error: any Error) -> ActionError {
@@ -36,7 +32,7 @@ public enum ActionError: Error, Identifiable, Sendable {
         if case .torrentDuplicate(let name) = error as? TransmissionError {
             return .torrentDuplicate(name: name)
         }
-        return .failed(message: error.localizedDescription)
+        return .underlying(error)
     }
 }
 

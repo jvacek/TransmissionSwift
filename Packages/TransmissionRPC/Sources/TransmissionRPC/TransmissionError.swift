@@ -4,6 +4,9 @@
 
 import Foundation
 
+/// Carries no user-facing copy. The app target supplies the localised
+/// message (see `ErrorDisplay.swift`); associated strings are daemon data or
+/// diagnostics, never sentences to show as they are.
 public enum TransmissionError: Error, Sendable, Equatable {
     /// HTTP 401 — wrong or missing Basic-auth credentials.
     case unauthorized
@@ -17,6 +20,9 @@ public enum TransmissionError: Error, Sendable, Equatable {
     /// Still 409 after adopting the fresh session ID. Usually transient, e.g.
     /// a daemon restarting between the two requests.
     case sessionConflict
+    /// The daemon broke the protocol, e.g. a 409 without a session ID or a
+    /// non-HTTP response. `detail` is a diagnostic for logs and bug reports.
+    case invalidResponse(detail: String)
     /// A non-success HTTP status. `body` is for logs and diagnostics; the
     /// localised message never includes it (proxies and login pages answer
     /// with HTML that is useless in a banner).
@@ -24,25 +30,4 @@ public enum TransmissionError: Error, Sendable, Equatable {
     /// `torrent-add` returned a `torrent-duplicate` result — the torrent is
     /// already present on the daemon. The associated value is the torrent name.
     case torrentDuplicate(name: String)
-}
-
-extension TransmissionError: LocalizedError {
-    public var errorDescription: String? {
-        switch self {
-        case .unauthorized:
-            return "The server rejected the username or password."
-        case .network(let urlError):
-            return urlError.localizedDescription
-        case .decoding(let detail):
-            return "Could not read the server's response: \(detail)"
-        case .serverError(let message):
-            return "The server reported an error: \(message)"
-        case .sessionConflict:
-            return "The server kept rejecting the session. It may be restarting."
-        case .http(let status, _):
-            return "The server returned HTTP \(status)."
-        case .torrentDuplicate(let name):
-            return "\u{201C}\(name)\u{201D} is already in your list."
-        }
-    }
 }
