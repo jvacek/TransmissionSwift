@@ -136,7 +136,7 @@ struct MainWindow: View {
         splitView
             .frame(minHeight: 600)
             .onAppear {
-                // "Start minimized": miniaturize once on launch. Done here (rather
+                // "Start minimised": miniaturise once on launch. Done here (rather
                 // than the app delegate) so it targets the actual main window.
                 if startMinimized, !didApplyStartMinimized {
                     didApplyStartMinimized = true

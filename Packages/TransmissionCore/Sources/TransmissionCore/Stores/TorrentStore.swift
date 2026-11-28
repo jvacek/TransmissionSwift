@@ -340,13 +340,13 @@ public final class TorrentStore {
         return (try? await service.inspectorData(for: torrent.id)) ?? torrent
     }
 
-    /// Capture an anonymized snapshot of the current daemon state and write it
+    /// Capture an anonymised snapshot of the current daemon state and write it
     /// to `url`. Runs the full pipeline: raw capture → scope (current filters
     /// + torrent limit) → deterministic redaction → leak check → write.
     /// Returns what was redacted and how many torrents made it in, for the
     /// capture-complete alert. `tagColors` (the local tag→colour assignments)
     /// is embedded so replay shows the same colours; it's dropped when the
-    /// capture anonymizes names, since fuzzed labels wouldn't match them.
+    /// capture anonymises names, since fuzzed labels wouldn't match them.
     public func captureSnapshot(
         to url: URL,
         options: SnapshotRedactionOptions = SnapshotRedactionOptions(),

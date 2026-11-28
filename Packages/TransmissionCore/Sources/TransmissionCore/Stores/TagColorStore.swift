@@ -8,7 +8,7 @@ import Observation
 /// Local, per-tag colour assignments (Finder-style tag colours). Persisted as a
 /// JSON `[String: TagColor]` blob in `UserDefaults` — a UI preference, exactly
 /// like `TablePreferences`. Keys are tag names as reported by the daemon,
-/// whitespace-normalized so " Media" and "Media" can't diverge.
+/// whitespace-normalised so " Media" and "Media" can't diverge.
 ///
 /// Colour is assigned by tag name, not by torrent, so the same tag keeps its
 /// colour across servers and across torrents. "No colour" is an absent entry.

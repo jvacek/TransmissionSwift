@@ -5,7 +5,7 @@
 import Foundation
 import TransmissionRPC
 
-/// Deterministically redacts a raw snapshot into an anonymized one.
+/// Deterministically redacts a raw snapshot into an anonymised one.
 ///
 /// Operates on the JSON tree produced by re-encoding the raw `SnapshotFile`,
 /// keying rules off JSON field names (suffix matching, case-insensitive) so the
@@ -218,7 +218,7 @@ public struct SnapshotRedactor {
     /// Rewrites an announce/scrape URL to `scheme://<fake-host>/announce`,
     /// dropping the query string (the classic passkey carrier) and any
     /// passkey-shaped path. Works for `http(s)` and `udp` trackers alike. When
-    /// tracker anonymization is off, the real host is kept but the query /
+    /// tracker anonymisation is off, the real host is kept but the query /
     /// passkey path is still stripped. Falls back to `fakeHost(for:)` for bare
     /// hostnames.
     private func rewriteTrackerURL(_ string: String) -> (String, Int) {
@@ -342,7 +342,7 @@ public struct SnapshotRedactor {
     }
 
     /// Fuzzes each path component while keeping the last component's extension
-    /// and the separator structure — truncation/wrapping behavior in the UI
+    /// and the separator structure — truncation/wrapping behaviour in the UI
     /// stays reproducible, but no real path survives.
     private func fuzzPath(_ string: String, preserveDigitClass: Bool = true) -> String {
         string.split(separator: "/", omittingEmptySubsequences: false)

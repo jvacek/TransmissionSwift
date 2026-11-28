@@ -4,7 +4,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-"""Check (or with --fix, add) the MPL-2.0 per-file license notice.
+"""Check (or with --fix, add) the MPL-2.0 per-file licence notice.
 
 MPL-2.0 is copyleft per file, so each source file carries its own notice
 (Exhibit A). The notice sits below a shebang or a swift-tools-version line,

@@ -638,7 +638,7 @@ final class TransmissionSwiftUITests: XCTestCase {
     }
 
     /// `#filePath`-derived path (repo checkout layout) with a bundled-resource
-    /// fallback. The filesystem-synchronized UITests group also copies JSON
+    /// fallback. The filesystem-synchronised UITests group also copies JSON
     /// into the test bundle's Resources, so both work regardless of checkout
     /// location.
     private func fixtureURL() -> URL? {

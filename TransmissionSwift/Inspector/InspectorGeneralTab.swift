@@ -107,7 +107,7 @@ struct InspectorGeneralTab: View {
         }
     }
 
-    /// Where the data lives and how it's organized — mutable, action-adjacent.
+    /// Where the data lives and how it's organised — mutable, action-adjacent.
     private var locationSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Location & Labels")

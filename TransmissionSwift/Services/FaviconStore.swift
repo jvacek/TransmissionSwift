@@ -67,7 +67,7 @@ final class FaviconStore {
             UserDefaults.standard.object(forKey: Self.key) == nil
             ? true
             : UserDefaults.standard.bool(forKey: Self.key)
-        logger.info("FaviconStore initialized (enabled: \(self.enabled))")
+        logger.info("FaviconStore initialised (enabled: \(self.enabled))")
     }
 
     func setEnabled(_ newValue: Bool) {

@@ -56,7 +56,7 @@ struct TorrentTableRepresentable: NSViewRepresentable {
         // most want to widen. Once columns exceed the clip width, the
         // horizontal scroller takes over.
         tableView.columnAutoresizingStyle = .firstColumnOnlyAutoresizingStyle
-        // Inset style + alternating colors: rounded selection highlight and the
+        // Inset style + alternating colours: rounded selection highlight and the
         // zebra striping the SwiftUI Table used to provide.
         tableView.style = .inset
         tableView.usesAlternatingRowBackgroundColors = true

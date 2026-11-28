@@ -29,7 +29,7 @@ public enum LabelFilter {
 }
 
 /// Return `folder` relative to `base`, or `folder` unchanged when it isn't
-/// nested under `base` or `base` is nil. Trailing slashes are normalized first.
+/// nested under `base` or `base` is nil. Trailing slashes are normalised first.
 public func relativeDownloadFolder(_ folder: String, relativeTo base: String?) -> String {
     let path = folder.normalizedDownloadPath
     guard let base, !base.isEmpty else { return path }
@@ -225,7 +225,7 @@ public struct FilterFacets: Sendable, Hashable {
             }
     }
 
-    /// Folder rollup: paths are normalized and made relative to the default
+    /// Folder rollup: paths are normalised and made relative to the default
     /// download directory, then sorted alphabetically (the empty relative path
     /// for torrents in the default directory sorts first).
     private static func folderEntries(_ folders: [String], relativeTo base: String?) -> [FacetEntry] {

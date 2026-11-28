@@ -45,7 +45,7 @@ public enum SnapshotLeakChecker {
     ) {
         if let dict = value as? [String: Any] {
             // Sorted for deterministic traversal (NSDictionary order is not
-            // stable across runs) — keeps leak reports and behavior stable.
+            // stable across runs) — keeps leak reports and behaviour stable.
             for childKey in dict.keys.sorted() {
                 walk(
                     dict[childKey]!, key: childKey, path: "\(path).\(childKey)",

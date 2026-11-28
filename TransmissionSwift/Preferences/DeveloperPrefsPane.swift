@@ -13,13 +13,13 @@ import TransmissionCore
 import UniformTypeIdentifiers
 
 /// Developer tooling, tucked away in Preferences. Currently just snapshot
-/// capture: dump the connected daemon's full state as an anonymized JSON file
+/// capture: dump the connected daemon's full state as an anonymised JSON file
 /// for bug reports / agent repros (see `doc/snapshot-replay.md`).
 struct DeveloperPrefsPane: View {
     @Environment(TorrentStore.self) private var torrentStore
     @Environment(TagColorStore.self) private var tagColors
 
-    // Per-capture options — defaults favor identifying-friendly, focused
+    // Per-capture options — defaults favour identifying-friendly, focused
     // captures; never persisted.
     @State private var includeNames = true
     @State private var anonymizeTrackers = true

@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check MPL license headers
+      - name: Check MPL licence headers
         run: python3 scripts/license_headers.py
 
       - name: Install prek

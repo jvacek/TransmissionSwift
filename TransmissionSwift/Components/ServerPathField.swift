@@ -60,7 +60,7 @@ nonisolated func resolveServerPath(_ input: String, relativeTo base: String?) ->
 /// Display string for a destination field: `existing` made relative to `base`
 /// when nested inside it, `""` when it *is* the base (empty resolves back to
 /// the base on submit) or when there is no existing path (new torrent).
-/// Anything outside the base stays absolute. Trailing slashes are normalized
+/// Anything outside the base stays absolute. Trailing slashes are normalised
 /// by `relativeDownloadFolder`.
 nonisolated func initialServerPath(existing: String?, relativeTo base: String?) -> String {
     guard let existing else { return "" }

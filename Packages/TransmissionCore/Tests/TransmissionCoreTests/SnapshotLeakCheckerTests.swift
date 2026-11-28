@@ -68,7 +68,7 @@ struct SnapshotLeakCheckerTests {
         expectClean("My Label", key: "labels", namesKept: true)
     }
 
-    @Test("real FQDN in a tracker host is a leak when trackers are anonymized")
+    @Test("real FQDN in a tracker host is a leak when trackers are anonymised")
     func realFQDNInHost() {
         expectLeak("tracker.example.org", key: "host")
     }
@@ -208,7 +208,7 @@ struct SnapshotLeakCheckerTests {
     func redactedFixturePasses() throws {
         let raw = SnapshotFixtures.rawSnapshot()
         let (tree, _) = try SnapshotRedactor().redact(raw)
-        // Default capture: names kept, trackers anonymized.
+        // Default capture: names kept, trackers anonymised.
         #expect(throws: Never.self) {
             try SnapshotLeakChecker.check(tree, namesKept: true, anonymizeTrackers: true)
         }

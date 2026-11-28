@@ -92,7 +92,7 @@ public struct SnapshotFile: Codable, Sendable {
     /// Local tag→colour assignments captured alongside the state, so replay
     /// shows the same colours. Optional: files captured before colour support
     /// (or captures with no colour assignments) simply omit it. Only embedded
-    /// when the capture keeps real names — an anonymized capture fuzzes labels,
+    /// when the capture keeps real names — an anonymised capture fuzzes labels,
     /// so the colour keys would reference labels that no longer exist.
     public var tagColors: [String: TagColor]?
 
@@ -115,7 +115,7 @@ public struct SnapshotFile: Codable, Sendable {
     }
 }
 
-/// Per-capture anonymization toggles.
+/// Per-capture anonymisation toggles.
 ///
 /// Names are **kept by default** — a snapshot is only useful for talking about
 /// a specific torrent if you can still tell them apart. Everything genuinely

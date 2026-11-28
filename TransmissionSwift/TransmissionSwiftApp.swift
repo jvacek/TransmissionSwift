@@ -258,7 +258,7 @@ struct TransmissionSwiftApp: App {
         .defaultPosition(.center)
 
         // A plain Window (not the Settings scene): on macOS 26 the Settings scene
-        // always renders an unremovable "<App name> Settings" centered title. A
+        // always renders an unremovable "<App name> Settings" centred title. A
         // regular window hosting PreferencesView's NavigationSplitView gets the
         // Xcode-Settings look — traffic lights inside the sidebar's glass card.
         // The title is blank: the detail column draws its own pane title in a

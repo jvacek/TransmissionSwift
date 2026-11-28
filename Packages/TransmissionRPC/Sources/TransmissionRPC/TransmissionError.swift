@@ -18,7 +18,7 @@ public enum TransmissionError: Error, Sendable, Equatable {
     /// a daemon restarting between the two requests.
     case sessionConflict
     /// A non-success HTTP status. `body` is for logs and diagnostics; the
-    /// localized message never includes it (proxies and login pages answer
+    /// localised message never includes it (proxies and login pages answer
     /// with HTML that is useless in a banner).
     case http(status: Int, body: String)
     /// `torrent-add` returned a `torrent-duplicate` result — the torrent is

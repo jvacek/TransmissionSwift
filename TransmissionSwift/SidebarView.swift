@@ -6,7 +6,7 @@ import SwiftUI
 import TransmissionCore
 
 /// Source-list sidebar — status filters, then dynamic tracker / folder / label
-/// rollups derived from the torrent set. The store normalizes selection to one
+/// rollups derived from the torrent set. The store normalises selection to one
 /// active row per section while allowing sections to combine.
 struct SidebarView: View {
     @Environment(TorrentStore.self) private var store

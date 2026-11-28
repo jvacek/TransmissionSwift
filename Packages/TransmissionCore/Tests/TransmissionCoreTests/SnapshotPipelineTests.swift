@@ -74,7 +74,7 @@ private final class StubSnapshotService: TorrentReading {
 
 @Suite("Snapshot pipeline — verifying the produced file")
 struct SnapshotPipelineTests {
-    @Test("the produced file is valid, anonymized, and maps to sensible torrents")
+    @Test("the produced file is valid, anonymised, and maps to sensible torrents")
     func fileRoundTrip() throws {
         let raw = SnapshotFixtures.rawSnapshot()
         let (data, summary) = try runPipeline(raw)
@@ -295,7 +295,7 @@ struct SnapshotPipelineTests {
         #expect(file.tagColors == colors)
     }
 
-    @Test("anonymized captures drop tag colours (fuzzed labels would not match)")
+    @Test("anonymised captures drop tag colours (fuzzed labels would not match)")
     @MainActor
     func anonymizedCaptureOmitsTagColors() async throws {
         let stub = StubSnapshotService(raw: SnapshotFixtures.rawSnapshot())

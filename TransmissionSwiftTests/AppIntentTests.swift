@@ -10,7 +10,7 @@ import TransmissionTestSupport
 @testable import TransmissionSwift
 
 /// Unit coverage for the App Intents surface: `AppEnvironment` resolution, the
-/// `Torrent` catalog/stats helpers, and each action's effect on a
+/// `Torrent` catalogue/stats helpers, and each action's effect on a
 /// `MockTorrentService`. Serialized because `AppEnvironment.register` sets a
 /// process-wide value.
 ///
@@ -144,7 +144,7 @@ struct AppIntentTests {
         }
     }
 
-    // MARK: - Torrent catalog + stats entity
+    // MARK: - Torrent catalogue + stats entity
 
     @Test func catalogEntitiesCarryServerID() async throws {
         let harness = try makeHarness()

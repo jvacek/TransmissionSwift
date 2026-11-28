@@ -122,7 +122,7 @@ struct SnapshotRedactorTests {
         #expect(torrent["labels"] as? [String] == ["My Label"])
     }
 
-    @Test("tracker anonymization off keeps hosts and sitenames, but passkeys are always stripped")
+    @Test("tracker anonymisation off keeps hosts and sitenames, but passkeys are always stripped")
     func trackersKeptWhenAnonymizationOff() throws {
         let raw = SnapshotFixtures.rawSnapshot()
         let (tree, summary) = try runRedactor(

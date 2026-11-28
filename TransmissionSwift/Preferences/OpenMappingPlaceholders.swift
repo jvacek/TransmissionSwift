@@ -5,7 +5,7 @@
 import SwiftUI
 import TransmissionCore
 
-/// The template placeholder catalog and preset templates, shared by the
+/// The template placeholder catalogue and preset templates, shared by the
 /// sheet's insert menu, its reference popover and its preset menu. Kept in
 /// one place so the two placeholder surfaces cannot drift apart.
 enum OpenMappingPlaceholders {
