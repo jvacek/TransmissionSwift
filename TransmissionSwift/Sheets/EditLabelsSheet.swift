@@ -108,7 +108,7 @@ struct EditLabelsSheet: View {
     }
 
     private var subtitle: String {
-        ids.count == 1 ? "1 torrent selected" : "\(ids.count) torrents selected"
+        LocalizedText.inflected("^[\(ids.count) torrent](inflect: true) selected")
     }
 
     private func apply() async {

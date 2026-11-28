@@ -113,7 +113,7 @@ struct StatusBarView: View {
             .popover(isPresented: $showServerStats, arrowEdge: .bottom) {
                 ServerStatsPopoverView()
             }
-            Text("\(store.list.torrents.count) torrents · \(activeCount) active")
+            Text("^[\(store.list.torrents.count) torrent](inflect: true) · \(activeCount) active")
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
                 .accessibilityIdentifier("statusBar.count")

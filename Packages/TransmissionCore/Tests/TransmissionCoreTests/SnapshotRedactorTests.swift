@@ -363,7 +363,7 @@ struct SnapshotRedactorTests {
         #expect(source["redacted"] as? Bool == true)
         #expect(source["daemonVersion"] as? String == "4.1.2 (f234716f3e)")
         #expect(tree["redactions"] is [String: Any])
-        #expect(summary.summaryText.contains("tracker URL"))
+        #expect(summary.summaryText.contains("tracker link"))
     }
 
     @Test("redaction is deterministic — same input, identical output")

@@ -284,8 +284,9 @@ private struct TrackerCard<Actions: View>: View {
     }
 
     private var statsLine: String {
-        "\(tracker.seedCount) seeds · \(tracker.leechCount) leechers"
-            + " · \(tracker.downloadCount.formatted()) downloads"
+        LocalizedText.inflected(
+            "^[\(tracker.seedCount) seed](inflect: true) · ^[\(tracker.leechCount) leecher](inflect: true) · ^[\(tracker.downloadCount) download](inflect: true)"
+        )
     }
 }
 

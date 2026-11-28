@@ -63,9 +63,12 @@ struct SetTorrentSpeedLimitsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
 
-        return .result(
-            dialog:
-                "Updated speed limits for \(targets.count) torrent\(targets.count == 1 ? "" : "s") on \(profile.label)."
-        )
+        // shortcut: English one/other only; a String Catalog plural variant
+        // replaces this pair when translations start.
+        let dialog: IntentDialog =
+            targets.count == 1
+            ? "Updated speed limits for 1 torrent on \(profile.label)."
+            : "Updated speed limits for \(targets.count) torrents on \(profile.label)."
+        return .result(dialog: dialog)
     }
 }

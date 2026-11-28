@@ -195,7 +195,7 @@ struct AddTorrentFilesSection: View {
     /// selected, so the checkbox and priority are the primary per-file controls.
     private var fileBulkActions: some View {
         HStack(spacing: 8) {
-            Text("\(selectedTargetFileIndices.count) files selected")
+            Text("^[\(selectedTargetFileIndices.count) file](inflect: true) selected")
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             Spacer()
@@ -322,7 +322,7 @@ struct AddTorrentFilesSection: View {
 
     private var selectionSummary: String {
         let size = ColumnFormatters.humanizedSize(wantedFiles.reduce(0) { $0 + $1.length })
-        return "\(wantedFiles.count) of \(addFiles.count) files, \(size)"
+        return String(localized: "Files: \(wantedFiles.count) of \(addFiles.count), \(size)")
     }
 
     private func setAllWanted(_ wanted: Bool) {

@@ -31,10 +31,11 @@ struct RemoveTorrentsIntent: AppIntent {
             server: server, torrents: torrents)
 
         let delete = deleteData ?? false
-        let message =
-            "Remove \(targets.count) torrent\(targets.count == 1 ? "" : "s") from \(profile.label)"
-            + (delete ? " and delete their data?" : "?")
-        try await requestConfirmation(dialog: "\(message)")
+        let message: IntentDialog =
+            delete
+            ? "Remove these torrents from \(profile.label) and delete their downloaded data?"
+            : "Remove these torrents from \(profile.label)?"
+        try await requestConfirmation(dialog: message)
 
         do {
             try await mutations.remove(targets.map(\.id), deleteLocalData: delete)
@@ -44,8 +45,12 @@ struct RemoveTorrentsIntent: AppIntent {
         await SpotlightIndexer.deleteTorrents(
             ids: targets.map { "\(profile.id.uuidString)/\($0.id)" },
             serverID: profile.id.uuidString)
-        return .result(
-            dialog:
-                "Removed \(targets.count) torrent\(targets.count == 1 ? "" : "s") from \(profile.label).")
+        // shortcut: English one/other only; a String Catalog plural variant
+        // replaces this pair when translations start.
+        let dialog: IntentDialog =
+            targets.count == 1
+            ? "Removed 1 torrent from \(profile.label)."
+            : "Removed \(targets.count) torrents from \(profile.label)."
+        return .result(dialog: dialog)
     }
 }

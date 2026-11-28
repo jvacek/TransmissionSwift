@@ -158,7 +158,7 @@ struct GeneralPrefsPane: View {
                 .monospacedDigit()
                 .frame(width: 60)
                 .accessibilityLabel(title)
-            Text(value.wrappedValue == 1 ? "second" : "seconds")
+            Text("^[\(Int(value.wrappedValue)) second](inflect: true)")
                 .foregroundStyle(.secondary)
                 .frame(width: 56, alignment: .leading)
         }

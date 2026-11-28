@@ -30,14 +30,18 @@ public enum SnapshotError: Error, LocalizedError, Sendable, Equatable {
         case .leakDetected(let details):
             let shown = details.prefix(5).joined(separator: "\n")
             let more =
-                details.count > 5 ? "\n…and \(details.count - 5) more." : ""
-            return """
-                The snapshot was not saved: the privacy check still found \
-                \(details.count) value\(details.count == 1 ? "" : "s") that looked \
-                identifying after redaction. This is a bug in the app's redaction, \
-                not a problem with your server. Please report it with this message.
-                \(shown)\(more)
-                """
+                details.count > 5
+                ? "\n" + String(localized: "…and \(details.count - 5) more.")
+                : ""
+            let found = LocalizedText.inflected("^[\(details.count) value](inflect: true)")
+            return String(
+                localized: """
+                    The snapshot was not saved: the privacy check still found \
+                    \(found) that looked identifying after redaction. This is a bug \
+                    in the app's redaction, not a problem with your server. Please \
+                    report it with this message.
+                    \(shown)\(more)
+                    """)
         case .malformed(let message):
             return "Snapshot could not be built: \(message)"
         case .unsupportedVersion(let version):
@@ -242,15 +246,26 @@ public struct SnapshotRedactionSummary: Codable, Sendable, Equatable {
     /// One-line summary for the capture-complete alert.
     public var summaryText: String {
         var parts: [String] = []
-        if trackerURLs > 0 { parts.append("\(trackerURLs) tracker URL\(trackerURLs == 1 ? "" : "s")") }
-        if passkeysStripped > 0 { parts.append("\(passkeysStripped) passkey\(passkeysStripped == 1 ? "" : "s")") }
-        if peerIPs > 0 { parts.append("\(peerIPs) peer IP\(peerIPs == 1 ? "" : "s")") }
-        if names > 0 { parts.append("\(names) name\(names == 1 ? "" : "s")") }
-        if hashes > 0 { parts.append("\(hashes) hash\(hashes == 1 ? "" : "es")") }
-        if paths > 0 { parts.append("\(paths) path\(paths == 1 ? "" : "s")") }
-        if freeTextFields > 0 { parts.append("\(freeTextFields) message\(freeTextFields == 1 ? "" : "s")") }
-        let joined = parts.isEmpty ? "nothing" : parts.joined(separator: ", ")
-        let timeNote = timestampsShifted ? " timestamps shifted" : ""
-        return "Redacted \(joined)\(timeNote)."
+        if trackerURLs > 0 {
+            parts.append(LocalizedText.inflected("^[\(trackerURLs) tracker link](inflect: true)"))
+        }
+        if passkeysStripped > 0 {
+            parts.append(LocalizedText.inflected("^[\(passkeysStripped) passkey](inflect: true)"))
+        }
+        if peerIPs > 0 {
+            parts.append(LocalizedText.inflected("^[\(peerIPs) peer address](inflect: true)"))
+        }
+        if names > 0 { parts.append(LocalizedText.inflected("^[\(names) name](inflect: true)")) }
+        if hashes > 0 { parts.append(LocalizedText.inflected("^[\(hashes) hash](inflect: true)")) }
+        if paths > 0 { parts.append(LocalizedText.inflected("^[\(paths) path](inflect: true)")) }
+        if freeTextFields > 0 {
+            parts.append(LocalizedText.inflected("^[\(freeTextFields) message](inflect: true)"))
+        }
+        let joined =
+            parts.isEmpty
+            ? String(localized: "nothing")
+            : ListFormatter.localizedString(byJoining: parts)
+        let timeNote = timestampsShifted ? String(localized: " timestamps shifted") : ""
+        return String(localized: "Redacted \(joined)\(timeNote).")
     }
 }

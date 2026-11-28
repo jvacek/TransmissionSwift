@@ -69,7 +69,7 @@ struct InspectorFilesTab: View {
     /// direction to that key's natural one (largest and most complete first).
     private var headerRow: some View {
         HStack {
-            Text(torrent.files.count == 1 ? "1 file" : "\(torrent.files.count) files")
+            Text("^[\(torrent.files.count) file](inflect: true)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

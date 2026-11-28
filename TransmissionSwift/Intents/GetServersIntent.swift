@@ -21,10 +21,13 @@ struct GetServersIntent: AppIntent {
         let profiles = environment.profiles().profiles
         let servers = profiles.map(ServerEntity.init(profile:))
         await SpotlightIndexer.indexServers(profiles)
-        let dialog =
-            servers.isEmpty
-            ? "No Transmission servers are configured."
-            : "\(servers.count) server\(servers.count == 1 ? "" : "s")."
-        return .result(value: servers, dialog: "\(dialog)")
+        // shortcut: English one/other only; a String Catalog plural variant
+        // replaces this pair when translations start.
+        guard !servers.isEmpty else {
+            return .result(value: servers, dialog: "No Transmission servers are configured.")
+        }
+        let dialog: IntentDialog =
+            servers.count == 1 ? "1 server." : "\(servers.count) servers."
+        return .result(value: servers, dialog: dialog)
     }
 }

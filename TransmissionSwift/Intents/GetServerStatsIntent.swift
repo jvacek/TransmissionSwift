@@ -37,10 +37,13 @@ struct ServerStatsEntity: TransientAppEntity {
     /// variable picker.
     var summary: String {
         let free = ColumnFormatters.humanizedSize(Int64(freeSpace.value))
-        let base =
-            "\(server): \(torrentCount) torrents · \(activeCount) active · "
-            + "\(pausedCount) paused · ↓ \(ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))) "
-            + "↑ \(ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))) · \(free) free"
+        let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
+        let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
+        let base = LocalizedText.inflected(
+            """
+            \(server): ^[\(torrentCount) torrent](inflect: true) · \(activeCount) active · \
+            \(pausedCount) paused · ↓ \(down) ↑ \(up) · \(free) free
+            """)
         return turtleModeActive ? base + " · turtle on" : base
     }
 

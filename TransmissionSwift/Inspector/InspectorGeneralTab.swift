@@ -193,13 +193,15 @@ struct InspectorGeneralTab: View {
 
     private var progressCaption: String {
         let downloaded = Int64(Double(torrent.size) * torrent.progress)
-        return "\(ColumnFormatters.humanizedSize(downloaded)) of \(ColumnFormatters.humanizedSize(torrent.size))"
-            + " · \(torrent.havePieces.formatted()) of \(torrent.pieces.formatted()) pieces"
+        return LocalizedText.inflected(
+            "\(ColumnFormatters.humanizedSize(downloaded)) of \(ColumnFormatters.humanizedSize(torrent.size)) · \(torrent.havePieces) of ^[\(torrent.pieces) piece](inflect: true)"
+        )
     }
 
     private var peersSummary: String {
-        "\(torrent.connectedPeerCount) connected of \(torrent.availablePeerCount)"
-            + " · \(torrent.seedCount) seeds"
+        LocalizedText.inflected(
+            "\(torrent.connectedPeerCount) connected of \(torrent.availablePeerCount) · ^[\(torrent.seedCount) seed](inflect: true)"
+        )
     }
 
     private var trackerRow: some View {
