@@ -50,6 +50,9 @@ public enum PreferenceKeys {
     public static let sidebarFoldersExpanded = "sidebar.section.expanded.folders"
     public static let sidebarLabelsExpanded = "sidebar.section.expanded.labels"
 
+    // Components
+    public static let serverPathHelpExpanded = "serverPathHelpExpanded"
+
     // Table / tags
     public static let tablePreferencesSort = "tablePreferencesSort"
     public static let tagColors = "tagColors"

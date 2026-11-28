@@ -91,23 +91,9 @@ struct SetLocationLogicTests {
         #expect(isSubmittableServerPath("/other/path", relativeTo: nil))
     }
 
-    // MARK: - serverPathClimbsAboveBase
-
-    @Test func climb_relative_inside_base_is_not_a_climb() {
-        #expect(!serverPathClimbsAboveBase("Movies", relativeTo: "/downloads"))
-        #expect(!serverPathClimbsAboveBase("Movies/../Music", relativeTo: "/downloads"))
-        #expect(!serverPathClimbsAboveBase("", relativeTo: "/downloads"))
-    }
-
-    @Test func climb_relative_escaping_base_is_a_climb() {
-        #expect(serverPathClimbsAboveBase("../Music", relativeTo: "/downloads"))
-        #expect(serverPathClimbsAboveBase("../../etc", relativeTo: "/downloads"))
-    }
-
-    @Test func climb_absolute_only_on_excess_dotdot() {
-        #expect(!serverPathClimbsAboveBase("/other/path", relativeTo: "/downloads"))
-        #expect(serverPathClimbsAboveBase("/../etc", relativeTo: "/downloads"))
-        #expect(serverPathClimbsAboveBase("/data/../../..", relativeTo: "/downloads"))
+    @Test func tilde_is_not_expanded() {
+        // The daemon takes paths as given; "~" is just a folder name to it.
+        #expect(resolveServerPath("~/Movies", relativeTo: "/downloads") == "/downloads/~/Movies")
     }
 
     // MARK: - serverPathIsNewFolder

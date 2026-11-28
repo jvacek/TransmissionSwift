@@ -8,8 +8,8 @@ import TransmissionCore
 /// Resolve a torrent location path as the daemon would:
 /// - leading `/`  -> absolute from the daemon's root;
 /// - otherwise    -> joined onto `base` (the daemon's default download dir);
-/// `.` and `..` are resolved lexically without touching the filesystem. `/`
-/// paths can't climb above root; relative paths can't climb above `base`.
+/// `.` and `..` are resolved lexically without touching the filesystem, and
+/// stop at root as they would in a shell.
 ///
 /// The result keeps a leading `/` whenever either the input or `base` is rooted,
 /// so a relative entry like `Movies` still yields a real full path
@@ -82,36 +82,6 @@ nonisolated func isSubmittableServerPath(_ input: String, relativeTo base: Strin
 /// mapping instead of each repeating it.
 nonisolated func serverPathSuggestions(from facets: FilterFacets) -> [String] {
     knownFolderSuggestions(facets.folders.map(\.name))
-}
-
-/// Whether a relative input escapes the default download directory (via `..`)
-/// or an absolute input tries to climb above the daemon's root (clamped to
-/// `/`). Absolute paths outside the base chosen explicitly (e.g.
-/// `/media/torrents`) are intentional, not climbs, so only excess `..` counts
-/// for them.
-nonisolated func serverPathClimbsAboveBase(_ input: String, relativeTo base: String?) -> Bool {
-    let trimmed = input.trimmingCharacters(in: .whitespaces)
-    if trimmed.isEmpty { return false }
-    if trimmed.hasPrefix("/") {
-        var depth = 0
-        for component in trimmed.split(separator: "/", omittingEmptySubsequences: false) {
-            let part = String(component)
-            if part.isEmpty || part == "." { continue }
-            if part == ".." {
-                if depth == 0 { return true }
-                depth -= 1
-            } else {
-                depth += 1
-            }
-        }
-        return false
-    }
-    guard let baseTrimmed = base?.trimmingCharacters(in: .whitespaces), !baseTrimmed.isEmpty
-    else { return false }
-    let baseNorm = baseTrimmed.normalizedDownloadPath
-    let resolved = resolveServerPath(trimmed, relativeTo: base)
-    if resolved.normalizedDownloadPath == baseNorm { return false }
-    return !resolved.hasPrefix(baseNorm + "/")
 }
 
 /// Whether a resolved target looks like a folder the daemon hasn't used yet:
@@ -195,73 +165,76 @@ struct ServerPathField: View {
         resolvedPathDisplay.replacingOccurrences(of: "/", with: "/\u{200B}")
     }
 
-    private var climbsAboveBase: Bool {
-        serverPathClimbsAboveBase(path, relativeTo: defaultDirectory)
-    }
-
     private var isRootTarget: Bool { resolvedPath == "/" }
 
+    /// `~` is a shell feature; the daemon takes the path as given, and this app
+    /// can't know the home folder of the user the daemon runs as.
+    private var startsWithTilde: Bool { trimmedInput.hasPrefix("~") }
+
     private var isNewFolder: Bool {
-        !isEmptyInput && !climbsAboveBase && !isRootTarget
+        !isEmptyInput && !isRootTarget
             && serverPathIsNewFolder(
                 resolved: resolvedPath, relativeTo: defaultDirectory, folders: folders)
     }
 
+    /// Persisted so experienced users can collapse it once.
+    @AppStorage(PreferenceKeys.serverPathHelpExpanded) private var helpExpanded = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             field
-            Group {
-                if let base {
-                    Text("Relative to the default folder, \(base).")
-                } else {
-                    Text("The default folder is unknown, so enter a full path starting with /.")
+            if base != nil {
+                caption("Relative to the default download folder. Below is the fully expanded path:")
+            } else {
+                caption("The default download folder is unknown, so enter a full path starting with /.")
+            }
+            // Without a known default folder a relative entry has nothing to
+            // resolve against, so only a rooted path is a real full path.
+            if base != nil || trimmedInput.hasPrefix("/") {
+                Text(wrappedPathDisplay)
+                    .font(.caption.monospaced())
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if startsWithTilde {
+                warning(
+                    "~ isn't expanded on the server, so this creates a folder named “~”. Enter the full path instead.")
+            } else if isRootTarget {
+                warning("The filesystem root is an unusual location.")
+            } else if isNewFolder {
+                caption("New folder: the daemon needs it to exist and be writable.")
+            }
+            DisclosureGroup("More about paths", isExpanded: $helpExpanded) {
+                VStack(alignment: .leading, spacing: 2) {
+                    caption("Start with / for a full path from the server's root.")
+                    if let serverName, !serverName.isEmpty {
+                        caption("Paths are on \(serverName), not on this Mac.")
+                    } else {
+                        caption("Paths are on the server, not on this Mac.")
+                    }
+                    caption("~ isn't expanded, because the app can't know the server's home folder.")
                 }
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+        }
+    }
+
+    private func caption(_ text: LocalizedStringKey) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-            // Only a rooted path is a real full path; without a known default
-            // folder a relative entry has nothing to resolve against.
-            if base != nil || trimmedInput.hasPrefix("/") {
-                // Names the server so a remote path isn't mistaken for one on this Mac.
-                let fullPath = Text(wrappedPathDisplay).monospaced()
-                Group {
-                    if let serverName, !serverName.isEmpty {
-                        Text("Full path on \(serverName): \(fullPath)")
-                    } else {
-                        Text("Full path on the server: \(fullPath)")
-                    }
-                }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .textSelection(.enabled)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if climbsAboveBase {
-                Label(
-                    "“..” climbs above the default folder, so the path stops at \(wrappedPathDisplay)",
-                    systemImage: "exclamationmark.triangle"
-                )
-                .font(.caption)
-                .foregroundStyle(.orange)
-                .lineLimit(nil)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            if isRootTarget {
-                Label("The filesystem root is an unusual location.", systemImage: "exclamationmark.triangle")
-                    .font(.caption)
-                    .foregroundStyle(.orange)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            } else if isNewFolder {
-                Text("New folder: the daemon needs it to exist and be writable.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
+    }
+
+    private func warning(_ text: LocalizedStringKey) -> some View {
+        Label(text, systemImage: "exclamationmark.triangle")
+            .font(.caption)
+            .foregroundStyle(.orange)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// The input box, with the known-folders menu docked inside its trailing edge
