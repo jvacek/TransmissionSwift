@@ -33,8 +33,12 @@ enum CrashReporting {
     /// first launch. Presence of the key (not its value) is the signal.
     nonisolated static let consentKey = "crashReportingConsentAnswered"
     /// One-line privacy statement shared by the splash and the settings footer.
-    nonisolated static let privacySummary =
-        "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
+    nonisolated static var privacySummary: String {
+        String(
+            localized:
+                "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
+        )
+    }
 
     /// Whether this build was shipped with a DSN (see `Info.plist`). Without one
     /// there is nothing to report and no reason to ask.
