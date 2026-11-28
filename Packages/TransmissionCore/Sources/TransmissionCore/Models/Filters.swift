@@ -221,7 +221,9 @@ public struct FilterFacets: Sendable, Hashable {
         Dictionary(grouping: values, by: { $0 })
             .map { FacetEntry(name: $0.key, count: $0.value.count) }
             .sorted { lhs, rhs in
-                lhs.count != rhs.count ? lhs.count > rhs.count : lhs.name < rhs.name
+                lhs.count != rhs.count
+                    ? lhs.count > rhs.count
+                    : lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
             }
     }
 

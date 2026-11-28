@@ -20,7 +20,7 @@ struct TagsPrefsPane: View {
     private var tags: [String] {
         var names = Set(store.list.facets.labels.map(\.name))
         names.formUnion(tagColors.coloredLabels)
-        return names.sorted()
+        return names.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     var body: some View {

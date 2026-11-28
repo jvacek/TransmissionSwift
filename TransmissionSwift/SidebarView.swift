@@ -40,7 +40,7 @@ struct SidebarView: View {
             let isEmpty = host.isEmpty
             return !isIP && !isLocalhost && !isEmpty
         }
-        return Array(Set(filtered)).sorted()
+        return Array(Set(filtered)).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     var body: some View {

@@ -25,7 +25,8 @@ struct TagsInputField: View {
     @FocusState private var fieldFocused: Bool
 
     private var availableSuggestions: [String] {
-        suggestions.filter { !tags.contains($0) }.sorted()
+        suggestions.filter { !tags.contains($0) }
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     private var draftIsEmpty: Bool {

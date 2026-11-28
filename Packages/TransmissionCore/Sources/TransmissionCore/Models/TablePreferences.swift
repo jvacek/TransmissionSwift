@@ -49,7 +49,9 @@ public enum TableColumn: String, CaseIterable, Identifiable, Hashable, Sendable,
 extension TableColumn {
     public func comparator(order: SortOrder) -> KeyPathComparator<Torrent> {
         switch self {
-        case .name: return KeyPathComparator(\Torrent.name, order: order)
+        case .name:
+            return KeyPathComparator(
+                \Torrent.name, comparator: String.Comparator.localizedStandard, order: order)
         case .size: return KeyPathComparator(\Torrent.size, order: order)
         case .progress: return KeyPathComparator(\Torrent.progress, order: order)
         case .downloadSpeed: return KeyPathComparator(\Torrent.downloadSpeed, order: order)

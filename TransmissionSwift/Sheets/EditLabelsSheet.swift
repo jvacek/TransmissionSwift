@@ -69,7 +69,8 @@ struct EditLabelsSheet: View {
     /// Union of the selection's labels, shown as the starting point.
     nonisolated static func mergedLabels(_ torrents: [Torrent], ids: [Torrent.ID]) -> [String] {
         let wanted = Set(ids)
-        return Set(torrents.lazy.filter { wanted.contains($0.id) }.flatMap(\.labels)).sorted()
+        return Set(torrents.lazy.filter { wanted.contains($0.id) }.flatMap(\.labels))
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     nonisolated struct LabelUpdate: Equatable, Sendable {
