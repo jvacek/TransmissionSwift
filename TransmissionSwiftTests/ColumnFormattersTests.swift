@@ -59,12 +59,19 @@ struct ColumnFormattersTests {
     }
 
     /// The table repaints every visible cell each poll, so minutes-old dates are
-    /// memoised per minute; fresh ones keep counting seconds.
+    /// memoised per minute.
     @Test @MainActor func relativeDate_formatsOldAndFreshDates() {
         let old = Date.now.addingTimeInterval(-90 * 60)
         let first = ColumnFormatters.relativeDate(old)
         #expect(!first.isEmpty)
         #expect(ColumnFormatters.relativeDate(old) == first)
-        #expect(!ColumnFormatters.relativeDate(Date.now.addingTimeInterval(-5)).isEmpty)
+    }
+
+    /// Second-level text would change on every poll, so the cell stays put.
+    @Test @MainActor func relativeDate_underAMinuteIsJustNow() {
+        let now = Date.now
+        #expect(ColumnFormatters.relativeDate(now) == "Just now")
+        #expect(ColumnFormatters.relativeDate(now.addingTimeInterval(-5)) == "Just now")
+        #expect(ColumnFormatters.relativeDate(now.addingTimeInterval(2)) == "Just now")
     }
 }
