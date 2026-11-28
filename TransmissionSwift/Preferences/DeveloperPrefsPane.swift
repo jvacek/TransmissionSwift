@@ -49,7 +49,7 @@ struct DeveloperPrefsPane: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Snapshots", systemImage: "camera")
                     Text(
-                        "Snapshot the connected daemon's state into one JSON file for bug reports and automated repros. Torrent names are kept so you can refer to specific torrents. Tracker hosts, peer IPs, paths, and timestamps are scrubbed by default."
+                        "Saves the connected server's state as one JSON file for bug reports."
                     )
                     .foregroundStyle(.secondary)
                     .font(.callout)
@@ -82,7 +82,7 @@ struct DeveloperPrefsPane: View {
                 Text("Anonymisation")
             } footer: {
                 Text(
-                    "Torrent names and labels stay readable so you can point at a specific torrent. Tracker hosts, infohashes, and timestamps are replaced by default. Use the toggles above to keep the real values. Passkeys are always stripped."
+                    "Passkeys are always removed."
                 )
             }
             Section {
@@ -102,11 +102,9 @@ struct DeveloperPrefsPane: View {
                 .disabled(isCapturing || !isConnected)
                 .accessibilityIdentifier("captureSnapshotButton")
             } footer: {
-                Text(
-                    isConnected
-                        ? "Captures the currently connected server's state."
-                        : "Connect to a server first. Capture needs a live connection."
-                )
+                if !isConnected {
+                    Text("Connect to a server first. Capture needs a live connection.")
+                }
             }
         }
         .formStyle(.grouped)

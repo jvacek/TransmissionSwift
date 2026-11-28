@@ -38,8 +38,6 @@ struct MappingsPrefsPane: View {
                     Label("Add Mapping…", systemImage: "plus")
                 }
                 .buttonStyle(.borderless)
-            } header: {
-                Text("File Mappings")
             }
         }
         .formStyle(.grouped)

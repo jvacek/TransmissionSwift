@@ -35,7 +35,7 @@ struct GeneralPrefsPane: View {
                 Text("Downloads")
             } footer: {
                 Text(
-                    "The Add Torrent dialog opens with this checked, and you can turn it off for a single add. Adds that skip the dialog, like drag & drop and “Open With”, always follow this setting. Magnet links have no file to delete."
+                    "Also applies to adds that skip the dialog, like drag and drop and “Open With”."
                 )
             }
             Section {
@@ -58,7 +58,7 @@ struct GeneralPrefsPane: View {
                 Text("Connection")
             } footer: {
                 Text(
-                    "The full list refreshes at the refresh interval. In between, changed torrents and the inspector refresh at the incremental interval, which never exceeds the refresh interval or 45 seconds. Values are whole seconds."
+                    "Changed torrents and the inspector refresh between full refreshes."
                 )
             }
             Section("Sidebar") {

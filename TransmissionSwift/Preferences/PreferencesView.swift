@@ -136,8 +136,10 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
     var help: String? {
         switch self {
         case .mappings:
-            return
-                "A mapping tells the app how a server's download folders are reachable from this Mac, so the torrent context menu can open them in another app. Each mapping lists the servers it applies to."
+            return String(
+                localized:
+                    "A mapping tells the app how a server's download folders are reachable from this Mac, so the torrent context menu can open them in another app."
+            )
         default:
             return nil
         }

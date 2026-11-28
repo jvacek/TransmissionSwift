@@ -23,22 +23,22 @@ struct TransfersPrefsPane: View {
                 } header: {
                     Text("Downloads")
                 } footer: {
-                    Text("A folder on the server's disk. New torrents go here unless you pick another destination.")
+                    Text("New torrents go here unless you pick another destination.")
                 }
 
                 Section {
-                    Toggle("Honour seeding ratio by default", isOn: boolBinding(\.seedRatioLimited))
+                    Toggle("Stop seeding at ratio", isOn: boolBinding(\.seedRatioLimited))
                     if store.session.effectiveSessionSettings.seedRatioLimited {
-                        LabeledContent("Stop at ratio") {
+                        LabeledContent("Ratio") {
                             plainCell(
                                 TextField(
                                     "", value: ratioBinding,
                                     format: .number.precision(.fractionLength(1))))
                         }
                     }
-                    Toggle("Honour idle seeding by default", isOn: boolBinding(\.idleSeedingLimitEnabled))
+                    Toggle("Stop seeding when idle", isOn: boolBinding(\.idleSeedingLimitEnabled))
                     if store.session.effectiveSessionSettings.idleSeedingLimitEnabled {
-                        LabeledContent("Stop after") {
+                        LabeledContent("Idle for") {
                             unitCell(
                                 TextField("", value: intBinding(\.idleSeedingLimitMinutes), format: .number),
                                 unit: "min")
