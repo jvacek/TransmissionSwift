@@ -76,6 +76,7 @@ struct TorrentTableRepresentable: NSViewRepresentable {
         // at its default on each launch.
         let coordinator = context.coordinator
         coordinator.tableView = tableView
+        coordinator.startDateRefresh()
         tableView.onCopy = { [weak coordinator] in coordinator?.copySelectedNames() ?? false }
         for spec in TorrentTableColumns.all {
             let column = coordinator.makeColumn(from: spec)
@@ -218,6 +219,19 @@ struct TorrentTableRepresentable: NSViewRepresentable {
             self.onInspectorRequest = onInspectorRequest
             self.mappings = mappings
             self.onOpenMapping = onOpenMapping
+        }
+
+        /// The date cells read "2 min. ago" from the row, so they age with no data
+        /// change to trigger a repaint. Repaint the visible rows once a minute, as
+        /// the inspector's `TimelineView` does; the loop ends with the coordinator.
+        func startDateRefresh() {
+            Task { [weak self] in
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(60))
+                    guard let self, let tableView = self.tableView else { return }
+                    self.reloadVisibleRows(in: tableView)
+                }
+            }
         }
 
         /// Single funnel for all row mutations. Selection is a separate concern
