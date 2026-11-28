@@ -161,22 +161,18 @@ struct ServerPathField: View {
     var torrentName: String? = nil
     var isDisabled: Bool = false
 
-    /// Whether the static path explainer is expanded. Persisted so experienced
-    /// users can collapse it once and stop seeing it; the resolved preview and
-    /// all warnings stay visible regardless.
-    @AppStorage(PreferenceKeys.serverPathHelpExpanded) private var helpExpanded = true
-
     private var trimmedInput: String {
         path.trimmingCharacters(in: .whitespaces)
     }
 
     private var isEmptyInput: Bool { trimmedInput.isEmpty }
 
-    private var baseKnown: Bool {
-        guard let base = defaultDirectory?.trimmingCharacters(in: .whitespaces) else {
-            return false
+    /// The default download folder, nil when the daemon hasn't reported one.
+    private var base: String? {
+        guard let base = defaultDirectory?.trimmingCharacters(in: .whitespaces), !base.isEmpty else {
+            return nil
         }
-        return !base.isEmpty
+        return base
     }
 
     private var resolvedPath: String {
@@ -199,26 +195,6 @@ struct ServerPathField: View {
         resolvedPathDisplay.replacingOccurrences(of: "/", with: "/\u{200B}")
     }
 
-    private var contractLines: [String] {
-        let base = defaultDirectory?.trimmingCharacters(in: .whitespaces)
-        if baseKnown, let base, !base.isEmpty {
-            return [
-                "Paths are on \(serverScope)'s disk, not on this Mac.",
-                "Paths without a leading / are relative to \(base).",
-                "A leading / starts from the server's root.",
-            ]
-        }
-        return [
-            "Paths are on \(serverScope)'s disk, not on this Mac.",
-            "The default folder is unknown, so use an absolute path.",
-        ]
-    }
-
-    private var serverScope: String {
-        if let serverName, !serverName.isEmpty { return serverName }
-        return "the server"
-    }
-
     private var climbsAboveBase: Bool {
         serverPathClimbsAboveBase(path, relativeTo: defaultDirectory)
     }
@@ -232,49 +208,36 @@ struct ServerPathField: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 3) {
             field
-            DisclosureGroup(isExpanded: $helpExpanded) {
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(contractLines, id: \.self) { line in
-                        Text(line)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(nil)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    if baseKnown {
-                        Text("Leave it empty to use the default folder itself.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    Text("The folder must already exist and be writable by the daemon.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(nil)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("Preview: \(wrappedPathDisplay)")
-                        .font(.caption.monospaced())
-                        .foregroundStyle(.secondary)
-                        .textSelection(.enabled)
-                        .lineLimit(nil)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            Group {
+                if let base {
+                    Text("Relative to the default folder, \(base).")
+                } else {
+                    Text("The default folder is unknown, so enter a full path starting with /.")
                 }
-            } label: {
-                Button {
-                    withAnimation { helpExpanded.toggle() }
-                } label: {
-                    Text("Learn more")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .contentShape(Rectangle())
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // Only a rooted path is a real full path; without a known default
+            // folder a relative entry has nothing to resolve against.
+            if base != nil || trimmedInput.hasPrefix("/") {
+                // Names the server so a remote path isn't mistaken for one on this Mac.
+                let fullPath = Text(wrappedPathDisplay).monospaced()
+                Group {
+                    if let serverName, !serverName.isEmpty {
+                        Text("Full path on \(serverName): \(fullPath)")
+                    } else {
+                        Text("Full path on the server: \(fullPath)")
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(helpExpanded ? "Hide path help" : "Learn more about paths")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             if climbsAboveBase {
                 Label(
@@ -313,7 +276,7 @@ struct ServerPathField: View {
                 knownFoldersMenu
             }
         }
-        .help("Paths start from the default download folder. Start with “/” for an absolute path.")
+        .help("Relative to the default download folder. Start with / for a full path.")
         .padding(.leading, 8)
         .padding(.trailing, 4)
         .padding(.vertical, 4)
