@@ -36,7 +36,7 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         // Host defaults to localhost and port to 9091; only credentials needed.
         let username = app.textFields["addServer.username"]
-        XCTAssertTrue(username.waitForExistence(timeout: 5))
+        XCTAssertTrue(username.waitUntilExists(timeout: 5))
         username.click()
         username.typeText("dev")
 
@@ -47,7 +47,7 @@ final class TransmissionSwiftUITests: XCTestCase {
         app.buttons["addServer.save"].click()
 
         let testButton = app.buttons["server.testConnection"]
-        XCTAssertTrue(testButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(testButton.waitUntilExists(timeout: 5))
         testButton.click()
 
         // SwiftUI surfaces the Label's text as the element's value, not its label.
@@ -56,7 +56,7 @@ final class TransmissionSwiftUITests: XCTestCase {
                 format: "label BEGINSWITH %@ OR value BEGINSWITH %@",
                 "Connected to Transmission", "Connected to Transmission")
         ).firstMatch
-        XCTAssertTrue(connected.waitForExistence(timeout: 10), "Expected the daemon version to render")
+        XCTAssertTrue(connected.waitUntilExists(timeout: 10), "Expected the daemon version to render")
     }
 
     /// Golden path: the torrents table (raw NSTableView since the
@@ -81,17 +81,17 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let table = app.tables["torrents.table"]
         XCTAssertTrue(
-            table.waitForExistence(timeout: 15),
+            table.waitUntilExists(timeout: 15),
             "Expected the torrents table to appear in the main window")
         XCTAssertTrue(
-            table.cells.firstMatch.waitForExistence(timeout: 10),
+            table.cells.firstMatch.waitUntilExists(timeout: 10),
             "Expected snapshot data to populate at least one table row")
 
         // Replay takes its server name from the file's `source.serverName`, so
         // test fixtures show a friendly title instead of "Snapshot: <file>".
         XCTAssertTrue(
             app.windows.matching(NSPredicate(format: "title == %@", "My remote server"))
-                .firstMatch.waitForExistence(timeout: 10),
+                .firstMatch.waitUntilExists(timeout: 10),
             "Expected the snapshot's server name in the window title")
 
         // The fixture's first torrent must have decoded through the wire mapping.
@@ -99,7 +99,7 @@ final class TransmissionSwiftUITests: XCTestCase {
             NSPredicate(format: "label CONTAINS %@", "Ubuntu 24.04.2 Desktop")
         ).firstMatch
         XCTAssertTrue(
-            firstRow.waitForExistence(timeout: 5),
+            firstRow.waitUntilExists(timeout: 5),
             "Expected a known fixture torrent name to render")
     }
 
@@ -125,50 +125,50 @@ final class TransmissionSwiftUITests: XCTestCase {
         let app = snapshotApp(fixture)
 
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
         let cell = table.cells.firstMatch
         XCTAssertTrue(
-            cell.waitForExistence(timeout: 10),
+            cell.waitUntilExists(timeout: 10),
             "Expected snapshot data to populate at least one table row")
 
         let menuBar = app.menuBars.firstMatch
         let torrentMenu = menuBar.menuBarItems["Torrent"]
-        XCTAssertTrue(torrentMenu.waitForExistence(timeout: 5), "Expected a Torrent menu")
+        XCTAssertTrue(torrentMenu.waitUntilExists(timeout: 5), "Expected a Torrent menu")
 
         // Read-only replay: mutating commands are present but disabled.
         torrentMenu.click()
         let resume = app.menuItems["Resume"]
-        XCTAssertTrue(resume.waitForExistence(timeout: 3))
+        XCTAssertTrue(resume.waitUntilExists(timeout: 3))
         XCTAssertFalse(resume.isEnabled)
         XCTAssertFalse(app.menuItems["Start or Stop All"].isEnabled)
         // SwiftUI does not propagate `.disabled` to a command submenu's parent
         // item, so assert the actions themselves rather than "Priority".
-        XCTAssertTrue(app.menuItems["Priority"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.menuItems["Priority"].waitUntilExists(timeout: 3))
         app.menuItems["Priority"].click()
         for name in ["High", "Normal", "Low"] {
             let item = app.menuItems[name]
-            XCTAssertTrue(item.waitForExistence(timeout: 3), "Expected the \(name) priority item")
+            XCTAssertTrue(item.waitUntilExists(timeout: 3), "Expected the \(name) priority item")
             XCTAssertFalse(item.isEnabled)
         }
         app.typeKey(.escape, modifierFlags: [])
         torrentMenu.click()
-        XCTAssertTrue(app.menuItems["Edit Labels…"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.menuItems["Set Location…"].waitForExistence(timeout: 3))
-        XCTAssertTrue(app.menuItems["Rename…"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.menuItems["Edit Labels…"].waitUntilExists(timeout: 3))
+        XCTAssertTrue(app.menuItems["Set Location…"].waitUntilExists(timeout: 3))
+        XCTAssertTrue(app.menuItems["Rename…"].waitUntilExists(timeout: 3))
         app.typeKey(.escape, modifierFlags: [])
 
         // No selection: Copy Magnet Link is off as well.
         let editMenu = menuBar.menuBarItems["Edit"]
         editMenu.click()
         let copyMagnet = app.menuItems["Copy Magnet Link"]
-        XCTAssertTrue(copyMagnet.waitForExistence(timeout: 3))
+        XCTAssertTrue(copyMagnet.waitUntilExists(timeout: 3))
         XCTAssertFalse(copyMagnet.isEnabled)
         app.typeKey(.escape, modifierFlags: [])
 
         // Selecting a row flips it on, proving the commands track the selection.
         cell.click()
         editMenu.click()
-        XCTAssertTrue(copyMagnet.waitForExistence(timeout: 3))
+        XCTAssertTrue(copyMagnet.waitUntilExists(timeout: 3))
         XCTAssertTrue(waitUntil { copyMagnet.isEnabled })
         app.typeKey(.escape, modifierFlags: [])
 
@@ -211,18 +211,18 @@ final class TransmissionSwiftUITests: XCTestCase {
         let app = snapshotApp(fixture)
 
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
         let ubuntu = table.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Ubuntu 24.04.2 Desktop")
         ).firstMatch
-        XCTAssertTrue(ubuntu.waitForExistence(timeout: 10))
+        XCTAssertTrue(ubuntu.waitUntilExists(timeout: 10))
         ubuntu.click()
 
         // Copy is enabled by the table and delivers the torrent name.
         let editMenu = app.menuBars.firstMatch.menuBarItems["Edit"]
         editMenu.click()
         let copy = app.menuItems["Copy"]
-        XCTAssertTrue(copy.waitForExistence(timeout: 3))
+        XCTAssertTrue(copy.waitUntilExists(timeout: 3))
         XCTAssertTrue(waitUntil { copy.isEnabled }, "Expected Copy to enable with a row selected")
         app.typeKey(.escape, modifierFlags: [])
 
@@ -234,7 +234,7 @@ final class TransmissionSwiftUITests: XCTestCase {
         // ⌘F lands in the search field.
         app.typeKey("f", modifierFlags: .command)
         let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.waitForExistence(timeout: 3))
+        XCTAssertTrue(search.waitUntilExists(timeout: 3))
         app.typeText("ubuntu")
         XCTAssertTrue(
             waitUntil { (search.value as? String) == "ubuntu" },
@@ -245,7 +245,7 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         // The View menu exposes both toggles.
         app.menuBars.firstMatch.menuBarItems["View"].click()
-        XCTAssertTrue(app.menuItems["Enter Full Screen"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.menuItems["Enter Full Screen"].waitUntilExists(timeout: 3))
         let inspectorItem =
             app.menuItems["Show Inspector"].exists
             ? app.menuItems["Show Inspector"] : app.menuItems["Hide Inspector"]
@@ -259,7 +259,7 @@ final class TransmissionSwiftUITests: XCTestCase {
         // Read the state from the toggle's label: the tab picker sits in the
         // toolbar and appears a moment after the pane does.
         let toggle = app.buttons["toolbar.inspector"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 3))
+        XCTAssertTrue(toggle.waitUntilExists(timeout: 3))
         func inspectorVisible() -> Bool { toggle.label == "Hide Inspector" }
         let inspectorWasVisible = inspectorVisible()
         // The app owns this preference. If an assertion aborts the test, put
@@ -300,18 +300,18 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
-        XCTAssertTrue(table.cells.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
+        XCTAssertTrue(table.cells.firstMatch.waitUntilExists(timeout: 10))
 
         // Select a row first: the inspector shows its tab picker only when a
         // torrent is selected.
         table.cells.firstMatch.click()
         let tabs = app.descendants(matching: .any)
             .matching(identifier: "inspector.tabs").firstMatch
-        if !tabs.waitForExistence(timeout: 2) {
+        if !tabs.waitUntilExists(timeout: 2) {
             app.typeKey("i", modifierFlags: .command)
         }
-        XCTAssertTrue(tabs.waitForExistence(timeout: 5), "Expected the inspector")
+        XCTAssertTrue(tabs.waitUntilExists(timeout: 5), "Expected the inspector")
 
         // Focus the table again, then type a prefix of a torrent that is not first.
         table.cells.firstMatch.click()
@@ -321,7 +321,7 @@ final class TransmissionSwiftUITests: XCTestCase {
         let debianRow = table.tableRows.containing(
             NSPredicate(format: "label CONTAINS %@", "Debian 12.6")
         ).firstMatch
-        XCTAssertTrue(debianRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(debianRow.waitUntilExists(timeout: 5))
         XCTAssertTrue(
             waitUntil(timeout: 5) { debianRow.isSelected },
             "Expected type-select to move the selection to Debian 12.6")
@@ -338,32 +338,32 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
 
         let debian = table.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Debian 12.6")
         ).firstMatch
-        XCTAssertTrue(debian.waitForExistence(timeout: 10))
+        XCTAssertTrue(debian.waitUntilExists(timeout: 10))
         debian.click()
 
         let tabs = app.descendants(matching: .any)
             .matching(identifier: "inspector.tabs").firstMatch
-        if !tabs.waitForExistence(timeout: 2) {
+        if !tabs.waitUntilExists(timeout: 2) {
             app.typeKey("i", modifierFlags: .command)
         }
-        XCTAssertTrue(tabs.waitForExistence(timeout: 5), "Expected the inspector")
+        XCTAssertTrue(tabs.waitUntilExists(timeout: 5), "Expected the inspector")
 
         let filesTab = tabs.buttons["Files"]
-        XCTAssertTrue(filesTab.waitForExistence(timeout: 3), "Expected the Files tab")
+        XCTAssertTrue(filesTab.waitUntilExists(timeout: 3), "Expected the Files tab")
         filesTab.click()
 
         let list = app.descendants(matching: .any)
             .matching(identifier: "inspector.files.list").firstMatch
-        XCTAssertTrue(list.waitForExistence(timeout: 5), "Expected the files list")
+        XCTAssertTrue(list.waitUntilExists(timeout: 5), "Expected the files list")
 
         let firstFile = list.staticTexts["debian-12.6.0-amd64-netinst.iso"]
         XCTAssertTrue(
-            firstFile.waitForExistence(timeout: 15),
+            firstFile.waitUntilExists(timeout: 15),
             "Expected the Debian torrent's file rows")
         XCTAssertEqual(list.checkBoxes.count, 7)
     }
@@ -379,26 +379,26 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
         let debian = table.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Debian 12.6")
         ).firstMatch
-        XCTAssertTrue(debian.waitForExistence(timeout: 10))
+        XCTAssertTrue(debian.waitUntilExists(timeout: 10))
         debian.click()
 
         let tabs = app.descendants(matching: .any)
             .matching(identifier: "inspector.tabs").firstMatch
-        if !tabs.waitForExistence(timeout: 2) {
+        if !tabs.waitUntilExists(timeout: 2) {
             app.typeKey("i", modifierFlags: .command)
         }
-        XCTAssertTrue(tabs.waitForExistence(timeout: 5))
+        XCTAssertTrue(tabs.waitUntilExists(timeout: 5))
         tabs.buttons["Files"].click()
 
         let list = app.descendants(matching: .any)
             .matching(identifier: "inspector.files.list").firstMatch
-        XCTAssertTrue(list.waitForExistence(timeout: 5))
+        XCTAssertTrue(list.waitUntilExists(timeout: 5))
         let firstFile = list.cells.element(boundBy: 0)
-        XCTAssertTrue(firstFile.waitForExistence(timeout: 15))
+        XCTAssertTrue(firstFile.waitUntilExists(timeout: 15))
         firstFile.click()
 
         app.typeKey(.downArrow, modifierFlags: [])
@@ -418,11 +418,11 @@ final class TransmissionSwiftUITests: XCTestCase {
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
         let firstRow = table.cells.firstMatch
-        XCTAssertTrue(firstRow.waitForExistence(timeout: 15))
+        XCTAssertTrue(firstRow.waitUntilExists(timeout: 15))
         let statusBar = app.staticTexts["statusBar.count"]
-        XCTAssertTrue(statusBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(statusBar.waitUntilExists(timeout: 5))
         let toolbar = app.toolbars.firstMatch
-        XCTAssertTrue(toolbar.waitForExistence(timeout: 5))
+        XCTAssertTrue(toolbar.waitUntilExists(timeout: 5))
 
         XCTAssertGreaterThanOrEqual(
             firstRow.frame.minY, toolbar.frame.maxY,
@@ -444,7 +444,7 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let inspectorButton = app.buttons["toolbar.inspector"]
-        XCTAssertTrue(inspectorButton.waitForExistence(timeout: 15))
+        XCTAssertTrue(inspectorButton.waitUntilExists(timeout: 15))
         let before = inspectorButton.label
         XCTAssertTrue(["Show Inspector", "Hide Inspector"].contains(before), "Got \(before)")
         let expected = before == "Show Inspector" ? "Hide Inspector" : "Show Inspector"
@@ -458,7 +458,7 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let switcher = app.descendants(matching: .any)
             .matching(identifier: "toolbar.serverSwitcher").firstMatch
-        XCTAssertTrue(switcher.waitForExistence(timeout: 5))
+        XCTAssertTrue(switcher.waitUntilExists(timeout: 5))
         // The same `.accessibilityLabel` lands in different attributes: macOS 26
         // maps it to AXDescription (XCUITest's label) and leaves the symbol's
         // name in the title; macOS 27 maps it to AXTitle and leaves the label
@@ -480,25 +480,25 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
         let ubuntu = table.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Ubuntu 24.04.2")
         ).firstMatch
-        XCTAssertTrue(ubuntu.waitForExistence(timeout: 10))
+        XCTAssertTrue(ubuntu.waitUntilExists(timeout: 10))
         ubuntu.click()
 
         let tabs = app.descendants(matching: .any)
             .matching(identifier: "inspector.tabs").firstMatch
-        if !tabs.waitForExistence(timeout: 2) {
+        if !tabs.waitUntilExists(timeout: 2) {
             app.typeKey("i", modifierFlags: .command)
         }
-        XCTAssertTrue(tabs.waitForExistence(timeout: 5))
+        XCTAssertTrue(tabs.waitUntilExists(timeout: 5))
         tabs.buttons["Peers"].click()
 
         // SwiftUI exposes the Table as an outline.
         let peers = app.outlines["inspector.peers.table"]
         let firstRow = peers.outlineRows.firstMatch
-        XCTAssertTrue(firstRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(firstRow.waitUntilExists(timeout: 5))
         let lastCell = firstRow.cells.element(boundBy: firstRow.cells.count - 1)
         XCTAssertLessThanOrEqual(
             lastCell.frame.maxX, peers.frame.maxX + 1,
@@ -516,31 +516,31 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.waitUntilExists(timeout: 15))
         let debian = table.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Debian 12.6")
         ).firstMatch
-        XCTAssertTrue(debian.waitForExistence(timeout: 10))
+        XCTAssertTrue(debian.waitUntilExists(timeout: 10))
         debian.click()
 
         let tabs = app.descendants(matching: .any)
             .matching(identifier: "inspector.tabs").firstMatch
-        if !tabs.waitForExistence(timeout: 2) {
+        if !tabs.waitUntilExists(timeout: 2) {
             app.typeKey("i", modifierFlags: .command)
         }
-        XCTAssertTrue(tabs.waitForExistence(timeout: 5))
+        XCTAssertTrue(tabs.waitUntilExists(timeout: 5))
         tabs.buttons["Files"].click()
 
         let list = app.descendants(matching: .any)
             .matching(identifier: "inspector.files.list").firstMatch
         let firstRow = list.cells.element(boundBy: 0)
-        XCTAssertTrue(firstRow.waitForExistence(timeout: 15))
+        XCTAssertTrue(firstRow.waitUntilExists(timeout: 15))
         // Name order puts the 4% DVD image first.
         XCTAssertTrue(firstRow.staticTexts["4%"].exists)
 
         let sort = app.descendants(matching: .any)
             .matching(identifier: "inspector.files.sort").firstMatch
-        XCTAssertTrue(sort.waitForExistence(timeout: 5))
+        XCTAssertTrue(sort.waitUntilExists(timeout: 5))
         sort.click()
         app.menuItems["Progress"].click()
 
@@ -564,9 +564,9 @@ final class TransmissionSwiftUITests: XCTestCase {
 
         let app = snapshotApp(fixture)
         let table = app.tables["torrents.table"]
-        XCTAssertTrue(table.cells.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(table.cells.firstMatch.waitUntilExists(timeout: 15))
         let header = table.buttons["Size"]
-        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        XCTAssertTrue(header.waitUntilExists(timeout: 5))
         // Click by coordinate. Under the toolbar the header reads as not
         // hittable to XCUITest (AppKit hit-tests it fine), and element clicks
         // then stop behaving like a real double click, hiding the bug.
@@ -649,5 +649,19 @@ final class TransmissionSwiftUITests: XCTestCase {
             Bundle(for: Self.self).url(forResource: "snapshot-10-torrents", withExtension: "json"),
         ]
         return candidates.compactMap { $0 }.first { FileManager.default.fileExists(atPath: $0.path) }
+    }
+}
+
+extension XCUIElement {
+    /// `waitForExistence` polls about once a second, so it costs a full
+    /// second even when the element is already on screen. Across the suite
+    /// that was over half the runtime.
+    func waitUntilExists(timeout: TimeInterval) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !exists {
+            guard Date() < deadline else { return false }
+            Thread.sleep(forTimeInterval: 0.1)
+        }
+        return true
     }
 }
