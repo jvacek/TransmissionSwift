@@ -8,8 +8,8 @@ import SwiftUI
 /// button, a status line), then Cancel and the default action, trailing. The
 /// default action is tinted by `.defaultAction`, so no explicit button style.
 struct SheetButtonRow<Leading: View>: View {
-    private let confirmTitle: String
-    private let busyTitle: String?
+    private let confirmTitle: LocalizedStringKey
+    private let busyTitle: LocalizedStringKey?
     private let isBusy: Bool
     private let canConfirm: Bool
     private let onCancel: () -> Void
@@ -17,8 +17,8 @@ struct SheetButtonRow<Leading: View>: View {
     private let leading: Leading
 
     init(
-        _ confirmTitle: String,
-        busyTitle: String? = nil,
+        _ confirmTitle: LocalizedStringKey,
+        busyTitle: LocalizedStringKey? = nil,
         isBusy: Bool = false,
         canConfirm: Bool = true,
         onCancel: @escaping () -> Void,
@@ -50,8 +50,8 @@ struct SheetButtonRow<Leading: View>: View {
 
 extension SheetButtonRow where Leading == EmptyView {
     init(
-        _ confirmTitle: String,
-        busyTitle: String? = nil,
+        _ confirmTitle: LocalizedStringKey,
+        busyTitle: LocalizedStringKey? = nil,
         isBusy: Bool = false,
         canConfirm: Bool = true,
         onCancel: @escaping () -> Void,

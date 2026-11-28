@@ -11,7 +11,7 @@ struct ServerSwitcherMenu: View {
     @Environment(ServerProfileStore.self) private var profileStore
     let onOpenSettings: () -> Void
 
-    private var name: String { profileStore.activeProfile?.label ?? "No Server" }
+    private var name: String { profileStore.activeProfile?.label ?? String(localized: "No Server") }
 
     var body: some View {
         Menu {

@@ -9,15 +9,15 @@ import TransmissionCore
 /// Display-side extensions on the domain types. Kept in the app target so the
 /// core stays presentation-free.
 extension TorrentStatus {
-    var displayLabel: String {
+    nonisolated var displayLabel: String {
         switch self {
-        case .downloading: return "Downloading"
-        case .seeding: return "Seeding"
-        case .paused: return "Paused"
-        case .checking: return "Checking"
-        case .queued: return "Queued"
-        case .error: return "Error"
-        case .completed: return "Completed"
+        case .downloading: return String(localized: "Downloading")
+        case .seeding: return String(localized: "Seeding")
+        case .paused: return String(localized: "Paused")
+        case .checking: return String(localized: "Checking")
+        case .queued: return String(localized: "Queued")
+        case .error: return String(localized: "Error")
+        case .completed: return String(localized: "Completed")
         }
     }
 
@@ -56,9 +56,9 @@ extension Torrent {
 extension TorrentPriority {
     var displayLabel: String {
         switch self {
-        case .low: return "Low"
-        case .normal: return "Normal"
-        case .high: return "High"
+        case .low: return String(localized: "Low")
+        case .normal: return String(localized: "Normal")
+        case .high: return String(localized: "High")
         }
     }
 
@@ -144,9 +144,9 @@ extension TrackerAnnounceStatus {
 extension TrackerState {
     var displayLabel: String {
         switch self {
-        case .working: return "Working"
-        case .idle: return "Idle"
-        case .error: return "Error"
+        case .working: return String(localized: "Working")
+        case .idle: return String(localized: "Idle")
+        case .error: return String(localized: "Error")
         }
     }
 
@@ -162,10 +162,10 @@ extension TrackerState {
 extension InspectorTab {
     var displayLabel: String {
         switch self {
-        case .general: return "General"
-        case .files: return "Files"
-        case .peers: return "Peers"
-        case .trackers: return "Trackers"
+        case .general: return String(localized: "General")
+        case .files: return String(localized: "Files")
+        case .peers: return String(localized: "Peers")
+        case .trackers: return String(localized: "Trackers")
         }
     }
     var systemImage: String {
@@ -196,14 +196,14 @@ extension TagColor {
 extension TorrentStatusFilter {
     var displayLabel: String {
         switch self {
-        case .all: return "All Torrents"
-        case .downloading: return "Downloading"
-        case .seeding: return "Seeding"
-        case .active: return "Active"
-        case .paused: return "Paused"
-        case .checking: return "Checking"
-        case .queued: return "Queued"
-        case .error: return "Error"
+        case .all: return String(localized: "All Torrents")
+        case .downloading: return String(localized: "Downloading")
+        case .seeding: return String(localized: "Seeding")
+        case .active: return String(localized: "Active")
+        case .paused: return String(localized: "Paused")
+        case .checking: return String(localized: "Checking")
+        case .queued: return String(localized: "Queued")
+        case .error: return String(localized: "Error")
         }
     }
 
@@ -236,10 +236,10 @@ nonisolated func countryFlagEmoji(for code: String) -> String? {
 extension GeoIPRefreshFrequency {
     var displayLabel: String {
         switch self {
-        case .onStartup: return "On startup"
-        case .daily: return "Daily"
-        case .weekly: return "Weekly"
-        case .monthly: return "Monthly"
+        case .onStartup: return String(localized: "On startup")
+        case .daily: return String(localized: "Daily")
+        case .weekly: return String(localized: "Weekly")
+        case .monthly: return String(localized: "Monthly")
         }
     }
 }

@@ -191,7 +191,7 @@ struct MappingEditorSheet: View {
 
                 HStack(spacing: 12) {
                     Menu {
-                        ForEach(OpenMappingPlaceholders.presets, id: \.label) { preset in
+                        ForEach(OpenMappingPlaceholders.presets, id: \.template) { preset in
                             Button {
                                 applyPreset(preset)
                             } label: {
@@ -215,7 +215,7 @@ struct MappingEditorSheet: View {
                             Text(group.title)
                             ForEach(group.items) { item in
                                 Button(item.token) { insertPlaceholder(item.token) }
-                                    .help(item.summary)
+                                    .help(Text(item.summary))
                             }
                         }
                     }
@@ -389,7 +389,7 @@ struct MappingEditorSheet: View {
     }
 
     private func applyPreset(
-        _ preset: (label: String, defaultName: String, template: String, action: OpenMappingAction, explanation: String)
+        _ preset: MappingPreset
     ) {
         if trimmedName.isEmpty {
             model.name = preset.defaultName
@@ -419,8 +419,8 @@ struct MappingEditorSheet: View {
     /// (ENABLE_USER_SELECTED_FILES) covers reading the app's bundle ID.
     private func chooseApp() {
         let panel = NSOpenPanel()
-        panel.title = "Choose an App"
-        panel.prompt = "Choose"
+        panel.title = String(localized: "Choose an App")
+        panel.prompt = String(localized: "Choose")
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
@@ -442,10 +442,10 @@ struct MappingEditorSheet: View {
     /// bookmark recorded.
     private func chooseAccessFolder(then completion: ((Bool) -> Void)? = nil) {
         let panel = NSOpenPanel()
-        panel.title = "Allow Access"
+        panel.title = String(localized: "Allow Access")
         panel.message =
             "Choose a folder that “\(model.name)” may open files from. If you approve it now, macOS won't ask later."
-        panel.prompt = "Allow"
+        panel.prompt = String(localized: "Allow")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -467,7 +467,7 @@ struct MappingEditorSheet: View {
                 }
                 completion?(true)
             } catch {
-                model.testMessage = "Could not save access permission: \(error.localizedDescription)"
+                model.testMessage = String(localized: "Could not save access permission: \(error.localizedDescription)")
                 model.testFailed = true
                 completion?(false)
             }
@@ -502,7 +502,7 @@ struct MappingEditorSheet: View {
                 return
             }
             MappingLauncher.revealInFinder(url)
-            model.testMessage = "Revealed in Finder."
+            model.testMessage = String(localized: "Revealed in Finder.")
             model.testFailed = false
         case .open:
             let hasApp = !(model.applicationBundleID ?? "").isEmpty
@@ -513,7 +513,7 @@ struct MappingEditorSheet: View {
                     model.testMessage = hasApp ? "Opened." : "Opened in the default app."
                     model.testFailed = false
                 case .failed(let message):
-                    model.testMessage = "Could not open: \(message)"
+                    model.testMessage = String(localized: "Could not open: \(message)")
                     model.testFailed = true
                 }
             }

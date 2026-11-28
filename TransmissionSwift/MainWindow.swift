@@ -310,15 +310,15 @@ struct MainWindow: View {
 
     /// Title / message for the remove confirmation dialog.
     private var removeDialogTitle: String {
-        guard let pending = store.actions.pendingRemoval else { return "Remove Torrents" }
+        guard let pending = store.actions.pendingRemoval else { return String(localized: "Remove Torrents") }
         return LocalizedText.inflected("Remove ^[\(pending.ids.count) Torrent](inflect: true)?")
     }
 
     private func removeDialogMessage(for pending: PendingRemoval) -> String {
         if pending.deleteLocalData {
-            return "The torrents and their downloaded data will be deleted from the server."
+            return String(localized: "The torrents and their downloaded data will be deleted from the server.")
         }
-        return "The torrents will be removed from the list. Downloaded data stays on the server."
+        return String(localized: "The torrents will be removed from the list. Downloaded data stays on the server.")
     }
 
     /// Applies a pending "open torrent" request from an App Intent: switch to
@@ -354,7 +354,11 @@ struct MainWindow: View {
         } else {
             switch store.connection {
             case .connecting:
-                connectingPlaceholder(message: "Connecting to \(profileStore.activeProfile?.label ?? "server")…")
+                if let label = profileStore.activeProfile?.label {
+                    connectingPlaceholder(message: "Connecting to \(label)…")
+                } else {
+                    connectingPlaceholder(message: "Connecting…")
+                }
             case .awaitingKeychain:
                 connectingPlaceholder(message: "Waiting for keychain access…")
             case .disconnected(let reason):
@@ -381,7 +385,7 @@ struct MainWindow: View {
         }
     }
 
-    private func connectingPlaceholder(message: String) -> some View {
+    private func connectingPlaceholder(message: LocalizedStringKey) -> some View {
         // Deliberately NOT a live TorrentListView: a second table bound to the
         // same store during the connecting→connected transition caused
         // coordinators to race each other's selection writes (empty write
@@ -392,18 +396,21 @@ struct MainWindow: View {
             Text(message)
         } actions: {
             Button("Cancel") {
-                store.simulateConnection(.disconnected(reason: "Cancelled by user"))
+                store.simulateConnection(.disconnected(reason: String(localized: "Cancelled by user")))
             }
         }
     }
 
     private func disconnectedView(reason: String) -> some View {
         let profile = profileStore.activeProfile
-        let address = profile.map { "\($0.host):\($0.port)" } ?? "unknown host"
         return ContentUnavailableView {
             Label("Connection Lost", systemImage: "network.slash")
         } description: {
-            Text("Could not connect to \(address).\n\(reason)")
+            if let profile {
+                Text("Could not connect to \(profile.host):\(String(profile.port)).\n\(reason)")
+            } else {
+                Text("Could not connect.\n\(reason)")
+            }
         } actions: {
             Button("Reconnect") {
                 guard let profile else { return }

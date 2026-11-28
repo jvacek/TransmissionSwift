@@ -36,13 +36,16 @@ enum MappingLauncher {
             if NSWorkspace.shared.open(url) {
                 completion(.opened)
             } else {
-                completion(.failed(message: "No app handles \(url.scheme ?? "this") links."))
+                completion(
+                    .failed(
+                        message: url.scheme.map { String(localized: "No app handles \($0) links.") }
+                            ?? String(localized: "No app handles this link.")))
             }
             return
         }
         guard let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
         else {
-            completion(.failed(message: "Could not find the app for “\(bundleID)”."))
+            completion(.failed(message: String(localized: "Could not find the app for “\(bundleID)”.")))
             return
         }
         NSWorkspace.shared.open(

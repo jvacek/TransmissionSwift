@@ -266,9 +266,9 @@ private struct NativeCheckbox: NSViewRepresentable {
 
     private var accessibilityValue: String {
         guard allowsMixedState else { return state == true ? "On" : "Off" }
-        if state == true { return "All files" }
-        if state == nil { return "Some files" }
-        return "No files"
+        if state == true { return String(localized: "All files") }
+        if state == nil { return String(localized: "Some files") }
+        return String(localized: "No files")
     }
 
     @MainActor

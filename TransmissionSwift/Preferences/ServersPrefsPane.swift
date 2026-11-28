@@ -85,8 +85,9 @@ struct ServersPrefsPane: View {
         }
     }
 
-    static let removalMessage =
-        "The saved password will be deleted. Torrents on the daemon are not affected."
+    static var removalMessage: String {
+        String(localized: "The saved password will be deleted. Torrents on the daemon are not affected.")
+    }
 
     /// Duplicate and Remove only exist for a saved server.
     private func editorAction(
@@ -159,7 +160,7 @@ struct ServersPrefsPane: View {
                     try keychain.setPassword(password, for: copy.id)
                 }
             } catch {
-                actionError = "The copy was created, but its saved password couldn't be copied."
+                actionError = String(localized: "The copy was created, but its saved password couldn't be copied.")
             }
             return copy
         } catch {
@@ -390,7 +391,7 @@ struct ServerProfileForm: View {
         let probe = candidate
         guard let rpcURL = probe.rpcURL else {
             testFailed = true
-            testMessage = "Invalid URL"
+            testMessage = String(localized: "Invalid URL")
             return
         }
 
@@ -404,7 +405,7 @@ struct ServerProfileForm: View {
                     pwd = try keychain.password(for: profile.id) ?? ""
                 } catch {
                     testFailed = true
-                    testMessage = "Couldn't read the saved password from the Keychain."
+                    testMessage = String(localized: "Couldn't read the saved password from the Keychain.")
                     return
                 }
             } else {
@@ -419,7 +420,7 @@ struct ServerProfileForm: View {
         do {
             let info = try await client.sessionGet()
             testFailed = false
-            testMessage = "Connected · Transmission \(info.version) (RPC \(info.rpcVersion))"
+            testMessage = String(localized: "Connected · Transmission \(info.version) (RPC \(info.rpcVersion))")
         } catch {
             testFailed = true
             testMessage = error.localizedDescription
@@ -449,7 +450,7 @@ struct ServerProfileForm: View {
                 try keychain.setPassword(fields.password, for: profile.id)
             }
         } catch {
-            saveError = "The server was saved, but the password couldn't be updated in the Keychain."
+            saveError = String(localized: "The server was saved, but the password couldn't be updated in the Keychain.")
             return
         }
         onSaved()

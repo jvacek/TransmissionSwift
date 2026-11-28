@@ -35,7 +35,7 @@ struct TurtleTimeRow: View {
             Spacer()
             HStack(spacing: 2) {
                 TimeField(minutes: $begin)
-                Text("–").foregroundStyle(.secondary)
+                Text(verbatim: "–").foregroundStyle(.secondary)
                 TimeField(minutes: $end)
             }
         }

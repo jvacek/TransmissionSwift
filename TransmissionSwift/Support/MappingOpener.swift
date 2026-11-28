@@ -36,7 +36,7 @@ enum MappingOpener {
         } catch {
             if MappingTemplate.needsPassword(mapping.template) {
                 store.lastActionError = .failed(
-                    message: "Couldn't read the saved password from the Keychain.")
+                    message: String(localized: "Couldn't read the saved password from the Keychain."))
                 return
             }
             password = nil
@@ -54,7 +54,8 @@ enum MappingOpener {
                 defaultDownloadDirectory: store.list.downloadDirectory,
                 file: file)
         else {
-            store.lastActionError = .failed(message: "Could not build a URL from “\(mapping.template)”")
+            store.lastActionError = .failed(
+                message: String(localized: "Could not build a URL from “\(mapping.template)”"))
             return
         }
 
@@ -107,7 +108,7 @@ enum MappingOpener {
     private static func revealInFinder(_ url: URL, store: TorrentStore) {
         guard url.scheme == "file" else {
             store.lastActionError = .failed(
-                message: "“Reveal in Finder” needs a file:// URL, got \(url.scheme ?? "none").")
+                message: String(localized: "“Reveal in Finder” needs a file:// URL, got \(url.scheme ?? "none")."))
             return
         }
         MappingLauncher.revealInFinder(url)
@@ -140,10 +141,10 @@ enum MappingOpener {
     ) {
         let folder = url.deletingLastPathComponent()
         let panel = NSOpenPanel()
-        panel.title = "Allow Access"
+        panel.title = String(localized: "Allow Access")
         panel.message =
             "“\(mapping.name)” opens files in \(folder.path). Choose the folder to allow access."
-        panel.prompt = "Allow"
+        panel.prompt = String(localized: "Allow")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -165,7 +166,7 @@ enum MappingOpener {
                 dispatch(url, mapping: mapping, store: store)
             } catch {
                 store.lastActionError = .failed(
-                    message: "Could not save the access permission: \(error.localizedDescription)")
+                    message: String(localized: "Could not save the access permission: \(error.localizedDescription)"))
             }
         }
     }

@@ -111,9 +111,9 @@ struct PreferencesView: View {
     /// "Server (Home NAS)" — the server panes act on the active profile.
     private var serverSectionTitle: String {
         if let label = profileStore.activeProfile?.label, !label.isEmpty {
-            return "Server (\(label))"
+            return String(localized: "Server (\(label))")
         }
-        return "Server"
+        return String(localized: "Server")
     }
 }
 
@@ -145,15 +145,15 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return "General"
-        case .servers: return "Servers"
-        case .speed: return "Speed"
-        case .transfers: return "Transfers"
-        case .network: return "Network"
-        case .updates: return "Updates"
-        case .developer: return "Developer"
-        case .tags: return "Labels"
-        case .mappings: return "Mappings"
+        case .general: return String(localized: "General")
+        case .servers: return String(localized: "Servers")
+        case .speed: return String(localized: "Speed")
+        case .transfers: return String(localized: "Transfers")
+        case .network: return String(localized: "Network")
+        case .updates: return String(localized: "Updates")
+        case .developer: return String(localized: "Developer")
+        case .tags: return String(localized: "Labels")
+        case .mappings: return String(localized: "Mappings")
         }
     }
 

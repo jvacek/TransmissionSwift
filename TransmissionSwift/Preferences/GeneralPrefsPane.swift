@@ -41,15 +41,19 @@ struct GeneralPrefsPane: View {
             Section {
                 secondsRow(
                     "Refresh interval", value: $pollingInterval,
-                    help: "How often the whole list refreshes, \(rangeText(PollingIntervals.refresh))")
+                    help:
+                        "How often the whole list refreshes, between \(Int(PollingIntervals.refresh.lowerBound)) and \(Int(PollingIntervals.refresh.upperBound)) seconds"
+                )
                 secondsRow(
                     "Incremental refresh interval", value: $incrementalPollingInterval,
                     help:
-                        "How often changed torrents refresh, \(rangeText(PollingIntervals.incremental)) and never above the refresh interval"
+                        "How often changed torrents refresh, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds and never above the refresh interval"
                 )
                 secondsRow(
                     "Free space interval", value: $freeSpaceInterval,
-                    help: "How often free disk space is re-read, \(rangeText(PollingIntervals.freeSpace))")
+                    help:
+                        "How often free disk space is re-read, between \(Int(PollingIntervals.freeSpace.lowerBound)) and \(Int(PollingIntervals.freeSpace.upperBound)) seconds"
+                )
             } header: {
                 Text("Connection")
             } footer: {
@@ -149,7 +153,8 @@ struct GeneralPrefsPane: View {
     /// switches in the sections above. Laid out by hand because a
     /// `LabeledContent` sizes its content column instead of reaching the row's
     /// trailing edge, which left the fields short of the switches.
-    private func secondsRow(_ title: String, value: Binding<Double>, help: String) -> some View {
+    private func secondsRow(_ title: LocalizedStringKey, value: Binding<Double>, help: LocalizedStringKey) -> some View
+    {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text(title)
             Spacer(minLength: 24)
@@ -163,10 +168,6 @@ struct GeneralPrefsPane: View {
                 .frame(width: 56, alignment: .leading)
         }
         .help(help)
-    }
-
-    private func rangeText(_ range: ClosedRange<Double>) -> String {
-        "between \(Int(range.lowerBound)) and \(Int(range.upperBound)) seconds"
     }
 }
 

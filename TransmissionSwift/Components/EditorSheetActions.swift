@@ -9,8 +9,8 @@ import SwiftUI
 /// cancelled, so the copy matches what's on disk.
 struct EditorSheetActions: View {
     let isDirty: Bool
-    let duplicateHelp: String
-    let removalTitle: String
+    let duplicateHelp: LocalizedStringKey
+    let removalTitle: LocalizedStringKey
     let removalMessage: String
     let onDuplicate: (() -> Void)?
     let onRemove: (() -> Void)?
@@ -21,7 +21,7 @@ struct EditorSheetActions: View {
         if let onDuplicate {
             Button("Duplicate", action: onDuplicate)
                 .disabled(isDirty)
-                .help(isDirty ? "Save or cancel your changes first" : duplicateHelp)
+                .help(isDirty ? "Save or cancel your changes first" as LocalizedStringKey : duplicateHelp)
         }
         if let onRemove {
             Button("Remove…", role: .destructive) { confirmingRemoval = true }
@@ -38,7 +38,7 @@ struct EditorSheetActions: View {
 extension View {
     /// Asks before removing the item a list row's context menu staged in `item`.
     func removalConfirmation<Item>(
-        _ title: String,
+        _ title: LocalizedStringKey,
         item: Binding<Item?>,
         message: @escaping (Item) -> String,
         onRemove: @escaping (Item) -> Void

@@ -50,7 +50,7 @@ struct SpeedPrefsPane: View {
         }
     }
 
-    private func limitRow(label: String, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
+    private func limitRow(label: LocalizedStringKey, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
         LabeledContent(label) {
             HStack(spacing: 4) {
                 TextField("", value: intBinding(keyPath), format: .number)

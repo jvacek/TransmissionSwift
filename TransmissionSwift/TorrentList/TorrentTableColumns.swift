@@ -9,22 +9,37 @@ import TransmissionCore
 /// menu is a flat list — with 30+ columns that's unfindable, so the table
 /// installs a custom grouped menu (see the coordinator's header menu) with one
 /// submenu per group.
-enum TorrentTableColumnGroup: String, CaseIterable {
-    case general = "General"
-    case transfer = "Transfer"
-    case dates = "Dates & Time"
-    case totals = "Totals"
-    case limits = "Limits"
+enum TorrentTableColumnGroup: CaseIterable {
+    case general
+    case transfer
+    case dates
+    case totals
+    case limits
+
+    var title: String {
+        switch self {
+        case .general: String(localized: "General")
+        case .transfer: String(localized: "Transfer")
+        case .dates: String(localized: "Dates & Time")
+        case .totals: String(localized: "Totals")
+        case .limits: String(localized: "Limits")
+        }
+    }
 }
 
 struct TorrentTableColumnSpec {
     let column: TableColumn
-    let title: String
+    /// Full name, for the column menus.
+    let title: LocalizedStringResource
     let group: TorrentTableColumnGroup
     let minWidth: CGFloat
     let idealWidth: CGFloat
     let maxWidth: CGFloat
     let hiddenByDefault: Bool
+    /// SF Symbol drawn before `headerTitle`, for columns whose header is
+    /// shortened to fit.
+    var headerSymbol: String? = nil
+    var headerTitle: LocalizedStringResource? = nil
 
     var identifier: NSUserInterfaceItemIdentifier {
         NSUserInterfaceItemIdentifier(column.rawValue)
@@ -43,11 +58,13 @@ enum TorrentTableColumns {
             column: .progress, title: "Progress", group: .general,
             minWidth: 80, idealWidth: 130, maxWidth: 200, hiddenByDefault: false),
         TorrentTableColumnSpec(
-            column: .downloadSpeed, title: "\u{2193} Speed", group: .transfer,
-            minWidth: 70, idealWidth: 95, maxWidth: 130, hiddenByDefault: false),
+            column: .downloadSpeed, title: "Download Speed", group: .transfer,
+            minWidth: 70, idealWidth: 95, maxWidth: 130, hiddenByDefault: false,
+            headerSymbol: "arrow.down", headerTitle: "Speed"),
         TorrentTableColumnSpec(
-            column: .uploadSpeed, title: "\u{2191} Speed", group: .transfer,
-            minWidth: 70, idealWidth: 95, maxWidth: 130, hiddenByDefault: false),
+            column: .uploadSpeed, title: "Upload Speed", group: .transfer,
+            minWidth: 70, idealWidth: 95, maxWidth: 130, hiddenByDefault: false,
+            headerSymbol: "arrow.up", headerTitle: "Speed"),
         TorrentTableColumnSpec(
             column: .eta, title: "ETA", group: .transfer,
             minWidth: 52, idealWidth: 66, maxWidth: 100, hiddenByDefault: false),

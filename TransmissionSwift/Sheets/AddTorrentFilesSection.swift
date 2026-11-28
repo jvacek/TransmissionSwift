@@ -369,7 +369,7 @@ struct InsetCardBackground: View {
 
 /// A section heading in the Add Torrent sheet.
 struct AddTorrentSectionLabel: View {
-    let title: String
+    let title: LocalizedStringKey
     let systemImage: String
 
     var body: some View {

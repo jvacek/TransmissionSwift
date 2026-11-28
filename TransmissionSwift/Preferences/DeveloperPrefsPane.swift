@@ -117,7 +117,7 @@ struct DeveloperPrefsPane: View {
                 Alert(
                     title: Text("Snapshot Saved"),
                     message: Text(
-                        "Captured ^[\(capture.torrentCount) torrent](inflect: true) out of \(torrentStore.list.torrents.count) from \(torrentStore.list.downloadDirectory ?? "the connected server").\n\(capture.summary.summaryText)\n\n\(url.path)"
+                        "Captured ^[\(capture.torrentCount) torrent](inflect: true) out of \(torrentStore.list.torrents.count).\n\(capture.summary.summaryText)\n\n\(url.path)"
                     )
                 )
             case .failed(let message):
@@ -133,7 +133,7 @@ struct DeveloperPrefsPane: View {
 
     private func captureSnapshot() {
         let panel = NSSavePanel()
-        panel.title = "Save Snapshot"
+        panel.title = String(localized: "Save Snapshot")
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = Self.defaultSnapshotName()
         panel.canCreateDirectories = true

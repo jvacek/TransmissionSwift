@@ -109,7 +109,7 @@ struct MappingScopePicker: View {
     private var help: String {
         switch scope {
         case .all:
-            return "Matches every server, including servers you add later."
+            return String(localized: "Matches every server, including servers you add later.")
         case .remote:
             return
                 "Matches servers outside your local network, such as a seedbox or a public address. Includes servers you add later."
@@ -117,7 +117,7 @@ struct MappingScopePicker: View {
             return
                 "Matches localhost and your local network: private addresses (10.x, 172.16.x to 172.31.x, 192.168.x), link-local addresses, and .local names. Includes servers you add later."
         case .only:
-            return "Matches only the servers you tick below."
+            return String(localized: "Matches only the servers you tick below.")
         }
     }
 }

@@ -112,7 +112,7 @@ struct SetLocationSheet: View {
 
     private var moveCaption: String {
         if moveData {
-            return "Transmission moves the existing files for you."
+            return String(localized: "Transmission moves the existing files for you.")
         }
         return
             "Only use this if you already moved the files yourself (e.g. via SSH). Otherwise the torrents will error."

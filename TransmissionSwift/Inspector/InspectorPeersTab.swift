@@ -51,19 +51,21 @@ struct InspectorPeersTab: View {
             .width(40)
 
             TableColumn("Speed") { peer in
+                let down = ColumnFormatters.humanizedSpeed(peer.downloadSpeed)
+                let up = ColumnFormatters.humanizedSpeed(peer.uploadSpeed)
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text("↓ \(ColumnFormatters.humanizedSpeed(peer.downloadSpeed))")
-                    Text("↑ \(ColumnFormatters.humanizedSpeed(peer.uploadSpeed))")
+                    Label(down, systemImage: "arrow.down")
+                    Label(up, systemImage: "arrow.up")
                         .foregroundStyle(.secondary)
                 }
+                .labelStyle(.titleAndIcon)
+                .imageScale(.small)
                 .font(.callout)
                 .monospacedDigit()
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(
-                    "Down \(ColumnFormatters.humanizedSpeed(peer.downloadSpeed)), "
-                        + "up \(ColumnFormatters.humanizedSpeed(peer.uploadSpeed))")
+                .accessibilityLabel("Down \(down), up \(up)")
             }
             .width(84)
         }

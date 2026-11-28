@@ -362,9 +362,9 @@ private struct AddTrackerSheet: View {
 
     private var hint: String {
         if editing == nil {
-            return "The announce URL, e.g. https://tracker.example.org/announce"
+            return String(localized: "The announce URL, e.g. https://tracker.example.org/announce")
         }
-        return "The new announce URL for this tracker. It keeps its tier."
+        return String(localized: "The new announce URL for this tracker. It keeps its tier.")
     }
 
     private var validationError: String? {
@@ -413,23 +413,23 @@ nonisolated func trackerAnnounceValidation(
     _ input: String, existing: [Tracker], replacing: Tracker? = nil
 ) -> String? {
     let announce = normalizedTrackerAnnounce(input)
-    if announce.isEmpty { return "Enter an announce URL." }
+    if announce.isEmpty { return String(localized: "Enter an announce URL.") }
     guard let url = URL(string: announce),
         let scheme = url.scheme?.lowercased(),
         ["http", "https", "udp"].contains(scheme),
         let host = url.host,
         !host.isEmpty
     else {
-        return "Enter a full announce URL, like https://tracker.example.org/announce."
+        return String(localized: "Enter a full announce URL, like https://tracker.example.org/announce.")
     }
     if let replacing, replacing.announce.caseInsensitiveCompare(announce) == .orderedSame {
-        return "Enter a different announce URL."
+        return String(localized: "Enter a different announce URL.")
     }
     if existing.contains(where: {
         $0.announce != replacing?.announce
             && $0.announce.caseInsensitiveCompare(announce) == .orderedSame
     }) {
-        return "This tracker is already in the list."
+        return String(localized: "This tracker is already in the list.")
     }
     return nil
 }

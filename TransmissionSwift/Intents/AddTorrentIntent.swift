@@ -102,11 +102,11 @@ private func addTorrent(
 
     let linkURL: String?
     let fileURL: URL?
-    let what: String
+    let source: AddedSource
     if let link {
         linkURL = link
         fileURL = nil
-        what = link.hasPrefix("magnet:") ? "magnet link" : "torrent URL"
+        source = link.hasPrefix("magnet:") ? .magnetLink : .torrentURL
     } else if let file {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("TransmissionSwift-Intent-\(UUID().uuidString)", isDirectory: true)
@@ -117,9 +117,9 @@ private func addTorrent(
         try file.data.write(to: url, options: .atomic)
         linkURL = nil
         fileURL = url
-        what = name.isEmpty ? "torrent file" : name
+        source = .file(name: name.isEmpty ? nil : name)
     } else {
-        throw IntentError(message: "Provide a magnet link, torrent URL or torrent file.")
+        throw IntentError(message: String(localized: "Provide a magnet link, torrent URL or torrent file."))
     }
 
     let startWhenAdded = !(paused ?? false)
@@ -136,5 +136,25 @@ private func addTorrent(
         throw IntentError(message: error.localizedDescription)
     }
 
-    return "Added \(what) to \(profile.label)\(startWhenAdded ? "" : " (paused)")."
+    return source.dialog(server: profile.label, paused: !startWhenAdded)
+}
+
+private enum AddedSource {
+    case magnetLink
+    case torrentURL
+    case file(name: String?)
+
+    /// One whole sentence per case, so translations can reorder freely.
+    func dialog(server: String, paused: Bool) -> String {
+        switch (self, paused) {
+        case (.magnetLink, false): String(localized: "Added the magnet link to \(server).")
+        case (.magnetLink, true): String(localized: "Added the magnet link to \(server), paused.")
+        case (.torrentURL, false): String(localized: "Added the torrent URL to \(server).")
+        case (.torrentURL, true): String(localized: "Added the torrent URL to \(server), paused.")
+        case (.file(let name?), false): String(localized: "Added “\(name)” to \(server).")
+        case (.file(let name?), true): String(localized: "Added “\(name)” to \(server), paused.")
+        case (.file(nil), false): String(localized: "Added the torrent file to \(server).")
+        case (.file(nil), true): String(localized: "Added the torrent file to \(server), paused.")
+        }
+    }
 }

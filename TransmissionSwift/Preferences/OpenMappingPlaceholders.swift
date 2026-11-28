@@ -58,58 +58,66 @@ enum OpenMappingPlaceholders {
         ),
     ]
 
-    static let presets:
-        [(label: String, defaultName: String, template: String, action: OpenMappingAction, explanation: String)] = [
-            (
-                "Reveal in Finder (from local daemon)",
-                "Finder",
-                "file:///{download-dir}/{folder}/{file}",
-                .finder,
-                "Reveal the torrent's file or folder in Finder. The daemon runs on this Mac."
-            ),
-            (
-                "Reveal in Finder (mounted volume)",
-                "Finder",
-                "file:///Volumes/transmission/{folder}/{file}",
-                .finder,
-                "Reveal the file or folder in Finder. The daemon's download folder is mounted on this Mac."
-            ),
-            (
-                "Open with default app",
-                "Default app",
-                "file:///{fileAbsolute}",
-                .open,
-                "Open the file with its default macOS app (e.g. Music for mp3, TextEdit for txt)."
-            ),
-            (
-                "Open in Cyberduck",
-                "Cyberduck",
-                "sftp://{user}@{host}/{fileAbsolute}",
-                .open,
-                "Open the file or download folder over SFTP in Cyberduck."
-            ),
-            (
-                "Open in Swizzin web",
-                "Swizzin Web",
-                "https://{user}:{password-encoded}@{host}/transmission.downloads/{folder}/{file}",
-                .open,
-                "Open the file in swizzin's web downloads view (basic auth)."
-            ),
-        ]
+    static let presets: [MappingPreset] = [
+        MappingPreset(
+            label: "Reveal in Finder (from local daemon)",
+            defaultName: "Finder",
+            template: "file:///{download-dir}/{folder}/{file}",
+            action: .finder,
+            explanation: "Reveal the torrent's file or folder in Finder. The daemon runs on this Mac."
+        ),
+        MappingPreset(
+            label: "Reveal in Finder (mounted volume)",
+            defaultName: "Finder",
+            template: "file:///Volumes/transmission/{folder}/{file}",
+            action: .finder,
+            explanation: "Reveal the file or folder in Finder. The daemon's download folder is mounted on this Mac."
+        ),
+        MappingPreset(
+            label: "Open with default app",
+            defaultName: String(localized: "Default app"),
+            template: "file:///{fileAbsolute}",
+            action: .open,
+            explanation: "Open the file with its default macOS app (e.g. Music for mp3, TextEdit for txt)."
+        ),
+        MappingPreset(
+            label: "Open in Cyberduck",
+            defaultName: "Cyberduck",
+            template: "sftp://{user}@{host}/{fileAbsolute}",
+            action: .open,
+            explanation: "Open the file or download folder over SFTP in Cyberduck."
+        ),
+        MappingPreset(
+            label: "Open in Swizzin web",
+            defaultName: "Swizzin Web",
+            template: "https://{user}:{password-encoded}@{host}/transmission.downloads/{folder}/{file}",
+            action: .open,
+            explanation: "Open the file in swizzin's web downloads view (basic auth)."
+        ),
+    ]
+}
+
+/// A ready-made template offered from the editor's Presets menu.
+struct MappingPreset {
+    let label: LocalizedStringResource
+    let defaultName: String
+    let template: String
+    let action: OpenMappingAction
+    let explanation: LocalizedStringResource
 }
 
 /// One selectable template placeholder with its one-line documentation.
-struct PlaceholderItem: Identifiable, Hashable {
+struct PlaceholderItem: Identifiable {
     let token: String
-    let summary: String
+    let summary: LocalizedStringResource
     var id: String { token }
 }
 
 /// A group of placeholders shown together in the insert menu and reference.
 struct PlaceholderGroup: Identifiable {
-    let title: String
+    let title: LocalizedStringResource
     let items: [PlaceholderItem]
-    var id: String { title }
+    var id: String { title.key }
 }
 
 /// Compact, scrollable reference for the template placeholders, shown from a
@@ -127,7 +135,7 @@ struct PlaceholderReferenceView: View {
                             .foregroundStyle(.secondary)
                         ForEach(group.items) { item in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(item.token)
+                                Text(verbatim: item.token)
                                     .font(.system(.caption, design: .monospaced))
                                     .frame(minWidth: 88, alignment: .leading)
                                 Text(item.summary)
@@ -143,9 +151,9 @@ struct PlaceholderReferenceView: View {
                     Text("How {file} resolves")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("Torrent list · single file → the file itself, e.g. myfile.txt")
-                    Text("Torrent list · multi-file → the torrent's folder, e.g. Series1/")
-                    Text("Files tab · one file selected → that file, e.g. Series1/Episode1")
+                    Text("Torrent list, single-file torrent: the file itself, e.g. myfile.txt")
+                    Text("Torrent list, multi-file torrent: the torrent's folder, e.g. Series1/")
+                    Text("Files tab, one file selected: that file, e.g. Series1/Episode1")
                     Text("{fileAbsolute} is the same path, prefixed with the torrent's download folder.")
                 }
                 .font(.caption)

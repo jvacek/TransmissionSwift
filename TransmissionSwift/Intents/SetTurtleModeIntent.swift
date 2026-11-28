@@ -24,7 +24,7 @@ struct SetTurtleModeIntent: AppIntent {
         let environment = try AppEnvironment.require()
         let (profile, service) = try environment.requireService(server)
         guard let mutations = service.mutations else {
-            throw IntentError(message: "This server is read-only.")
+            throw IntentError(message: String(localized: "This server is read-only."))
         }
         do {
             try await mutations.setAlternativeSpeedEnabled(enabled)

@@ -289,10 +289,10 @@ private enum FileSortKey: CaseIterable, Identifiable {
 
     var displayLabel: String {
         switch self {
-        case .name: return "Name"
-        case .size: return "Size"
-        case .priority: return "Priority"
-        case .progress: return "Progress"
+        case .name: return String(localized: "Name")
+        case .size: return String(localized: "Size")
+        case .priority: return String(localized: "Priority")
+        case .progress: return String(localized: "Progress")
         }
     }
 

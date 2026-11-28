@@ -14,9 +14,9 @@ struct ServerStatsPopoverView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let stats = store.session.sessionStats {
-                section("Current session", stats.currentStats)
+                section("Current session", stats.currentStats, showsSessionCount: false)
                 Divider()
-                section("All time", stats.cumulativeStats)
+                section("All time", stats.cumulativeStats, showsSessionCount: true)
             } else {
                 Text("Statistics unavailable")
                     .foregroundStyle(.secondary)
@@ -30,7 +30,9 @@ struct ServerStatsPopoverView: View {
         .task { await store.session.refreshSessionStats() }
     }
 
-    private func section(_ title: String, _ stats: SessionStats.Stats) -> some View {
+    private func section(
+        _ title: LocalizedStringKey, _ stats: SessionStats.Stats, showsSessionCount: Bool
+    ) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title)
                 .font(.headline)
@@ -39,13 +41,13 @@ struct ServerStatsPopoverView: View {
             row("Ratio", ratioText(stats))
             row("Files added", "\(stats.filesAdded)")
             row("Active time", ColumnFormatters.humanizedDuration(stats.secondsActive))
-            if title == "All time" {
+            if showsSessionCount {
                 row("Sessions", "\(stats.sessionCount)")
             }
         }
     }
 
-    private func row(_ label: String, _ value: String) -> some View {
+    private func row(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(label)
                 .foregroundStyle(.secondary)

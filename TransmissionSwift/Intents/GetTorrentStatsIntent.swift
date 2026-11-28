@@ -25,9 +25,10 @@ struct TorrentStatsEntity: TransientAppEntity {
     /// Human-readable one-liner for `displayRepresentation` and tests. Not a
     /// `@Property`, so it doesn't duplicate the fields in the variable picker.
     var summary: String {
-        "\(name): \(status) · \(progressPercent)% · "
-            + "↓ \(ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))) "
-            + "↑ \(ColumnFormatters.humanizedSpeed(Int64(uploadSpeed)))"
+        let progress = (Double(progressPercent) / 100).formatted(.percent)
+        let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
+        let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
+        return String(localized: "\(name): \(status) · \(progress) · down \(down) · up \(up)")
     }
 
     init() {
@@ -43,7 +44,7 @@ struct TorrentStatsEntity: TransientAppEntity {
     init(torrent: Torrent) {
         self.init()
         name = torrent.name
-        status = torrent.status.rawValue.capitalized
+        status = torrent.status.displayLabel
         progressPercent = Int((torrent.progress * 100).rounded())
         downloadSpeed = Int(torrent.downloadSpeed)
         uploadSpeed = Int(torrent.uploadSpeed)
@@ -73,7 +74,7 @@ struct GetTorrentStatsIntent: AppIntent {
         let (profile, service) = try environment.requireService(server)
         let targets = try await TorrentCatalog.targets([torrent], profile: profile, service: service)
         guard let target = targets.first else {
-            throw IntentError(message: "That torrent isn't on \(profile.label).")
+            throw IntentError(message: String(localized: "That torrent isn't on \(profile.label)."))
         }
         let stats = TorrentStatsEntity(torrent: target)
         return .result(value: stats, dialog: "\(stats.summary)")

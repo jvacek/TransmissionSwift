@@ -24,10 +24,15 @@ struct StatusBarView: View {
             supportButtons
             switch store.connection {
             case .connecting:
-                let name = profileStore.activeProfile?.label ?? "server"
-                Text("Connecting to \(name)…")
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+                Group {
+                    if let name = profileStore.activeProfile?.label {
+                        Text("Connecting to \(name)…")
+                    } else {
+                        Text("Connecting…")
+                    }
+                }
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
                 Spacer(minLength: 8)
             case .awaitingKeychain:
                 Text("Waiting for keychain access…")
@@ -148,7 +153,7 @@ struct StatusBarView: View {
                 Button {
                     Task { await store.session.refreshFreeSpace() }
                 } label: {
-                    Label(ColumnFormatters.humanizedSize(freeSpace) + " free", systemImage: "internaldrive")
+                    Label("\(ColumnFormatters.humanizedSize(freeSpace)) free", systemImage: "internaldrive")
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.borderless)

@@ -39,12 +39,18 @@ struct ServerStatsEntity: TransientAppEntity {
         let free = ColumnFormatters.humanizedSize(Int64(freeSpace.value))
         let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
         let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
-        let base = LocalizedText.inflected(
+        guard turtleModeActive else {
+            return LocalizedText.inflected(
+                """
+                \(server): ^[\(torrentCount) torrent](inflect: true) · \(activeCount) active · \
+                \(pausedCount) paused · down \(down) · up \(up) · \(free) free
+                """)
+        }
+        return LocalizedText.inflected(
             """
             \(server): ^[\(torrentCount) torrent](inflect: true) · \(activeCount) active · \
-            \(pausedCount) paused · ↓ \(down) ↑ \(up) · \(free) free
+            \(pausedCount) paused · down \(down) · up \(up) · \(free) free · turtle on
             """)
-        return turtleModeActive ? base + " · turtle on" : base
     }
 
     init() {
@@ -136,7 +142,7 @@ struct GetServerStatsIntent: AppIntent {
                 torrents: torrents, server: profile.label, serverID: profile.id.uuidString,
                 freeSpaceBytes: freeSpaceBytes, turtleModeActive: turtleModeActive)
         } else {
-            throw IntentError(message: "Couldn't reach “\(profile.label)”.")
+            throw IntentError(message: String(localized: "Couldn't reach “\(profile.label)”."))
         }
         return .result(value: stats, dialog: "\(stats.summary)")
     }

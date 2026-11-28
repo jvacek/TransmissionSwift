@@ -324,11 +324,11 @@ struct InspectorGeneralTab: View {
         TagPill(label: label, color: tagColors.color(for: label))
     }
 
-    private func row(_ label: String, _ value: String, monospaced: Bool = false) -> some View {
+    private func row(_ label: LocalizedStringKey, _ value: String, monospaced: Bool = false) -> some View {
         row(label) { valueText(value, monospaced: monospaced) }
     }
 
-    private func row(_ label: String, @ViewBuilder value: () -> some View) -> some View {
+    private func row(_ label: LocalizedStringKey, @ViewBuilder value: () -> some View) -> some View {
         GridRow {
             Text(label)
                 .foregroundStyle(.secondary)

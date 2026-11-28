@@ -196,7 +196,7 @@ private struct SearchFieldView: NSViewRepresentable {
 
     func makeNSView(context: Context) -> NSSearchField {
         let field = NSSearchField()
-        field.placeholderString = "Search torrents"
+        field.placeholderString = String(localized: "Search torrents")
         field.sendsSearchStringImmediately = true
         field.delegate = context.coordinator
         field.setAccessibilityIdentifier("toolbar.search")

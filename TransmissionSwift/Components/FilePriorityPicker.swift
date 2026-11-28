@@ -39,10 +39,10 @@ enum FilePriorityChoice: CaseIterable, Hashable {
 
     var displayLabel: String {
         switch self {
-        case .high: return "High"
-        case .normal: return "Normal"
-        case .low: return "Low"
-        case .skip: return "Skip"
+        case .high: return String(localized: "High")
+        case .normal: return String(localized: "Normal")
+        case .low: return String(localized: "Low")
+        case .skip: return String(localized: "Skip")
         }
     }
 
@@ -87,7 +87,7 @@ struct FilePriorityPicker: View {
     /// Folder rows show a shared priority only when every descendant agrees;
     /// otherwise the chip shows a mixed glyph and the menu applies to all.
     var isMixed: Bool = false
-    var label: String = "File priority"
+    var label: LocalizedStringKey = "File priority"
 
     @Environment(\.colorScheme) private var colorScheme
 

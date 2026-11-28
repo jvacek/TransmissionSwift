@@ -245,7 +245,7 @@ struct AddTorrentSheet: View {
 
     /// A grouped-form toggle row: label leading, switch trailing. A bare
     /// switch-style `Toggle` keeps its switch next to the label outside a Form.
-    private func fullWidthToggle(_ title: String, isOn: Binding<Bool>) -> some View {
+    private func fullWidthToggle(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title)
             Spacer()
@@ -368,8 +368,8 @@ extension UTType {
 extension AddTorrentInputMode {
     fileprivate var label: String {
         switch self {
-        case .file: "File"
-        case .link: "Magnet / URL"
+        case .file: String(localized: "File")
+        case .link: String(localized: "Magnet / URL")
         }
     }
 }

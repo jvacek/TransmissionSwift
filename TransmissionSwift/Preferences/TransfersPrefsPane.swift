@@ -94,7 +94,7 @@ struct TransfersPrefsPane: View {
         store.session.binding(keyPath: keyPath)
     }
 
-    private func queueSizeRow(label: String, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
+    private func queueSizeRow(label: LocalizedStringKey, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
         LabeledContent(label) {
             plainCell(TextField("", value: intBinding(keyPath), format: .number))
         }
@@ -112,7 +112,7 @@ struct TransfersPrefsPane: View {
         }
     }
 
-    private func unitCell(_ field: some View, unit: String) -> some View {
+    private func unitCell(_ field: some View, unit: LocalizedStringKey) -> some View {
         HStack(spacing: 4) {
             field
                 .frame(width: Self.fieldWidth)

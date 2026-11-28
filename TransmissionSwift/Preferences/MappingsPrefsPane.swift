@@ -93,7 +93,7 @@ struct MappingsPrefsPane: View {
     }
 
     static func removalMessage(for name: String) -> String {
-        "\u{201C}\(name)\u{201D} will be deleted. This can't be undone."
+        String(localized: "“\(name)” will be deleted. This can't be undone.")
     }
 
     private func row(_ mapping: OpenMapping) -> some View {
@@ -156,15 +156,15 @@ struct MappingsPrefsPane: View {
     private func scopeLabel(_ scope: MappingServerScope) -> String {
         switch scope {
         case .all:
-            return "All Servers"
+            return String(localized: "All Servers")
         case .local:
-            return "All Local Servers"
+            return String(localized: "All Local Servers")
         case .remote:
-            return "All Remote Servers"
+            return String(localized: "All Remote Servers")
         case .only(let ids):
             let labels = profileStore.profiles.filter { ids.contains($0.id) }.map(\.label)
             switch labels.count {
-            case 0: return "No servers"
+            case 0: return String(localized: "No servers")
             case 1: return labels[0]
             default: return "\(labels[0]) +\(labels.count - 1)"
             }
