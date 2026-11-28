@@ -18,7 +18,8 @@ nonisolated enum ColumnFormatters {
         if bytesPerSecond == 0 { return "\u{2014}" }
         let size = humanizedSize(bytesPerSecond, locale: locale)
         return String(
-            localized: "\(size)/s", locale: locale, comment: "Transfer speed; the placeholder is a size such as 2.2 MB")
+            localized: "\(size)/s", locale: locale,
+            comment: "Transfer speed, such as 2.2 MB/s; the placeholder is a size or unit")
     }
 
     /// Splits `humanizedSpeed` into its numeric and unit parts ("2.2", "MB/s")
@@ -41,7 +42,12 @@ nonisolated enum ColumnFormatters {
             default: break
             }
         }
-        return (value, String(localized: "\(unit)/s", locale: locale, comment: "Transfer speed unit, such as MB/s"))
+        return (
+            value,
+            String(
+                localized: "\(unit)/s", locale: locale,
+                comment: "Transfer speed, such as 2.2 MB/s; the placeholder is a size or unit")
+        )
     }
 
     /// Two units, truncated, with zero units kept ("3d 0h") to match the
