@@ -461,7 +461,7 @@ struct TorrentTableRepresentable: NSViewRepresentable {
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .reannounce:
-                    let item = actionItem("Update Tracker", "megaphone", .reannounce)
+                    let item = actionItem("Reannounce to Trackers", "megaphone", .reannounce)
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .mapping(let mapping):

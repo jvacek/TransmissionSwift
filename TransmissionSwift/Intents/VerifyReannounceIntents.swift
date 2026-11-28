@@ -36,9 +36,9 @@ struct VerifyTorrentsIntent: AppIntent {
     }
 }
 
-/// Asks the trackers for more peers (re-announce).
+/// Asks the trackers for more peers (reannounce).
 struct ReannounceTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Re-announce Torrents"
+    static let title: LocalizedStringResource = "Reannounce Torrents"
     static var description: IntentDescription? {
         IntentDescription(
             "Asks the trackers for more peers for the given torrents on a Transmission server. Torrents is required: re-announcing a whole large library can stall the daemon."
@@ -63,6 +63,6 @@ struct ReannounceTorrentsIntent: AppIntent {
         }
         return .result(
             dialog:
-                "Re-announced \(targets.count) torrent\(targets.count == 1 ? "" : "s") on \(profile.label).")
+                "Reannounced \(targets.count) torrent\(targets.count == 1 ? "" : "s") on \(profile.label).")
     }
 }

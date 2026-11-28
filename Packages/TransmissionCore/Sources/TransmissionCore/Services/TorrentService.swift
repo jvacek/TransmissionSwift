@@ -106,7 +106,7 @@ public protocol TorrentMutating: Sendable {
     func remove(_ ids: [Torrent.ID], deleteLocalData: Bool) async throws
     func verify(_ ids: [Torrent.ID]) async throws
 
-    /// Re-announce the given torrents to their trackers. Maps to RPC
+    /// Reannounce the given torrents to their trackers. Maps to RPC
     /// `torrent-reannounce` ("ask tracker for more peers").
     func reannounce(_ ids: [Torrent.ID]) async throws
 

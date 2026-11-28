@@ -414,7 +414,7 @@ private struct TorrentCommands: Commands {
             }
             .disabled(!canAct)
 
-            Button("Update Tracker") {
+            Button("Reannounce to Trackers") {
                 torrentStore.perform(.reannounce, ids: ids)
             }
             .disabled(!canAct)

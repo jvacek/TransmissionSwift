@@ -8,7 +8,7 @@ import Observation
 
 private let logger = Logger(subsystem: "net.jvacek.TransmissionSwift", category: "actions")
 
-/// Every torrent mutation: start/stop/verify/re-announce, per-file and
+/// Every torrent mutation: start/stop/verify/reannounce, per-file and
 /// per-torrent options, labels, location, rename, add, and the staged remove
 /// confirmation.
 ///
