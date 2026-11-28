@@ -40,25 +40,25 @@ struct GeneralPrefsPane: View {
             }
             Section {
                 secondsRow(
-                    "Full refresh interval", value: $pollingInterval,
+                    "Full torrent list", value: $pollingInterval,
                     help:
-                        "How often the whole list refreshes, between \(Int(PollingIntervals.refresh.lowerBound)) and \(Int(PollingIntervals.refresh.upperBound)) seconds"
+                        "How often every torrent is reloaded, between \(Int(PollingIntervals.refresh.lowerBound)) and \(Int(PollingIntervals.refresh.upperBound)) seconds"
                 )
                 secondsRow(
-                    "Incremental refresh interval", value: $incrementalPollingInterval,
+                    "Incremental changes", value: $incrementalPollingInterval,
                     help:
-                        "How often changed torrents refresh, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds and never above the full refresh interval"
+                        "How often changed torrents are fetched, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds, and never longer than the full torrent list interval"
                 )
                 secondsRow(
-                    "Free space interval", value: $freeSpaceInterval,
+                    "Free space", value: $freeSpaceInterval,
                     help:
                         "How often free disk space is re-read, between \(Int(PollingIntervals.freeSpace.lowerBound)) and \(Int(PollingIntervals.freeSpace.upperBound)) seconds"
                 )
             } header: {
-                Text("Connection")
+                Text("Refresh Intervals")
             } footer: {
                 Text(
-                    "Changed torrents and the inspector refresh between full refreshes."
+                    "The full torrent list reloads every torrent. In between, incremental changes fetch only the torrents that changed, including the selected torrent's details."
                 )
             }
             Section("Sidebar") {
