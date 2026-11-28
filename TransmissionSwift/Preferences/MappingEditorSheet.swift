@@ -176,14 +176,17 @@ struct MappingEditorSheet: View {
             Text(model.existing == nil ? "Add Mapping" : "Edit Mapping")
                 .font(.headline)
 
-            TextField("Name", text: $model.name, prompt: Text("e.g. Finder"))
+            TextField("Name", text: $model.name, prompt: Text(verbatim: "\(String(localized: "e.g.")) Finder"))
                 .textFieldStyle(.roundedBorder)
 
             VStack(alignment: .leading, spacing: 6) {
                 TextField(
                     "Template",
                     text: $model.template,
-                    prompt: Text("e.g. file:///Volumes/transmission/{folder}")
+                    prompt: Text(
+                        verbatim:
+                            "\(String(localized: "e.g.", comment: "Introduces the example template in the mapping editor")) file:///Volumes/transmission/{folder}"
+                    )
                 )
                 .textFieldStyle(.roundedBorder)
                 .font(.system(.body, design: .monospaced))
@@ -262,8 +265,9 @@ struct MappingEditorSheet: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
+                    let schemeExample = "https://"
                     Text(
-                        "This template can't form a valid URL. Check the placeholders and the scheme; for example, https:// needs {host}."
+                        "This template can't form a valid URL. Check the placeholders and the scheme; for example, \(schemeExample) needs \(OpenMappingPlaceholders.Token.host)."
                     )
                     .font(.caption)
                     .foregroundStyle(.red)
@@ -419,7 +423,7 @@ struct MappingEditorSheet: View {
     /// (ENABLE_USER_SELECTED_FILES) covers reading the app's bundle ID.
     private func chooseApp() {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "Choose an App")
+        panel.title = String(localized: "Choose App")
         panel.prompt = String(localized: "Choose")
         panel.canChooseFiles = true
         panel.canChooseDirectories = false

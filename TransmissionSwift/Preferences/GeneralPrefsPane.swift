@@ -152,8 +152,8 @@ struct GeneralPrefsPane: View {
         help: LocalizedStringKey
     ) -> some View {
         NumberRow(
-            title: title, value: value, format: .number.precision(.fractionLength(0)), unit: "sec",
-            description: description
+            title: title, value: value, format: .number.precision(.fractionLength(0)),
+            unit: UnitDuration.seconds.symbol, description: description
         )
         .help(help)
     }

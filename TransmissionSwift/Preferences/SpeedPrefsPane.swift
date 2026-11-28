@@ -51,7 +51,9 @@ struct SpeedPrefsPane: View {
     }
 
     private func limitRow(label: LocalizedStringKey, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
-        NumberRow(title: label, value: intBinding(keyPath), format: .number, unit: "KB/s")
+        NumberRow(
+            title: label, value: intBinding(keyPath), format: .number,
+            unit: ColumnFormatters.kilobyteRateSymbol)
     }
 
     private func boolBinding(_ keyPath: WritableKeyPath<SessionSettings, Bool>) -> Binding<Bool> {

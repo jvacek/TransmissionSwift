@@ -43,9 +43,9 @@ struct TorrentEntity: AppEntity, URLRepresentableEntity, Identifiable, Hashable,
     /// limit values below are always present, so this pair is what tells a
     /// shortcut whether they mean anything (0 is "no limit", not "unset").
     @Property(title: "Download Limited") var downloadLimited: Bool
-    @Property(title: "Download Limit (KB/s)") var downloadLimitKBps: Int
+    @Property(title: "Download Limit") var downloadLimit: Measurement<UnitInformationStorage>
     @Property(title: "Upload Limited") var uploadLimited: Bool
-    @Property(title: "Upload Limit (KB/s)") var uploadLimitKBps: Int
+    @Property(title: "Upload Limit") var uploadLimit: Measurement<UnitInformationStorage>
 
     init(torrent: Torrent, serverID: String) {
         self.serverID = serverID
@@ -61,9 +61,9 @@ struct TorrentEntity: AppEntity, URLRepresentableEntity, Identifiable, Hashable,
         labels = torrent.labels.joined(separator: ", ")
         tracker = torrent.primaryTracker
         downloadLimited = torrent.options.downloadLimited
-        downloadLimitKBps = torrent.options.downloadLimitKBps
+        downloadLimit = Measurement(value: Double(torrent.options.downloadLimitKBps), unit: .kilobytes)
         uploadLimited = torrent.options.uploadLimited
-        uploadLimitKBps = torrent.options.uploadLimitKBps
+        uploadLimit = Measurement(value: Double(torrent.options.uploadLimitKBps), unit: .kilobytes)
     }
 
     /// Splits a `"<serverUUID>/<torrentID>"` identifier, or nil when it isn't one.

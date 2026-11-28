@@ -242,7 +242,8 @@ struct AppIntentTests {
         #expect(entity.tracker == torrent.primaryTracker)
         #expect(entity.labels == torrent.labels.joined(separator: ", "))
         #expect(entity.downloadLimited == torrent.options.downloadLimited)
-        #expect(entity.downloadLimitKBps == torrent.options.downloadLimitKBps)
+        #expect(entity.downloadLimit.value == Double(torrent.options.downloadLimitKBps))
+        #expect(entity.downloadLimit.unit == .kilobytes)
     }
 
     @Test func torrentEntityParsesItsIdentifier() throws {

@@ -21,6 +21,8 @@ private let logger = Logger(subsystem: "net.jvacek.TransmissionSwift", category:
 struct TransmissionSwiftApp: App {
     /// The main scene's id, and the name AppKit autosaves its frame under.
     static let mainWindowID = "main"
+    /// The product name. Not copy, so it stays out of the catalogue.
+    static let appName = "TransmissionSwift"
 
     @State private var profileStore: ServerProfileStore
     @State private var mappingStore: OpenMappingStore
@@ -216,7 +218,7 @@ struct TransmissionSwiftApp: App {
     }
 
     var body: some Scene {
-        Window("TransmissionSwift", id: Self.mainWindowID) {
+        Window(Self.appName, id: Self.mainWindowID) {
             ContentView(
                 connection: connection,
                 snapshotMode: snapshotPath != nil,

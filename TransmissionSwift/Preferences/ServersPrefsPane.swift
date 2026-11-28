@@ -260,7 +260,7 @@ struct ServerProfileForm: View {
             Form {
                 Section("Connection") {
                     TextField("Label", text: $fields.label, prompt: Text("Home NAS"))
-                    TextField("Host", text: $fields.host, prompt: Text("localhost"))
+                    TextField("Host", text: $fields.host, prompt: Text(verbatim: "localhost"))
                     TextField(
                         "Port",
                         value: $fields.port,
@@ -422,7 +422,10 @@ struct ServerProfileForm: View {
         do {
             let info = try await client.sessionGet()
             testFailed = false
-            testMessage = String(localized: "Connected · Transmission \(info.version) (RPC \(info.rpcVersion))")
+            let connected = String(localized: "Connected")
+            let version = String(
+                localized: "Transmission \(info.version) (RPC \(info.rpcVersion))")
+            testMessage = "\(connected) · \(version)"
         } catch {
             testFailed = true
             testMessage = error.localizedDescription

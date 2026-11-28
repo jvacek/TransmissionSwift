@@ -91,7 +91,7 @@ private struct TagColorRadioPicker: View {
                     }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("No colour")
+            .accessibilityLabel("No Colour")
         }
     }
 }

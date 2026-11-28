@@ -9,6 +9,15 @@ import TransmissionCore
 /// sheet's insert menu, its reference popover and its preset menu. Kept in
 /// one place so the two placeholder surfaces cannot drift apart.
 enum OpenMappingPlaceholders {
+    /// The template tokens users type. Interpolated into the help copy so the
+    /// token itself stays data and only the words are translatable.
+    enum Token {
+        static let file = "{file}"
+        static let fileAbsolute = "{fileAbsolute}"
+        static let host = "{host}"
+        static let passwordEncoded = "{password-encoded}"
+    }
+
     /// Single source of truth for the template placeholders: drives both the
     /// "Insert placeholder" menu and the reference popover, so the two can't
     /// drift apart.
@@ -17,14 +26,14 @@ enum OpenMappingPlaceholders {
             title: "File",
             items: [
                 PlaceholderItem(
-                    token: "{file}",
+                    token: Token.file,
                     summary:
                         "The file or folder being opened, relative to the folder the torrent is saved under."
                 ),
                 PlaceholderItem(
-                    token: "{fileAbsolute}",
+                    token: Token.fileAbsolute,
                     summary:
-                        "Same as {file}, but prefixed with the torrent's full download folder (absolute path)."
+                        "Same as \(Token.file), but prefixed with the torrent's full download folder (absolute path)."
                 ),
             ]
         ),
@@ -42,15 +51,16 @@ enum OpenMappingPlaceholders {
         PlaceholderGroup(
             title: "Server",
             items: [
-                PlaceholderItem(token: "{host}", summary: "Server host."),
+                PlaceholderItem(token: Token.host, summary: "Server host."),
                 PlaceholderItem(token: "{port}", summary: "Server port."),
                 PlaceholderItem(token: "{user}", summary: "Server username (empty when unset)."),
                 PlaceholderItem(
                     token: "{password}",
                     summary:
-                        "Raw password. Avoid it when it can contain / or %. Prefer {password-encoded}."),
+                        "Raw password. Avoid it when it can contain / or %. Prefer \(Token.passwordEncoded)."
+                ),
                 PlaceholderItem(
-                    token: "{password-encoded}",
+                    token: Token.passwordEncoded,
                     summary: "Percent-encoded password, safe to embed for basic auth."),
                 PlaceholderItem(
                     token: "{download-dir}", summary: "The daemon's default download folder."),
@@ -148,13 +158,15 @@ struct PlaceholderReferenceView: View {
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("How {file} resolves")
+                    Text("How \(OpenMappingPlaceholders.Token.file) resolves")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text("Torrent list, single-file torrent: the file itself, e.g. myfile.txt")
-                    Text("Torrent list, multi-file torrent: the torrent's folder, e.g. Series1/")
-                    Text("Files tab, one file selected: that file, e.g. Series1/Episode1")
-                    Text("{fileAbsolute} is the same path, prefixed with the torrent's download folder.")
+                    Text("Torrent list, single-file torrent: the file itself, e.g. \("myfile.txt")")
+                    Text("Torrent list, multi-file torrent: the torrent's folder, e.g. \(("Series1/"))")
+                    Text("Files tab, one file selected: that file, e.g. \(("Series1/Episode1"))")
+                    Text(
+                        "\(OpenMappingPlaceholders.Token.fileAbsolute) is the same path, prefixed with the torrent's download folder."
+                    )
                 }
                 .font(.caption)
             }

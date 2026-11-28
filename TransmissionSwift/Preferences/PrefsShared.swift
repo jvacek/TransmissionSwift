@@ -146,7 +146,9 @@ struct NumberRow<Format: ParseableFormatStyle>: View where Format.FormatOutput =
     let title: LocalizedStringKey
     @Binding var value: Format.FormatInput
     let format: Format
-    var unit: LocalizedStringKey? = nil
+    /// A resolved unit symbol, such as `kB/s`. Units come from the platform
+    /// (`Unit.symbol`), never from the catalogue, so they are not copy.
+    var unit: String? = nil
     /// Shown under the title in secondary text, as the form styles a second label line.
     var description: LocalizedStringKey? = nil
 

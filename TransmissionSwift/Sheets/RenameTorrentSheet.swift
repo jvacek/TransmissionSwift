@@ -29,7 +29,7 @@ struct RenameTorrentSheet: View {
             Text("Rename Torrent")
                 .font(.headline)
             if let current = currentName {
-                Text("“\(current)”")
+                Text(verbatim: "“\(current)”")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

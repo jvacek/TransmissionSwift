@@ -15,7 +15,7 @@ struct AboutView: View {
                 .resizable()
                 .frame(width: 64, height: 64)
 
-            Text("TransmissionSwift")
+            Text(verbatim: "TransmissionSwift")
                 .font(.title2)
                 .fontWeight(.medium)
 
@@ -23,10 +23,9 @@ struct AboutView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            Link(
-                "github.com/jvacek/TransmissionSwift",
-                destination: URL(string: "https://github.com/jvacek/TransmissionSwift")!
-            )
+            Link(destination: URL(string: "https://github.com/jvacek/TransmissionSwift")!) {
+                Text(verbatim: "github.com/jvacek/TransmissionSwift")
+            }
             .font(.subheadline)
 
             Divider()

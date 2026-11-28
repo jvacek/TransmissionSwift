@@ -28,7 +28,13 @@ struct TorrentStatsEntity: TransientAppEntity {
         let progress = (Double(progressPercent) / 100).formatted(.percent)
         let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
         let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
-        return String(localized: "\(name): \(status) · \(progress) · down \(down) · up \(up)")
+        let parts = [
+            status,
+            progress,
+            String(localized: "down \(down)"),
+            String(localized: "up \(up)"),
+        ]
+        return "\(name): \(parts.joined(separator: " · "))"
     }
 
     init() {

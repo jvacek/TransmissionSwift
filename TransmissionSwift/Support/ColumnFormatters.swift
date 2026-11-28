@@ -14,6 +14,12 @@ nonisolated enum ColumnFormatters {
         byteCountStyle(locale).format(bytes)
     }
 
+    /// The unit the speed limits are expressed in, such as `kB/s`. A symbol, so
+    /// it is data and stays out of the catalogue.
+    static var kilobyteRateSymbol: String {
+        String(localized: "\(UnitInformationStorage.kilobytes.symbol)/s")
+    }
+
     static func humanizedSpeed(_ bytesPerSecond: Int64, locale: Locale = .autoupdatingCurrent) -> String {
         if bytesPerSecond == 0 { return "\u{2014}" }
         let size = humanizedSize(bytesPerSecond, locale: locale)

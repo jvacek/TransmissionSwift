@@ -187,7 +187,7 @@ struct FilePriorityPicker: View {
     VStack(spacing: 0) {
         HStack(spacing: 4) {
             Spacer()
-            Text("21.8 GB")
+            Text(verbatim: "21.8 GB")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
             FilePriorityPicker(choice: .constant(.normal))
@@ -198,7 +198,7 @@ struct FilePriorityPicker: View {
 
         HStack(spacing: 4) {
             Spacer()
-            Text("658.8 MB")
+            Text(verbatim: "658.8 MB")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
             FilePriorityPicker(choice: .constant(.high))

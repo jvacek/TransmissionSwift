@@ -177,10 +177,18 @@ struct AddTorrentSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             AddTorrentSectionLabel(title: "Magnet Link or URL", systemImage: "link")
             sourceBox(
-                TextField("magnet:… or https://…", text: $linkString)
-                    .textFieldStyle(.plain)
-                    .monospaced()
-                    .focused($focusedField, equals: .link)
+                TextField(
+                    text: $linkString,
+                    prompt: Text(
+                        verbatim:
+                            "magnet:… \(String(localized: "or", comment: "Conjunction between the two example link formats in the add-torrent field")) https://…"
+                    )
+                ) {
+                    EmptyView()
+                }
+                .textFieldStyle(.plain)
+                .monospaced()
+                .focused($focusedField, equals: .link)
             )
         }
     }

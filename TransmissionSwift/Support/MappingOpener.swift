@@ -166,7 +166,7 @@ enum MappingOpener {
                 dispatch(url, mapping: mapping, store: store)
             } catch {
                 store.lastActionError = .failed(
-                    message: String(localized: "Could not save the access permission: \(error.localizedDescription)"))
+                    message: String(localized: "Could not save access permission: \(error.localizedDescription)"))
             }
         }
     }
