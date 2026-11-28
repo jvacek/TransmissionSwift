@@ -40,14 +40,14 @@ struct GeneralPrefsPane: View {
             }
             Section {
                 secondsRow(
-                    "Refresh interval", value: $pollingInterval,
+                    "Full refresh interval", value: $pollingInterval,
                     help:
                         "How often the whole list refreshes, between \(Int(PollingIntervals.refresh.lowerBound)) and \(Int(PollingIntervals.refresh.upperBound)) seconds"
                 )
                 secondsRow(
                     "Incremental refresh interval", value: $incrementalPollingInterval,
                     help:
-                        "How often changed torrents refresh, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds and never above the refresh interval"
+                        "How often changed torrents refresh, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds and never above the full refresh interval"
                 )
                 secondsRow(
                     "Free space interval", value: $freeSpaceInterval,
