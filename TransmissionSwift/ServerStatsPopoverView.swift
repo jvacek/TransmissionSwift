@@ -60,6 +60,6 @@ struct ServerStatsPopoverView: View {
     private func ratioText(_ stats: SessionStats.Stats) -> String {
         guard stats.downloadedBytes > 0 else { return "\u{2014}" }
         let ratio = Double(stats.uploadedBytes) / Double(stats.downloadedBytes)
-        return String(format: "%.2f", ratio)
+        return ratio.formatted(.number.precision(.fractionLength(2)))
     }
 }

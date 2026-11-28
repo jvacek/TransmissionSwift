@@ -23,7 +23,7 @@ struct ProgressBar: View {
                 .progressViewStyle(.linear)
                 .tint(tint)
                 .frame(maxWidth: .infinity)
-            Text("\(Int(value * 100))%")
+            Text(value, format: .percent.precision(.fractionLength(0)))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .frame(width: 40, alignment: .trailing)
