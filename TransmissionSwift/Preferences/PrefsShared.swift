@@ -137,6 +137,34 @@ extension SessionModel {
     }
 }
 
+/// A numeric settings row: label leading, a bordered field and an optional
+/// unit trailing. A grouped `Form` restyles a row whose content is a lone
+/// `TextField`: borderless, taller, and with the field's own title drawn
+/// beside the value. Keeping the field in a stack with its title hidden
+/// avoids all three, and the hidden title still names it for VoiceOver.
+struct NumberRow<Format: ParseableFormatStyle>: View where Format.FormatOutput == String {
+    let title: LocalizedStringKey
+    @Binding var value: Format.FormatInput
+    let format: Format
+    var unit: LocalizedStringKey? = nil
+
+    var body: some View {
+        LabeledContent(title) {
+            HStack(spacing: 6) {
+                TextField(title, value: $value, format: format)
+                    .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
+                    .multilineTextAlignment(.trailing)
+                    .monospacedDigit()
+                    .frame(width: 64)
+                if let unit {
+                    Text(unit).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+}
+
 #if DEBUG
 // MARK: - Preview support
 

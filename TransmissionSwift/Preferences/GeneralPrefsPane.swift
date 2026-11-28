@@ -148,26 +148,10 @@ struct GeneralPrefsPane: View {
         }
     }
 
-    /// A whole-seconds field with a fixed unit slot, so every interval row has
-    /// the same geometry and the numbers line up with each other and with the
-    /// switches in the sections above. Laid out by hand because a
-    /// `LabeledContent` sizes its content column instead of reaching the row's
-    /// trailing edge, which left the fields short of the switches.
     private func secondsRow(_ title: LocalizedStringKey, value: Binding<Double>, help: LocalizedStringKey) -> some View
     {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(title)
-            Spacer(minLength: 24)
-            TextField("", value: value, format: .number.precision(.fractionLength(0)))
-                .multilineTextAlignment(.trailing)
-                .monospacedDigit()
-                .frame(width: 60)
-                .accessibilityLabel(title)
-            Text("^[\(Int(value.wrappedValue)) second](inflect: true)")
-                .foregroundStyle(.secondary)
-                .frame(width: 56, alignment: .leading)
-        }
-        .help(help)
+        NumberRow(title: title, value: value, format: .number.precision(.fractionLength(0)), unit: "sec")
+            .help(help)
     }
 }
 

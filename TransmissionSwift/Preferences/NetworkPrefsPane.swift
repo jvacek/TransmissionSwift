@@ -16,10 +16,8 @@ struct NetworkPrefsPane: View {
         if store.isConnected {
             Form {
                 Section {
-                    LabeledContent("Peer listening port") {
-                        TextField("Port", value: intBinding(\.peerPort), format: .number.grouping(.never))
-                            .frame(width: 80)
-                    }
+                    NumberRow(
+                        title: "Peer listening port", value: intBinding(\.peerPort), format: .number.grouping(.never))
                     Toggle("Pick random port on launch", isOn: boolBinding(\.peerPortRandomOnStart))
                     Toggle("Enable UPnP/NAT-PMP port forwarding", isOn: boolBinding(\.portForwardingEnabled))
                     LabeledContent("Port status") {

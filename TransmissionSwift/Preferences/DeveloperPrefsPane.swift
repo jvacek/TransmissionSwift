@@ -61,10 +61,7 @@ struct DeveloperPrefsPane: View {
                 Toggle("Only capture torrents visible with current filters", isOn: $respectFilters)
                 Toggle("Limit torrent count", isOn: $limitEnabled)
                 if limitEnabled {
-                    LabeledContent("Max torrents") {
-                        TextField("", value: $limitValue, format: .number)
-                            .frame(width: 52)
-                    }
+                    NumberRow(title: "Max torrents", value: $limitValue, format: .number)
                 }
             } header: {
                 Text("Scope")

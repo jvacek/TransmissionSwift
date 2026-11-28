@@ -8,17 +8,21 @@ import TransmissionCore
 struct TransfersPrefsPane: View {
     @Environment(TorrentStore.self) private var store
 
-    private static let fieldWidth: CGFloat = 60
-    private static let unitSlotWidth: CGFloat = 34
-
     var body: some View {
         if store.isConnected {
             Form {
                 Section {
+                    // Titled and labels-hidden for the same reason as `NumberRow`.
+                    // Same shape as `NumberRow`: a grouped Form restyles a bare
+                    // TextField row, so the field sits in a stack with its title hidden.
                     LabeledContent("Default folder") {
-                        TextField("", text: stringBinding(\.downloadDirectory))
-                            .monospaced()
-                            .multilineTextAlignment(.trailing)
+                        HStack {
+                            TextField("Default folder", text: stringBinding(\.downloadDirectory))
+                                .labelsHidden()
+                                .textFieldStyle(.roundedBorder)
+                                .monospaced()
+                                .frame(maxWidth: 280)
+                        }
                     }
                 } header: {
                     Text("Downloads")
@@ -29,20 +33,13 @@ struct TransfersPrefsPane: View {
                 Section {
                     Toggle("Stop seeding at ratio", isOn: boolBinding(\.seedRatioLimited))
                     if store.session.effectiveSessionSettings.seedRatioLimited {
-                        LabeledContent("Ratio") {
-                            plainCell(
-                                TextField(
-                                    "", value: ratioBinding,
-                                    format: .number.precision(.fractionLength(1))))
-                        }
+                        NumberRow(title: "Ratio", value: ratioBinding, format: .number.precision(.fractionLength(1)))
                     }
                     Toggle("Stop seeding when idle", isOn: boolBinding(\.idleSeedingLimitEnabled))
                     if store.session.effectiveSessionSettings.idleSeedingLimitEnabled {
-                        LabeledContent("Idle for") {
-                            unitCell(
-                                TextField("", value: intBinding(\.idleSeedingLimitMinutes), format: .number),
-                                unit: "min")
-                        }
+                        NumberRow(
+                            title: "Idle for", value: intBinding(\.idleSeedingLimitMinutes), format: .number,
+                            unit: "min")
                     }
                 } header: {
                     Text("Global Seeding Defaults")
@@ -53,19 +50,17 @@ struct TransfersPrefsPane: View {
                 Section {
                     Toggle("Limit simultaneous downloads", isOn: boolBinding(\.downloadQueueEnabled))
                     if store.session.effectiveSessionSettings.downloadQueueEnabled {
-                        queueSizeRow(label: "Download queue", keyPath: \.downloadQueueSize)
+                        NumberRow(title: "Download queue", value: intBinding(\.downloadQueueSize), format: .number)
                     }
                     Toggle("Limit simultaneous seeds", isOn: boolBinding(\.seedQueueEnabled))
                     if store.session.effectiveSessionSettings.seedQueueEnabled {
-                        queueSizeRow(label: "Seed queue", keyPath: \.seedQueueSize)
+                        NumberRow(title: "Seed queue", value: intBinding(\.seedQueueSize), format: .number)
                     }
                     Toggle("Treat idle torrents as stalled", isOn: boolBinding(\.queueStalledEnabled))
                     if store.session.effectiveSessionSettings.queueStalledEnabled {
-                        LabeledContent("Stalled after") {
-                            unitCell(
-                                TextField("", value: intBinding(\.queueStalledMinutes), format: .number),
-                                unit: "min")
-                        }
+                        NumberRow(
+                            title: "Stalled after", value: intBinding(\.queueStalledMinutes), format: .number,
+                            unit: "min")
                     }
                 } header: {
                     Text("Queue")
@@ -92,35 +87,6 @@ struct TransfersPrefsPane: View {
 
     private func intBinding(_ keyPath: WritableKeyPath<SessionSettings, Int>) -> Binding<Int> {
         store.session.binding(keyPath: keyPath)
-    }
-
-    private func queueSizeRow(label: LocalizedStringKey, keyPath: WritableKeyPath<SessionSettings, Int>) -> some View {
-        LabeledContent(label) {
-            plainCell(TextField("", value: intBinding(keyPath), format: .number))
-        }
-    }
-
-    /// Numeric cells share one geometry — a 60pt field plus a fixed unit slot —
-    /// so fields line up and every row renders at the same height, whether or
-    /// not the row carries a unit suffix.
-    private func plainCell(_ field: some View) -> some View {
-        HStack(spacing: 4) {
-            field
-                .frame(width: Self.fieldWidth)
-                .multilineTextAlignment(.trailing)
-            Color.clear.frame(width: Self.unitSlotWidth)
-        }
-    }
-
-    private func unitCell(_ field: some View, unit: LocalizedStringKey) -> some View {
-        HStack(spacing: 4) {
-            field
-                .frame(width: Self.fieldWidth)
-                .multilineTextAlignment(.trailing)
-            Text(unit)
-                .foregroundStyle(.secondary)
-                .frame(width: Self.unitSlotWidth, alignment: .leading)
-        }
     }
 
     private func stringBinding(_ keyPath: WritableKeyPath<SessionSettings, String>) -> Binding<String> {
