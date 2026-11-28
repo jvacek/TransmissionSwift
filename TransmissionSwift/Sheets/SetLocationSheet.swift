@@ -17,7 +17,6 @@ struct SetLocationSheet: View {
     @Environment(TorrentStore.self) private var store
     @Binding var isPresented: Bool
     let ids: [Torrent.ID]
-    var serverName: String? = nil
 
     @State private var location: String = ""
     @State private var moveData = true
@@ -47,7 +46,6 @@ struct SetLocationSheet: View {
                 path: $location,
                 defaultDirectory: store.list.downloadDirectory,
                 folders: suggestions,
-                serverName: serverName,
                 torrentName: ids.count == 1
                     ? store.list.torrents.first { ids.contains($0.id) }?.name
                     : nil,
@@ -156,7 +154,7 @@ struct SetLocationSheet: View {
 
 #if DEBUG
 #Preview("Set Location") {
-    SetLocationSheet(isPresented: .constant(true), ids: [2], serverName: "Home NAS")
+    SetLocationSheet(isPresented: .constant(true), ids: [2])
         .environment(previewTorrentStore)
         .environment(TagColorStore())
         .frame(width: 460)

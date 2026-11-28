@@ -123,7 +123,6 @@ struct ServerPathField: View {
     @Binding var path: String
     let defaultDirectory: String?
     let folders: [String]
-    var serverName: String? = nil
     var placeholder: String = "ISOs or /media/torrents"
     /// Torrent name appended to the "Full path" line so it reads as the complete
     /// path the torrent will be created at. Nil omits it (e.g. bulk Set
@@ -183,42 +182,55 @@ struct ServerPathField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             field
-            if base != nil {
-                caption("Relative to the default download folder. Below is the fully expanded path:")
-            } else {
-                caption("The default download folder is unknown, so enter a full path starting with /.")
-            }
-            // Without a known default folder a relative entry has nothing to
-            // resolve against, so only a rooted path is a real full path.
-            if base != nil || trimmedInput.hasPrefix("/") {
-                Text(wrappedPathDisplay)
-                    .font(.caption.monospaced())
-                    .textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
             if startsWithTilde {
+                // Escaped: an unescaped "~" pair parses as Markdown strikethrough.
                 warning(
-                    "~ isn't expanded on the server, so this creates a folder named “~”. Enter the full path instead.")
+                    "The server does not expand \\~, so this creates a folder named “\\~”. Enter the full path instead."
+                )
             } else if isRootTarget {
                 warning("The filesystem root is an unusual location.")
             } else if isNewFolder {
                 caption("New folder: the daemon needs it to exist and be writable.")
             }
-            DisclosureGroup("More about paths", isExpanded: $helpExpanded) {
-                VStack(alignment: .leading, spacing: 2) {
-                    caption("Start with / for a full path from the server's root.")
-                    if let serverName, !serverName.isEmpty {
-                        caption("Paths are on \(serverName), not on this Mac.")
-                    } else {
-                        caption("Paths are on the server, not on this Mac.")
-                    }
-                    caption("~ isn't expanded, because the app can't know the server's home folder.")
+            disclosureToggle
+            if helpExpanded {
+                if base != nil {
+                    caption("Relative to the default download folder. Below is the fully expanded path:")
+                } else {
+                    caption("The default download folder is unknown, so enter a full path starting with /.")
                 }
+                // Without a known default folder a relative entry has nothing to
+                // resolve against, so only a rooted path is a real full path.
+                if base != nil || trimmedInput.hasPrefix("/") {
+                    Text(wrappedPathDisplay)
+                        .font(.caption.monospaced())
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+    }
+
+    /// A plain button rather than `DisclosureGroup`, whose macOS label only
+    /// responds on the chevron; here the whole row toggles.
+    private var disclosureToggle: some View {
+        Button {
+            withAnimation(.snappy) { helpExpanded.toggle() }
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.right")
+                    .imageScale(.small)
+                    .rotationEffect(.degrees(helpExpanded ? 90 : 0))
+                Text("More about paths")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
+            .padding(.vertical, 2)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityValue(helpExpanded ? "Expanded" : "Collapsed")
     }
 
     private func caption(_ text: LocalizedStringKey) -> some View {
@@ -294,8 +306,7 @@ struct ServerPathField: View {
     return ServerPathField(
         path: $path,
         defaultDirectory: "/downloads",
-        folders: ["Linux ISOs", "Creative", "Movies/Marvel"],
-        serverName: "Home NAS"
+        folders: ["Linux ISOs", "Creative", "Movies/Marvel"]
     )
     .padding(20)
     .frame(width: 460)

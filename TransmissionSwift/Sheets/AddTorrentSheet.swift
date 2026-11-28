@@ -16,7 +16,6 @@ struct AddTorrentSheet: View {
 
     var initialMode: AddTorrentInputMode = .file
     var prefilledURL: URL? = nil
-    var serverName: String? = nil
 
     private enum Field: Hashable { case link, destination }
 
@@ -205,7 +204,6 @@ struct AddTorrentSheet: View {
                         path: $destination,
                         defaultDirectory: store.list.downloadDirectory,
                         folders: knownFolders,
-                        serverName: serverName,
                         torrentName: expectedTorrentName)
                 }
                 Divider().gridCellColumns(2)

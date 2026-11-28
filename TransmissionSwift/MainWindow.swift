@@ -152,8 +152,7 @@ struct MainWindow: View {
                 AddTorrentSheet(
                     isPresented: $ui.showAddTorrent,
                     initialMode: ui.addTorrentStartMode,
-                    prefilledURL: ui.addTorrentPrefilledURL,
-                    serverName: profileStore.activeProfile?.label
+                    prefilledURL: ui.addTorrentPrefilledURL
                 )
             }
             .sheet(isPresented: $ui.showEditLabels) {
@@ -165,8 +164,7 @@ struct MainWindow: View {
             .sheet(isPresented: $ui.showSetLocation) {
                 SetLocationSheet(
                     isPresented: $ui.showSetLocation,
-                    ids: ui.setLocationTargetIDs,
-                    serverName: profileStore.activeProfile?.label
+                    ids: ui.setLocationTargetIDs
                 )
             }
             .sheet(isPresented: $ui.showRenameTorrent) {
