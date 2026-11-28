@@ -104,8 +104,23 @@ struct InspectorTrackersTab: View {
         // Legacy snapshots carry stats without an announce URL; there is
         // nothing to edit.
         let editable = store.actionsEnabled && !tracker.announce.isEmpty
-        let card = TrackerCard(tracker: tracker, canRemove: editable) {
-            requestRemoval(of: tracker)
+        let card = TrackerCard(tracker: tracker) {
+            if editable {
+                // Same menu as the right-click one: one entry point, one set
+                // of actions.
+                Menu {
+                    trackerMenu(for: tracker)
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.button)
+                .buttonStyle(.borderless)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help("Tracker actions")
+                .accessibilityLabel("Actions for \(tracker.host)")
+                .accessibilityIdentifier("inspector.trackers.menu")
+            }
         }
         if editable {
             card.contextMenu {
@@ -134,17 +149,25 @@ struct InspectorTrackersTab: View {
         }
     }
 
-    /// Everything that rewrites the announce list: swapping one URL, removing
-    /// an entry, and re-tiering, which is a reorder of the same list. Joining a
-    /// tier makes the tracker race with its members; a tier past the last one
-    /// becomes a new backup.
+    /// The tracker card's actions: asking the daemon to reannounce (a
+    /// torrent-wide call), swapping the URL, removing the entry, and
+    /// re-tiering, which is a reorder of the same list. Joining a tier makes
+    /// the tracker race with its members; a tier past the last one becomes a
+    /// new backup.
     @ViewBuilder
     private func trackerMenu(for tracker: Tracker) -> some View {
+        Button("Reannounce to Trackers") {
+            Task { await store.actions.reannounce([torrent.id]) }
+        }
+        Divider()
         Button("Change Announce URL…") {
             editingTracker = tracker
         }
-        Button("Remove Tracker", role: .destructive) {
+        Button(role: .destructive) {
             requestRemoval(of: tracker)
+        } label: {
+            // Role alone does not redden every menu style.
+            Text("Remove Tracker").foregroundStyle(.red)
         }
         if let last = tiers.last {
             let otherTiers = tiers.map(\.tier).filter { $0 != tracker.tier }
@@ -224,10 +247,9 @@ private struct PrivateTorrentNote: View {
     }
 }
 
-private struct TrackerCard: View {
+private struct TrackerCard<Actions: View>: View {
     let tracker: Tracker
-    let canRemove: Bool
-    let onRemove: () -> Void
+    @ViewBuilder var actions: Actions
 
     var body: some View {
         GroupBox {
@@ -244,16 +266,8 @@ private struct TrackerCard: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .help(tracker.announce.isEmpty ? tracker.host : tracker.announce)
-                    if canRemove {
-                        Spacer(minLength: 4)
-                        Button(action: onRemove) {
-                            Image(systemName: "minus.circle")
-                        }
-                        .buttonStyle(.borderless)
-                        .foregroundStyle(.secondary)
-                        .help("Remove this tracker")
-                        .accessibilityLabel("Remove \(tracker.host)")
-                    }
+                    Spacer(minLength: 4)
+                    actions
                 }
                 LinkableText(
                     text: tracker.statusMessage,
