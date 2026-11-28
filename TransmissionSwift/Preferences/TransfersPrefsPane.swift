@@ -12,7 +12,6 @@ struct TransfersPrefsPane: View {
         if store.isConnected {
             Form {
                 Section {
-                    // Titled and labels-hidden for the same reason as `NumberRow`.
                     // Same shape as `NumberRow`: a grouped Form restyles a bare
                     // TextField row, so the field sits in a stack with its title hidden.
                     LabeledContent("Default folder") {
