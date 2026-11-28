@@ -41,25 +41,24 @@ struct GeneralPrefsPane: View {
             Section {
                 secondsRow(
                     "Full torrent list", value: $pollingInterval,
+                    description: "Reloads the full list and every torrent.",
                     help:
                         "How often every torrent is reloaded, between \(Int(PollingIntervals.refresh.lowerBound)) and \(Int(PollingIntervals.refresh.upperBound)) seconds"
                 )
                 secondsRow(
                     "Incremental changes", value: $incrementalPollingInterval,
+                    description: "Refreshes the inspector and fetches only the torrents that changed.",
                     help:
                         "How often changed torrents are fetched, between \(Int(PollingIntervals.incremental.lowerBound)) and \(Int(PollingIntervals.incremental.upperBound)) seconds, and never longer than the full torrent list interval"
                 )
                 secondsRow(
                     "Free space", value: $freeSpaceInterval,
+                    description: "Checks how much disk space the server has left.",
                     help:
                         "How often free disk space is re-read, between \(Int(PollingIntervals.freeSpace.lowerBound)) and \(Int(PollingIntervals.freeSpace.upperBound)) seconds"
                 )
             } header: {
                 Text("Refresh Intervals")
-            } footer: {
-                Text(
-                    "The full torrent list reloads every torrent. In between, incremental changes fetch only the torrents that changed, including the selected torrent's details."
-                )
             }
             Section("Sidebar") {
                 Toggle("Fetch tracker favicons", isOn: $fetchFavicons)
@@ -148,10 +147,15 @@ struct GeneralPrefsPane: View {
         }
     }
 
-    private func secondsRow(_ title: LocalizedStringKey, value: Binding<Double>, help: LocalizedStringKey) -> some View
-    {
-        NumberRow(title: title, value: value, format: .number.precision(.fractionLength(0)), unit: "sec")
-            .help(help)
+    private func secondsRow(
+        _ title: LocalizedStringKey, value: Binding<Double>, description: LocalizedStringKey,
+        help: LocalizedStringKey
+    ) -> some View {
+        NumberRow(
+            title: title, value: value, format: .number.precision(.fractionLength(0)), unit: "sec",
+            description: description
+        )
+        .help(help)
     }
 }
 

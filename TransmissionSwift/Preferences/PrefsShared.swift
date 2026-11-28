@@ -147,9 +147,11 @@ struct NumberRow<Format: ParseableFormatStyle>: View where Format.FormatOutput =
     @Binding var value: Format.FormatInput
     let format: Format
     var unit: LocalizedStringKey? = nil
+    /// Shown under the title in secondary text, as the form styles a second label line.
+    var description: LocalizedStringKey? = nil
 
     var body: some View {
-        LabeledContent(title) {
+        LabeledContent {
             HStack(spacing: 6) {
                 TextField(title, value: $value, format: format)
                     .labelsHidden()
@@ -160,6 +162,11 @@ struct NumberRow<Format: ParseableFormatStyle>: View where Format.FormatOutput =
                 if let unit {
                     Text(unit).foregroundStyle(.secondary)
                 }
+            }
+        } label: {
+            Text(title)
+            if let description {
+                Text(description)
             }
         }
     }
