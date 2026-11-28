@@ -87,7 +87,7 @@ extension SnapshotError: @retroactive LocalizedError {
             return String(localized: "Snapshot capture requires a live server connection.")
         case .leakDetected(let details):
             let shown = details.prefix(5).joined(separator: "\n")
-            let found = LocalizedText.inflected("^[\(details.count) value](inflect: true)")
+            let found = String(localized: "\(details.count) values")
             let message = String(
                 localized: """
                     The snapshot was not saved: the privacy check still found \
@@ -96,7 +96,7 @@ extension SnapshotError: @retroactive LocalizedError {
                     report it with this message.
                     """)
             guard details.count > 5 else { return "\(message)\n\(shown)" }
-            let more = LocalizedText.inflected("…and ^[\(details.count - 5) more value](inflect: true).")
+            let more = "…" + String(localized: "and \(details.count - 5) more values.")
             return "\(message)\n\(shown)\n\(more)"
         case .malformed(let message):
             return String(localized: "The snapshot could not be built: \(message)")

@@ -100,12 +100,10 @@ struct SetLocationSheet: View {
     }
 
     private var subtitle: String {
-        if isMixed {
-            return LocalizedText.inflected(
-                "^[\(ids.count) torrent](inflect: true) selected · in ^[\(distinctCount) different folder](inflect: true)"
-            )
-        }
-        return LocalizedText.inflected("^[\(ids.count) torrent](inflect: true) selected")
+        let selected = String(localized: "\(ids.count) torrents selected")
+        guard isMixed else { return selected }
+        let folders = String(localized: "in \(distinctCount) different folders")
+        return "\(selected) · \(folders)"
     }
 
     private var moveCaption: String {

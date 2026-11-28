@@ -309,7 +309,7 @@ struct MainWindow: View {
     /// Title / message for the remove confirmation dialog.
     private var removeDialogTitle: String {
         guard let pending = store.actions.pendingRemoval else { return String(localized: "Remove Torrents") }
-        return LocalizedText.inflected("Remove ^[\(pending.ids.count) Torrent](inflect: true)?")
+        return String(localized: "Remove \(pending.ids.count) Torrents?")
     }
 
     private func removeDialogMessage(for pending: PendingRemoval) -> String {

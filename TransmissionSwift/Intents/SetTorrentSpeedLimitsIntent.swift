@@ -5,13 +5,14 @@
 import AppIntents
 import TransmissionCore
 
-/// Sets per-torrent download and upload speed limits, in KB/s. With no torrents
+/// Sets per-torrent download and upload speed limits, in kB/s. With no torrents
 /// chosen, applies to every torrent on the server.
+
 struct SetTorrentSpeedLimitsIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Torrent Speed Limits"
     static var description: IntentDescription? {
         IntentDescription(
-            "Sets download and upload speed limits (KB/s) for the torrents you pick."
+            "Sets download and upload speed limits for the torrents you pick."
         )
     }
     static let openAppWhenRun = false
@@ -25,13 +26,13 @@ struct SetTorrentSpeedLimitsIntent: AppIntent {
     @Parameter(title: "Limit Download Speed")
     var downloadLimited: Bool?
 
-    @Parameter(title: "Download Limit (KB/s)")
+    @Parameter(title: "Download Limit", description: "In kilobytes per second.")
     var downloadLimitKBps: Int?
 
     @Parameter(title: "Limit Upload Speed")
     var uploadLimited: Bool?
 
-    @Parameter(title: "Upload Limit (KB/s)")
+    @Parameter(title: "Upload Limit", description: "In kilobytes per second.")
     var uploadLimitKBps: Int?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -63,12 +64,9 @@ struct SetTorrentSpeedLimitsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
 
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Updated speed limits for 1 torrent on \(profile.label)."
-            : "Updated speed limits for \(targets.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(
+                localized: "Updated speed limits for \(targets.count) torrents on \(profile.label)."))
         return .result(dialog: dialog)
     }
 }

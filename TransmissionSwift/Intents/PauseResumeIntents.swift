@@ -29,12 +29,8 @@ struct PauseTorrentsIntent: AppIntent {
         } catch {
             throw IntentError(message: error.localizedDescription)
         }
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Paused 1 torrent on \(profile.label)."
-            : "Paused \(targets.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: "Paused \(targets.count) torrents on \(profile.label)."))
         return .result(dialog: dialog)
     }
 }
@@ -63,12 +59,8 @@ struct ResumeTorrentsIntent: AppIntent {
         } catch {
             throw IntentError(message: error.localizedDescription)
         }
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Resumed 1 torrent on \(profile.label)."
-            : "Resumed \(targets.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: "Resumed \(targets.count) torrents on \(profile.label)."))
         return .result(dialog: dialog)
     }
 }

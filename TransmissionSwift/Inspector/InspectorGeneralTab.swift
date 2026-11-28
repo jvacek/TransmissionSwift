@@ -142,7 +142,7 @@ struct InspectorGeneralTab: View {
                     }
                     .buttonStyle(.borderless)
                     .help("Rename…")
-                    .accessibilityLabel("Rename torrent")
+                    .accessibilityLabel("Rename Torrent")
                 }
             }
         }
@@ -171,7 +171,7 @@ struct InspectorGeneralTab: View {
                     }
                     .buttonStyle(.borderless)
                     .help("Set Location…")
-                    .accessibilityLabel("Set location")
+                    .accessibilityLabel("Set Location")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -197,15 +197,19 @@ struct InspectorGeneralTab: View {
 
     private var progressCaption: String {
         let downloaded = Int64(Double(torrent.size) * torrent.progress)
-        return LocalizedText.inflected(
-            "\(ColumnFormatters.humanizedSize(downloaded)) of \(ColumnFormatters.humanizedSize(torrent.size)) · \(torrent.havePieces) of ^[\(torrent.pieces) piece](inflect: true)"
+        let size = String(
+            localized:
+                "\(ColumnFormatters.humanizedSize(downloaded)) of \(ColumnFormatters.humanizedSize(torrent.size))"
         )
+        let pieces = String(localized: "\(torrent.havePieces) of \(torrent.pieces) pieces")
+        return "\(size) · \(pieces)"
     }
 
     private var peersSummary: String {
-        LocalizedText.inflected(
-            "\(torrent.connectedPeerCount) connected of \(torrent.availablePeerCount) · ^[\(torrent.seedCount) seed](inflect: true)"
-        )
+        let peers = String(
+            localized: "\(torrent.connectedPeerCount) connected of \(torrent.availablePeerCount)")
+        let seeds = String(localized: "\(torrent.seedCount) seeds")
+        return "\(peers) · \(seeds)"
     }
 
     private var trackerRow: some View {
@@ -286,7 +290,7 @@ struct InspectorGeneralTab: View {
                     }
                     .buttonStyle(.borderless)
                     .help("Edit Labels…")
-                    .accessibilityLabel("Edit labels")
+                    .accessibilityLabel("Edit Labels")
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -39,18 +39,16 @@ struct ServerStatsEntity: TransientAppEntity {
         let free = ColumnFormatters.humanizedSize(Int64(freeSpace.value))
         let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
         let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
-        guard turtleModeActive else {
-            return LocalizedText.inflected(
-                """
-                \(server): ^[\(torrentCount) torrent](inflect: true) · \(activeCount) active · \
-                \(pausedCount) paused · down \(down) · up \(up) · \(free) free
-                """)
-        }
-        return LocalizedText.inflected(
-            """
-            \(server): ^[\(torrentCount) torrent](inflect: true) · \(activeCount) active · \
-            \(pausedCount) paused · down \(down) · up \(up) · \(free) free · turtle on
-            """)
+        var parts = [
+            String(localized: "\(torrentCount) torrents"),
+            String(localized: "\(activeCount) active"),
+            String(localized: "\(pausedCount) paused"),
+            String(localized: "down \(down)"),
+            String(localized: "up \(up)"),
+            String(localized: "\(free) free"),
+        ]
+        if turtleModeActive { parts.append(String(localized: "turtle on")) }
+        return "\(server): \(parts.joined(separator: " · "))"
     }
 
     init() {

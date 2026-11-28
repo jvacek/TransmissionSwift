@@ -195,7 +195,7 @@ struct AddTorrentFilesSection: View {
     /// selected, so the checkbox and priority are the primary per-file controls.
     private var fileBulkActions: some View {
         HStack(spacing: 8) {
-            Text("^[\(selectedTargetFileIndices.count) file](inflect: true) selected")
+            Text("\(selectedTargetFileIndices.count) files selected")
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             Spacer()

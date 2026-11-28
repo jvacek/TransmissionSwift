@@ -108,16 +108,12 @@ struct GetTorrentsIntent: AppIntent {
         let catalogEntities = catalog.map { TorrentEntity(torrent: $0, serverID: serverID) }
         await SpotlightIndexer.indexTorrents(catalogEntities, serverID: serverID)
         let entities = torrents.map { TorrentEntity(torrent: $0, serverID: serverID) }
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
         guard !entities.isEmpty else {
             return .result(
                 value: entities, dialog: "No matching torrents on \(profile.label).")
         }
-        let dialog: IntentDialog =
-            entities.count == 1
-            ? "1 torrent on \(profile.label)."
-            : "\(entities.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: "\(entities.count) torrents on \(profile.label)."))
         return .result(value: entities, dialog: dialog)
     }
 }

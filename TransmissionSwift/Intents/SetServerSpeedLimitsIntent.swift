@@ -6,12 +6,13 @@ import AppIntents
 import TransmissionCore
 
 /// Sets a server's global (non-turtle) download and upload speed limits, in
-/// KB/s, and whether each limit is enforced.
+/// kB/s, and whether each limit is enforced.
+
 struct SetServerSpeedLimitsIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Server Speed Limits"
     static var description: IntentDescription? {
         IntentDescription(
-            "Sets the server's global download and upload speed limits (KB/s).")
+            "Sets the server's global download and upload speed limits.")
     }
     static let openAppWhenRun = false
 
@@ -21,13 +22,13 @@ struct SetServerSpeedLimitsIntent: AppIntent {
     @Parameter(title: "Limit Download Speed")
     var downloadLimited: Bool?
 
-    @Parameter(title: "Download Limit (KB/s)")
+    @Parameter(title: "Download Limit", description: "In kilobytes per second.")
     var downloadLimitKBps: Int?
 
     @Parameter(title: "Limit Upload Speed")
     var uploadLimited: Bool?
 
-    @Parameter(title: "Upload Limit (KB/s)")
+    @Parameter(title: "Upload Limit", description: "In kilobytes per second.")
     var uploadLimitKBps: Int?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -45,7 +46,7 @@ struct SetServerSpeedLimitsIntent: AppIntent {
         guard !patch.isEmpty else {
             throw IntentError(message: String(localized: "No speed-limit changes were specified."))
         }
-        // Enabling a limit without a value would leave the daemon at 0 KB/s
+        // Enabling a limit without a value would leave the daemon at 0 kB/s
         // (blocked, not unlimited), so require the value.
         if downloadLimited == true, downloadLimitKBps == nil {
             throw IntentError(message: String(localized: "Set a download limit value, or turn the download limit off."))

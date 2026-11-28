@@ -45,12 +45,9 @@ struct RemoveTorrentsIntent: AppIntent {
         await SpotlightIndexer.deleteTorrents(
             ids: targets.map { "\(profile.id.uuidString)/\($0.id)" },
             serverID: profile.id.uuidString)
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Removed 1 torrent from \(profile.label)."
-            : "Removed \(targets.count) torrents from \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(
+                localized: "Removed \(targets.count) torrents from \(profile.label)."))
         return .result(dialog: dialog)
     }
 }

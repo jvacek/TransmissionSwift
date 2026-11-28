@@ -109,14 +109,17 @@ struct DeveloperPrefsPane: View {
         .alert(item: $captureResult) { result in
             switch result {
             case .saved(let url, let capture):
-                Alert(
+                let captured = String(
+                    localized:
+                        "Captured \(capture.torrentCount) torrents out of \(torrentStore.list.torrents.count)."
+                )
+                return Alert(
                     title: Text("Snapshot Saved"),
                     message: Text(
-                        "Captured ^[\(capture.torrentCount) torrent](inflect: true) out of \(torrentStore.list.torrents.count).\n\(capture.summary.summaryText)\n\n\(url.path)"
-                    )
+                        verbatim: "\(captured)\n\(capture.summary.summaryText)\n\n\(url.path)")
                 )
             case .failed(let message):
-                Alert(title: Text("Capture Failed"), message: Text(message))
+                return Alert(title: Text("Capture Failed"), message: Text(message))
             }
         }
     }
@@ -168,19 +171,19 @@ extension SnapshotRedactionSummary {
     fileprivate var summaryText: String {
         var parts: [String] = []
         if trackerURLs > 0 {
-            parts.append(LocalizedText.inflected("^[\(trackerURLs) tracker link](inflect: true)"))
+            parts.append(String(localized: "\(trackerURLs) tracker links"))
         }
         if passkeysStripped > 0 {
-            parts.append(LocalizedText.inflected("^[\(passkeysStripped) passkey](inflect: true)"))
+            parts.append(String(localized: "\(passkeysStripped) passkeys"))
         }
         if peerIPs > 0 {
-            parts.append(LocalizedText.inflected("^[\(peerIPs) peer address](inflect: true)"))
+            parts.append(String(localized: "\(peerIPs) peer addresses"))
         }
-        if names > 0 { parts.append(LocalizedText.inflected("^[\(names) name](inflect: true)")) }
-        if hashes > 0 { parts.append(LocalizedText.inflected("^[\(hashes) hash](inflect: true)")) }
-        if paths > 0 { parts.append(LocalizedText.inflected("^[\(paths) path](inflect: true)")) }
+        if names > 0 { parts.append(String(localized: "\(names) names")) }
+        if hashes > 0 { parts.append(String(localized: "\(hashes) hashes")) }
+        if paths > 0 { parts.append(String(localized: "\(paths) paths")) }
         if freeTextFields > 0 {
-            parts.append(LocalizedText.inflected("^[\(freeTextFields) message](inflect: true)"))
+            parts.append(String(localized: "\(freeTextFields) messages"))
         }
         let redacted =
             parts.isEmpty

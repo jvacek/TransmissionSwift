@@ -30,12 +30,8 @@ struct VerifyTorrentsIntent: AppIntent {
         } catch {
             throw IntentError(message: error.localizedDescription)
         }
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Verifying 1 torrent on \(profile.label)."
-            : "Verifying \(targets.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: "Verifying \(targets.count) torrents on \(profile.label)."))
         return .result(dialog: dialog)
     }
 }
@@ -65,12 +61,8 @@ struct ReannounceTorrentsIntent: AppIntent {
         } catch {
             throw IntentError(message: error.localizedDescription)
         }
-        // shortcut: English one/other only; a String Catalog plural variant
-        // replaces this pair when translations start.
-        let dialog: IntentDialog =
-            targets.count == 1
-            ? "Reannounced 1 torrent on \(profile.label)."
-            : "Reannounced \(targets.count) torrents on \(profile.label)."
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: "Reannounced \(targets.count) torrents on \(profile.label)."))
         return .result(dialog: dialog)
     }
 }

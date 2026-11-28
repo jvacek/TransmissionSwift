@@ -26,11 +26,12 @@ Inside Xcode, prefer the `xcode` MCP tools (`BuildProject`, `RunSomeTests`, `Xco
 
 ## Localisation
 
-British English (en-GB) is the development language. The app isn't translated yet, so no catalogue is committed; write copy that survives one.
+British English (en-GB) is the development language. `TransmissionSwift/Localizable.xcstrings` holds every user-visible string; it is generated from the build's `.stringsdata`, so add copy in code and let the sync fill the catalogue in.
 
 - **UK spelling.** Copy, comments and docs use British English: `colour`, `honour`, `normalise`, `anonymise`, `catalogue`, `licence` (noun). Keep API identifiers and Apple product names as they are: `Color`, `LocalizedStringResource`, `String Catalog`.
-- **One string per message.** Never assemble a sentence from translatable fragments or English suffixes (`"\(n) torrent" + (n == 1 ? "" : "s")`). Interpolate the count and mark the noun: `Text("^[\(count) torrent](inflect: true) selected")`. SwiftUI applies the agreement itself; outside a `Text`, use `LocalizedText.inflected("^[\(count) torrent](inflect: true)")`.
-- **App Intents can't inflect.** `LocalizedStringResource` has no runtime grammar agreement. Pick a whole singular/plural sentence and mark the site `// shortcut:`; a String Catalog plural variant replaces the pair when translations start.
+- **One string per message.** Never assemble a sentence from translatable fragments or English suffixes (`"\(n) torrent" + (n == 1 ? "" : "s")`). Write the plural form in code (`Text("\(count) torrents selected")`) and let the catalog supply the singular; AppKit's `^[…](inflect: true)` markup is English-only and must not come back.
+- **One substitution per count.** A string with several counts needs a plural substitution for each of them, keyed to its argument number, not one variation for the whole sentence — otherwise only the first number agrees.
+- **App Intents have no plural selection.** `LocalizedStringResource` cannot pick a plural variant, so resolve the sentence with `String(localized:)` first and hand the finished `String` to the intent.
 - **Symbols stay out of copy.** Emojis, arrows and warning glyphs are code, not text: use `Label(_, systemImage:)` or an SF Symbol image, never inside a translatable string. Only words get translated.
 - **Packages hold no copy.** `TransmissionRPC` and `TransmissionCore` throw typed errors and expose typed states (`TorrentError`, `TrackerAnnounceStatus`), never sentences. The app target writes the text: error messages in `Support/ErrorDisplay.swift` through retroactive `LocalizedError` conformances, everything else in `Support/DomainDisplay.swift`. Strings a package carries are daemon data or diagnostics.
 - **Every user-visible string is localisable.** Use `Text`, `Button`, `Label`, `.help`, `.alert`, `LocalizedStringResource`, or `String(localized:)`. A plain `String` returned from a model or service is not localised; wrap it where it becomes copy. Add `comment:` when meaning depends on context.
@@ -38,7 +39,7 @@ British English (en-GB) is the development language. The app isn't translated ye
 - **Format with the platform.** Use `FormatStyle`, `DateFormatter`, `ByteCountFormatter`/`Measurement`, and `ListFormatter` instead of hand-built units or separators.
 - **Don't translate data.** Hostnames, URLs, paths, torrent names and version numbers go through `Text(verbatim:)`.
 
-When translations start: add a String Catalog with plural variations (CLDR one/few/many/other), pseudo-localise, and check long (German), RTL (Arabic/Hebrew) and plural edge cases (0/1/2/5) before shipping.
+A count string needs a plural variation in the catalogue for every language, with the CLDR categories that language uses — Czech needs `one`, `few` and `other`, and `many` only reaches decimals. Check 0/1/2/5 and pseudo-localise long strings (German) and RTL (Arabic/Hebrew) before shipping a translation.
 
 ## Architecture
 

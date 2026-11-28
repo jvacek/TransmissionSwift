@@ -181,8 +181,9 @@ extension TorrentCellContent {
                 color: .secondaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: LocalizedText.inflected(
-                    "\(row.torrent.connectedPeerCount) of ^[\(row.torrent.availablePeerCount) peer](inflect: true)"))
+                accessibilityLabel: String(
+                    localized: "\(row.torrent.connectedPeerCount) of \(row.torrent.availablePeerCount) peers")
+            )
         case .availablePeers:
             let text = row.torrent.availablePeerCount > 0 ? "\(row.torrent.availablePeerCount)" : "\u{2014}"
             return TorrentCellContent(
@@ -202,8 +203,7 @@ extension TorrentCellContent {
                 color: row.torrent.seedCount > 0 ? .secondaryLabelColor : .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: LocalizedText.inflected(
-                    "^[\(row.torrent.seedCount) seed](inflect: true)"))
+                accessibilityLabel: String(localized: "\(row.torrent.seedCount) seeds"))
         case .status:
             let (color, text) = statusContent(row.torrent.status)
             return TorrentCellContent(
@@ -389,8 +389,7 @@ extension TorrentCellContent {
                 color: .secondaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: LocalizedText.inflected(
-                    "^[\(row.torrent.options.peerLimit) peer](inflect: true)"))
+                accessibilityLabel: String(localized: "\(row.torrent.options.peerLimit) peers"))
         }
     }
 

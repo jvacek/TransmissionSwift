@@ -118,10 +118,15 @@ struct StatusBarView: View {
             .popover(isPresented: $showServerStats, arrowEdge: .bottom) {
                 ServerStatsPopoverView()
             }
-            Text("^[\(store.list.torrents.count) torrent](inflect: true) · \(activeCount) active")
-                .foregroundStyle(.secondary)
-                .monospacedDigit()
-                .accessibilityIdentifier("statusBar.count")
+            Text(
+                verbatim: [
+                    String(localized: "\(store.list.torrents.count) torrents"),
+                    String(localized: "\(activeCount) active"),
+                ].joined(separator: " · ")
+            )
+            .foregroundStyle(.secondary)
+            .monospacedDigit()
+            .accessibilityIdentifier("statusBar.count")
             if store.isReconnecting {
                 Label("Reconnecting…", systemImage: "arrow.triangle.2.circlepath")
                     .font(.caption)

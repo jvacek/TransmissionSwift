@@ -284,9 +284,11 @@ private struct TrackerCard<Actions: View>: View {
     }
 
     private var statsLine: String {
-        LocalizedText.inflected(
-            "^[\(tracker.seedCount) seed](inflect: true) · ^[\(tracker.leechCount) leecher](inflect: true) · ^[\(tracker.downloadCount) download](inflect: true)"
-        )
+        [
+            String(localized: "\(tracker.seedCount) seeds"),
+            String(localized: "\(tracker.leechCount) leechers"),
+            String(localized: "\(tracker.downloadCount) downloads"),
+        ].joined(separator: " · ")
     }
 }
 
@@ -362,7 +364,8 @@ private struct AddTrackerSheet: View {
 
     private var hint: String {
         if editing == nil {
-            return String(localized: "The announce URL, e.g. https://tracker.example.org/announce")
+            let sample = "https://tracker.example.org/announce"
+            return String(localized: "The announce URL, e.g. \(sample)")
         }
         return String(localized: "The new announce URL for this tracker. It keeps its tier.")
     }
@@ -420,7 +423,8 @@ nonisolated func trackerAnnounceValidation(
         let host = url.host,
         !host.isEmpty
     else {
-        return String(localized: "Enter a full announce URL, like https://tracker.example.org/announce.")
+        let sample = "https://tracker.example.org/announce"
+        return String(localized: "Enter a full announce URL, like \(sample).")
     }
     if let replacing, replacing.announce.caseInsensitiveCompare(announce) == .orderedSame {
         return String(localized: "Enter a different announce URL.")
