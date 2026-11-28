@@ -135,11 +135,13 @@ struct InspectorGeneralTab: View {
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if store.actionsEnabled {
-                    Button("Rename…") {
+                    Button {
                         store.openRenameTorrent(for: torrent.id)
+                    } label: {
+                        Image(systemName: "pencil")
                     }
                     .buttonStyle(.borderless)
-                    .font(.caption)
+                    .help("Rename…")
                     .accessibilityLabel("Rename torrent")
                 }
             }
@@ -162,11 +164,13 @@ struct InspectorGeneralTab: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if store.actionsEnabled {
                     Spacer()
-                    Button("Set Location…") {
+                    Button {
                         store.openSetLocation(for: [torrent.id])
+                    } label: {
+                        Image(systemName: "folder")
                     }
                     .buttonStyle(.borderless)
-                    .font(.caption)
+                    .help("Set Location…")
                     .accessibilityLabel("Set location")
                 }
             }
@@ -275,11 +279,13 @@ struct InspectorGeneralTab: View {
                 }
                 if store.actionsEnabled && store.session.supportsLabels {
                     Spacer()
-                    Button("Edit…") {
+                    Button {
                         store.openEditLabels(for: [torrent.id])
+                    } label: {
+                        Image(systemName: "tag")
                     }
                     .buttonStyle(.borderless)
-                    .font(.caption)
+                    .help("Edit Labels…")
                     .accessibilityLabel("Edit labels")
                 }
             }
