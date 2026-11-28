@@ -47,7 +47,7 @@ public struct Torrent: Identifiable, Hashable, Sendable {
     public var pieceSize: Int64
     public var havePieces: Int
     public var queuePosition: Int?
-    public var errorMessage: String?
+    public var error: TorrentError?
     public var options: TorrentOptions
     /// Daemon timestamps, mapped from `doneDate` / `startDate`. nil = not yet
     /// (incomplete / never started); the UI renders an em dash.
@@ -105,7 +105,7 @@ public struct Torrent: Identifiable, Hashable, Sendable {
         pieceSize: Int64,
         havePieces: Int,
         queuePosition: Int? = nil,
-        errorMessage: String? = nil,
+        error: TorrentError? = nil,
         options: TorrentOptions = TorrentOptions(),
         completedAt: Date? = nil,
         startedAt: Date? = nil,
@@ -152,7 +152,7 @@ public struct Torrent: Identifiable, Hashable, Sendable {
         self.pieceSize = pieceSize
         self.havePieces = havePieces
         self.queuePosition = queuePosition
-        self.errorMessage = errorMessage
+        self.error = error
         self.options = options
         self.completedAt = completedAt
         self.startedAt = startedAt
@@ -257,6 +257,17 @@ public struct StartStopAvailability: Equatable, Sendable {
         canStart = torrents.contains { $0.isStopped }
         canStop = torrents.contains { !$0.isStopped }
     }
+}
+
+/// Why a torrent is in error. Typed rather than a sentence so the app
+/// writes the copy.
+public enum TorrentError: Hashable, Sendable {
+    /// The daemon flagged the torrent (`error` >= 2). `message` is its
+    /// `errorString`, empty when it gave none.
+    case daemon(code: Int, message: String)
+    /// Every tracker's last announce failed. `reasons` are the distinct
+    /// daemon messages, sorted; empty when none gave a reason.
+    case allTrackersFailed(reasons: [String])
 }
 
 public enum TorrentStatus: String, Sendable, Hashable, CaseIterable, Codable {

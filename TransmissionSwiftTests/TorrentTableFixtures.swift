@@ -20,7 +20,7 @@ func makeTableTorrent(
     labels: [String] = [],
     priority: TorrentPriority = .normal,
     queuePosition: Int? = nil,
-    errorMessage: String? = nil,
+    error: TorrentError? = nil,
     files: [TorrentFile] = []
 ) -> Torrent {
     Torrent(
@@ -41,7 +41,7 @@ func makeTableTorrent(
         pieceSize: pieceSize,
         havePieces: 5,
         queuePosition: queuePosition,
-        errorMessage: errorMessage,
+        error: error,
         options: options,
         files: files)
 }

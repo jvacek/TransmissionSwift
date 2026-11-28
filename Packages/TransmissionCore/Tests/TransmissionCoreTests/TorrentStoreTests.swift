@@ -392,7 +392,10 @@ struct MockTorrentServiceTests {
         try await service.reannounce([5])
         let after = try await service.torrents().first { $0.id == 5 }!
         #expect(after.trackers.allSatisfy { $0.state == .working })
-        #expect(after.trackers.allSatisfy { $0.statusMessage == "Working — announced just now" })
+        #expect(
+            after.trackers.allSatisfy {
+                if case .working(.some) = $0.announceStatus { true } else { false }
+            })
     }
 }
 

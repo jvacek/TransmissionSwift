@@ -15,8 +15,7 @@ struct TrackerListTests {
             tier: tier,
             host: URL(string: announce)?.host ?? announce,
             announce: announce,
-            state: .idle,
-            statusMessage: "",
+            announceStatus: .unknown,
             seedCount: 0,
             leechCount: 0,
             downloadCount: 0

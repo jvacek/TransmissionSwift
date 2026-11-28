@@ -68,7 +68,7 @@ extension TableColumn {
         case .label: return KeyPathComparator(\Torrent.labelSortKey, order: order)
         case .priority: return KeyPathComparator(\Torrent.priority.rawValue, order: order)
         case .status: return KeyPathComparator(\Torrent.status.rawValue, order: order)
-        case .errorMessage: return KeyPathComparator(\Torrent.errorMessageSortKey, order: order)
+        case .errorMessage: return KeyPathComparator(\Torrent.errorSortKey, order: order)
         case .pieces: return KeyPathComparator(\Torrent.havePieces, order: order)
         case .downloadFolder: return KeyPathComparator(\Torrent.downloadFolder, order: order)
         case .hash: return KeyPathComparator(\Torrent.hash, order: order)

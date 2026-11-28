@@ -69,7 +69,7 @@ struct TorrentRowDisplayTests {
             case .label: changed.labels = ["x"]
             case .priority: changed.priority = .high
             case .status: changed.status = .seeding
-            case .errorMessage: changed.errorMessage = "boom"
+            case .errorMessage: changed.error = .daemon(code: 2, message: "boom")
             case .pieces: changed.pieces += 1
             case .downloadFolder: changed.downloadFolder = "/other"
             case .hash: changed.hash = "other"

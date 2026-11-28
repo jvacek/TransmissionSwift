@@ -31,8 +31,7 @@ struct PrivateTrackerRemovalTests {
                     tier: 0,
                     host: "tracker\(index).example",
                     announce: "https://tracker\(index).example/announce",
-                    state: .working,
-                    statusMessage: "",
+                    announceStatus: .working(lastAnnounce: nil),
                     seedCount: 1,
                     leechCount: 1,
                     downloadCount: 1

@@ -55,6 +55,6 @@ nonisolated struct TorrentRowDisplay: Equatable {
             && lhs.torrent.pieces == rhs.torrent.pieces
             && lhs.torrent.havePieces == rhs.torrent.havePieces
             && lhs.torrent.queuePosition == rhs.torrent.queuePosition
-            && lhs.torrent.errorMessage == rhs.torrent.errorMessage
+            && lhs.torrent.error == rhs.torrent.error
     }
 }

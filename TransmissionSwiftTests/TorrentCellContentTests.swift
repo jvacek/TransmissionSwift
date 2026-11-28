@@ -82,7 +82,7 @@ struct TorrentCellContentTests {
     @Test func cellContent_errorMessagePresentIsRed() {
         let content = TorrentCellContent.make(
             for: .errorMessage,
-            row: TorrentRowDisplay(makeTableTorrent(errorMessage: "tracker down")),
+            row: TorrentRowDisplay(makeTableTorrent(error: .daemon(code: 2, message: "tracker down"))),
             downloadDirectoryBase: nil)
         #expect(content.text == "tracker down")
         #expect(content.color == .systemRed)

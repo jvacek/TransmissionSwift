@@ -40,7 +40,7 @@ struct TableColumnSortTests {
             pieceSize: 1,
             havePieces: 1,
             queuePosition: 1,
-            errorMessage: "a",
+            error: .daemon(code: 2, message: "a"),
             options: TorrentOptions(
                 downloadLimited: true, downloadLimitKBps: 100,
                 uploadLimited: true, uploadLimitKBps: 100,
@@ -84,7 +84,7 @@ struct TableColumnSortTests {
             pieceSize: 1,
             havePieces: 9,
             queuePosition: 9,
-            errorMessage: "z",
+            error: .daemon(code: 2, message: "z"),
             options: TorrentOptions(peerLimit: 90),
             completedAt: Date(timeIntervalSince1970: 9_000),
             startedAt: Date(timeIntervalSince1970: 9_000),

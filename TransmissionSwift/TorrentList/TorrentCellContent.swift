@@ -280,7 +280,7 @@ extension TorrentCellContent {
                 toolTip: nil,
                 accessibilityLabel: ColumnFormatters.queuePosition(row.torrent.queuePosition))
         case .errorMessage:
-            if let error = row.torrent.errorMessage, !error.isEmpty {
+            if let error = row.torrent.error?.displayMessage {
                 return TorrentCellContent(
                     shape: .text,
                     text: error,

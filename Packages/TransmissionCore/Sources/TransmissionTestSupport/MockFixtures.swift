@@ -273,14 +273,14 @@ public enum MockFixtures {
                 pieces: 204000,
                 pieceSize: 512 * kiB,
                 havePieces: 89760,
-                errorMessage: "Tracker returned: connection timed out",
+                error: .daemon(code: 2, message: "Tracker returned: connection timed out"),
                 files: stubFile(named: "wikipedia_en_all_2026-05.zim", size: 102 * giB, progress: 0.44),
                 peers: [],
                 trackers: [
                     Tracker(
                         tier: 0, host: "tracker.kiwix.org",
-                        announce: "https://tracker.kiwix.org/announce", state: .error,
-                        statusMessage: "Error — connection timed out",
+                        announce: "https://tracker.kiwix.org/announce",
+                        announceStatus: .failed(reason: "connection timed out"),
                         seedCount: 0, leechCount: 0, downloadCount: 0
                     )
                 ]
@@ -358,19 +358,21 @@ public enum MockFixtures {
                 pieces: 4200,
                 pieceSize: 512 * kiB,
                 havePieces: 4200,
-                errorMessage: "All trackers failed — Connection timed out",
+                error: .allTrackersFailed(reasons: ["Connection timed out"]),
                 files: stubFile(
                     named: "Fedora-Workstation-Live-x86_64-42.iso", size: Int64(2.1 * Double(giB)), progress: 1),
                 peers: [],
                 trackers: [
                     Tracker(
                         tier: 0, host: "tracker.fedoraproject.org",
-                        announce: "https://tracker.fedoraproject.org/announce", state: .error,
-                        statusMessage: "Connection timed out", seedCount: 0, leechCount: 0, downloadCount: 0),
+                        announce: "https://tracker.fedoraproject.org/announce",
+                        announceStatus: .failed(reason: "Connection timed out"), seedCount: 0, leechCount: 0,
+                        downloadCount: 0),
                     Tracker(
                         tier: 1, host: "tracker.fedoraproject.net",
-                        announce: "https://tracker.fedoraproject.net/announce", state: .error,
-                        statusMessage: "Connection timed out", seedCount: 0, leechCount: 0, downloadCount: 0),
+                        announce: "https://tracker.fedoraproject.net/announce",
+                        announceStatus: .failed(reason: "Connection timed out"), seedCount: 0, leechCount: 0,
+                        downloadCount: 0),
                 ]
             ),
         ]
@@ -413,8 +415,8 @@ public enum MockFixtures {
     private static func stubTrackers(primary: String) -> [Tracker] {
         [
             Tracker(
-                tier: 0, host: primary, announce: "https://\(primary)/announce", state: .working,
-                statusMessage: "Working — announced 2m ago",
+                tier: 0, host: primary, announce: "https://\(primary)/announce",
+                announceStatus: .working(lastAnnounce: .now.addingTimeInterval(-120)),
                 seedCount: 24, leechCount: 8, downloadCount: 412)
         ]
     }
@@ -474,23 +476,22 @@ public enum MockFixtures {
         [
             Tracker(
                 tier: 0, host: "bittorrent.debian.org",
-                announce: "http://bittorrent.debian.org/announce", state: .working,
-                statusMessage: "Working — announced 2m ago",
+                announce: "http://bittorrent.debian.org/announce",
+                announceStatus: .working(lastAnnounce: .now.addingTimeInterval(-120)),
                 seedCount: 71, leechCount: 22, downloadCount: 4180),
             Tracker(
                 tier: 1, host: "tracker.debian.org",
-                announce: "http://tracker.debian.org/announce", state: .working,
-                statusMessage: "Working — announced 2m ago",
+                announce: "http://tracker.debian.org/announce",
+                announceStatus: .working(lastAnnounce: .now.addingTimeInterval(-120)),
                 seedCount: 54, leechCount: 18, downloadCount: 3902),
             Tracker(
                 tier: 2, host: "open.tracker.cl",
-                announce: "udp://open.tracker.cl:1337/announce", state: .idle,
-                statusMessage: "Idle — next announce in 27m",
+                announce: "udp://open.tracker.cl:1337/announce", announceStatus: .waiting,
                 seedCount: 12, leechCount: 4, downloadCount: 311),
             Tracker(
                 tier: 2, host: "tracker.opentrackr.org",
-                announce: "udp://tracker.opentrackr.org:1337/announce", state: .error,
-                statusMessage: "Error — connection timed out",
+                announce: "udp://tracker.opentrackr.org:1337/announce",
+                announceStatus: .failed(reason: "connection timed out"),
                 seedCount: 0, leechCount: 0, downloadCount: 0),
         ]
     }

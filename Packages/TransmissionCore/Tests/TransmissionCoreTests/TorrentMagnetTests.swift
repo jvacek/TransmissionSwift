@@ -35,8 +35,7 @@ struct TorrentMagnetTests {
             tier: 0,
             host: "tracker.example",
             announce: announce,
-            state: .working,
-            statusMessage: "",
+            announceStatus: .working(lastAnnounce: nil),
             seedCount: 0,
             leechCount: 0,
             downloadCount: 0)

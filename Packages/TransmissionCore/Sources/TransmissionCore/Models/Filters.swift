@@ -269,8 +269,15 @@ extension Torrent {
     /// Sortable key for the Label column.
     public var labelSortKey: String { labels.joined(separator: ", ") }
 
-    /// Sortable key for the Error column.
-    public var errorMessageSortKey: String { errorMessage ?? "" }
+    /// Sortable key for the Error column: the daemon's own wording, so it
+    /// doesn't depend on the app's copy.
+    public var errorSortKey: String {
+        switch error {
+        case nil: ""
+        case .daemon(let code, let message): message.isEmpty ? String(code) : message
+        case .allTrackersFailed(let reasons): reasons.joined(separator: "\n")
+        }
+    }
 
     /// Sortable key for the Queue column.
     public var queuePositionSortKey: Int { queuePosition ?? Int.max }

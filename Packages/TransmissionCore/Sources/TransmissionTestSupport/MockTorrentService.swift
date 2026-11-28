@@ -174,8 +174,7 @@ public actor MockTorrentService: TorrentService, PollHealthReporting {
         let set = Set(ids)
         for index in state.indices where set.contains(state[index].id) {
             for trackerIndex in state[index].trackers.indices {
-                state[index].trackers[trackerIndex].state = .working
-                state[index].trackers[trackerIndex].statusMessage = "Working — announced just now"
+                state[index].trackers[trackerIndex].announceStatus = .working(lastAnnounce: .now)
             }
         }
         broadcast()
@@ -264,8 +263,7 @@ public actor MockTorrentService: TorrentService, PollHealthReporting {
                         tier: tier,
                         host: URL(string: line)?.host ?? line,
                         announce: line,
-                        state: .idle,
-                        statusMessage: "Not yet announced",
+                        announceStatus: .notYetAnnounced,
                         seedCount: 0,
                         leechCount: 0,
                         downloadCount: 0

@@ -45,7 +45,7 @@ struct SnapshotTorrentServiceTests {
 
         let errorTorrent = torrents[1]
         #expect(errorTorrent.status == .error)
-        #expect(errorTorrent.errorMessage != nil)
+        #expect(errorTorrent.error != nil)
     }
 
     @Test("serves session-derived fields (directory, free space, alt-speed)")

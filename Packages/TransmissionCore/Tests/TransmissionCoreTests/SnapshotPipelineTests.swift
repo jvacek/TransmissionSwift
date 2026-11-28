@@ -116,8 +116,8 @@ struct SnapshotPipelineTests {
 
         let errorTorrent = torrents[1]
         #expect(errorTorrent.status == .error)
-        #expect(errorTorrent.errorMessage != nil)
-        let message = errorTorrent.errorMessage ?? ""
+        #expect(errorTorrent.error != nil)
+        let message = errorTorrent.errorSortKey
         #expect(!message.contains("/Users"))
         #expect(!message.contains("example.com"))
         #expect(!message.contains("example.net"))

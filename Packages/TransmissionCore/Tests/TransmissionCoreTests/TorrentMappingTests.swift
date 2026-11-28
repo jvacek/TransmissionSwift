@@ -144,22 +144,22 @@ struct StatusMappingTests {
         #expect(Torrent(wire: makeWire(status: 99)).activity == .stopped)
     }
 
-    @Test("error >= 2 with non-empty errorString uses errorString")
-    func errorMessageFromString() {
+    @Test("error >= 2 carries the daemon's code and errorString")
+    func errorFromDaemon() {
         let t = Torrent(wire: makeWire(error: 2, errorString: "Disk full"))
-        #expect(t.errorMessage == "Disk full")
+        #expect(t.error == .daemon(code: 2, message: "Disk full"))
     }
 
-    @Test("error >= 2 with empty errorString falls back to generic message")
-    func errorMessageFallback() {
+    @Test("error >= 2 with empty errorString keeps the code")
+    func errorWithoutString() {
         let t = Torrent(wire: makeWire(error: 3, errorString: ""))
-        #expect(t.errorMessage == "Error 3")
+        #expect(t.error == .daemon(code: 3, message: ""))
     }
 
-    @Test("error < 2 yields nil errorMessage")
-    func noErrorMessage() {
-        #expect(Torrent(wire: makeWire(error: 0)).errorMessage == nil)
-        #expect(Torrent(wire: makeWire(error: 1, errorString: "warning")).errorMessage == nil)
+    @Test("error < 2 yields no error")
+    func noError() {
+        #expect(Torrent(wire: makeWire(error: 0)).error == nil)
+        #expect(Torrent(wire: makeWire(error: 1, errorString: "warning")).error == nil)
     }
 
     @Test("error == 1 (tracker warning) does not override status")
@@ -305,7 +305,7 @@ struct TrackerFailureStatusTests {
         )
         let t = Torrent(wire: wire)
         #expect(t.status == .error)
-        #expect(t.errorMessage == "All trackers failed: Connection timed out")
+        #expect(t.error == .allTrackersFailed(reasons: ["Connection timed out"]))
     }
 
     @Test("downloading torrent with all trackers failed → .error")
@@ -368,7 +368,7 @@ struct TrackerFailureStatusTests {
         )
         let t = Torrent(wire: wire)
         #expect(t.status == .error)
-        #expect(t.errorMessage == "unregistered torrent")
+        #expect(t.error == .daemon(code: 2, message: "unregistered torrent"))
     }
 
     @Test("empty tracker result falls back to 'Announce failed' in the message")
@@ -380,7 +380,7 @@ struct TrackerFailureStatusTests {
         )
         let t = Torrent(wire: wire)
         #expect(t.status == .error)
-        #expect(t.errorMessage == "All trackers failed: Announce failed")
+        #expect(t.error == .allTrackersFailed(reasons: []))
     }
 }
 
@@ -680,14 +680,14 @@ struct TrackerMappingTests {
             stat: makeStat(hasAnnounced: true, lastAnnounceSucceeded: false, lastAnnounceResult: "Connection timed out")
         )
         #expect(t.state == .error)
-        #expect(t.statusMessage == "Connection timed out")
+        #expect(t.announceStatus == .failed(reason: "Connection timed out"))
     }
 
     @Test("empty lastAnnounceResult falls back to generic error message")
     func emptyErrorResult() {
         let t = Tracker(stat: makeStat(hasAnnounced: true, lastAnnounceSucceeded: false, lastAnnounceResult: ""))
         #expect(t.state == .error)
-        #expect(t.statusMessage == "Announce failed")
+        #expect(t.announceStatus == .failed(reason: ""))
     }
 
     @Test("lastAnnounceSucceeded → .working")
@@ -702,11 +702,11 @@ struct TrackerMappingTests {
         #expect(t.state == .working)
     }
 
-    @Test("never announced → .idle with 'Not yet announced' message")
+    @Test("never announced → .idle, not yet announced")
     func neverAnnounced() {
         let t = Tracker(stat: makeStat(hasAnnounced: false))
         #expect(t.state == .idle)
-        #expect(t.statusMessage == "Not yet announced")
+        #expect(t.announceStatus == .notYetAnnounced)
     }
 
     @Test("announced previously but waiting → .idle with 'Waiting' message")

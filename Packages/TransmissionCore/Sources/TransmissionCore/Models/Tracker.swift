@@ -14,9 +14,7 @@ public struct Tracker: Identifiable, Hashable, Sendable {
     public var host: String
     /// Full announce URL. Empty only for fixtures built without one.
     public var announce: String
-    public var state: TrackerState
-    /// Human-readable status line, e.g. "Working — announced 2m ago".
-    public var statusMessage: String
+    public var announceStatus: TrackerAnnounceStatus
     public var seedCount: Int
     public var leechCount: Int
     public var downloadCount: Int
@@ -25,8 +23,7 @@ public struct Tracker: Identifiable, Hashable, Sendable {
         tier: Int,
         host: String,
         announce: String = "",
-        state: TrackerState,
-        statusMessage: String,
+        announceStatus: TrackerAnnounceStatus,
         seedCount: Int,
         leechCount: Int,
         downloadCount: Int
@@ -34,12 +31,36 @@ public struct Tracker: Identifiable, Hashable, Sendable {
         self.tier = tier
         self.host = host
         self.announce = announce
-        self.state = state
-        self.statusMessage = statusMessage
+        self.announceStatus = announceStatus
         self.seedCount = seedCount
         self.leechCount = leechCount
         self.downloadCount = downloadCount
     }
+}
+
+extension Tracker {
+    public var state: TrackerState {
+        switch announceStatus {
+        case .failed: .error
+        case .working: .working
+        case .waiting, .notYetAnnounced, .unknown: .idle
+        }
+    }
+}
+
+/// Where a tracker stands with announcing. Typed rather than a sentence so
+/// the app writes the copy and relative times stay live.
+public enum TrackerAnnounceStatus: Hashable, Sendable {
+    /// The last announce failed. `reason` is the daemon's message, empty when
+    /// it gave none.
+    case failed(reason: String)
+    /// Announcing works. `lastAnnounce` is nil before the daemon reports one.
+    case working(lastAnnounce: Date?)
+    /// Announced before; the next announce is pending.
+    case waiting
+    case notYetAnnounced
+    /// Only the lightweight tracker list was fetched, without stats.
+    case unknown
 }
 
 public enum TrackerState: String, Sendable, Hashable, CaseIterable, Codable {

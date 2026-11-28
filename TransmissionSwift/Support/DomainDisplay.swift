@@ -105,6 +105,42 @@ extension TorrentFile {
     }
 }
 
+extension TorrentError {
+    /// The daemon's own wording where it gave one; it isn't translated.
+    nonisolated var displayMessage: String {
+        switch self {
+        case .daemon(let code, let message):
+            message.isEmpty ? String(localized: "Error \(code)") : message
+        case .allTrackersFailed(let reasons) where reasons.isEmpty:
+            String(localized: "All trackers failed")
+        case .allTrackersFailed(let reasons):
+            String(
+                localized: "All trackers failed: \(ListFormatter.localizedString(byJoining: reasons))",
+                comment: "The list holds the trackers' own error messages.")
+        }
+    }
+}
+
+extension TrackerAnnounceStatus {
+    /// Empty when only the tracker list was fetched, without stats.
+    nonisolated var displayMessage: String {
+        switch self {
+        case .failed(let reason):
+            reason.isEmpty ? String(localized: "Announce failed") : reason
+        case .working(let lastAnnounce?):
+            String(localized: "Announced \(lastAnnounce.formatted(.relative(presentation: .named)))")
+        case .working(nil):
+            String(localized: "Working")
+        case .waiting:
+            String(localized: "Waiting to announce")
+        case .notYetAnnounced:
+            String(localized: "Not yet announced")
+        case .unknown:
+            ""
+        }
+    }
+}
+
 extension TrackerState {
     var displayLabel: String {
         switch self {

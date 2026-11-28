@@ -17,8 +17,7 @@ struct TrackerAnnounceValidationTests {
             tier: 0,
             host: URL(string: announce)?.host ?? announce,
             announce: announce,
-            state: .idle,
-            statusMessage: "",
+            announceStatus: .unknown,
             seedCount: 0,
             leechCount: 0,
             downloadCount: 0
@@ -89,7 +88,7 @@ struct TrackerAnnounceValidationTests {
     @Test func trackers_without_an_announce_url_never_match() {
         let existing = [
             Tracker(
-                tier: 0, host: "legacy.example", state: .idle, statusMessage: "",
+                tier: 0, host: "legacy.example", announceStatus: .unknown,
                 seedCount: 0, leechCount: 0, downloadCount: 0)
         ]
         #expect(trackerAnnounceValidation("https://legacy.example/announce", existing: existing) == nil)

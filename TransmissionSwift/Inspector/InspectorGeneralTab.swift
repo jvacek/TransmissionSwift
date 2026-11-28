@@ -39,9 +39,9 @@ struct InspectorGeneralTab: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
-            if let error = torrent.errorMessage {
+            if let error = torrent.error {
                 Label {
-                    LinkableText(text: error, color: .red)
+                    LinkableText(text: error.displayMessage, color: .red)
                 } icon: {
                     Image(systemName: "exclamationmark.triangle")
                 }

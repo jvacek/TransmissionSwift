@@ -37,6 +37,22 @@ struct ErrorDisplayTests {
         #expect(String(localized: ActionError.notConnected.title) == "Action Failed")
     }
 
+    @Test func torrentErrorPrefersTheDaemonsWording() {
+        #expect(TorrentError.daemon(code: 2, message: "Disk full").displayMessage == "Disk full")
+        #expect(TorrentError.daemon(code: 3, message: "").displayMessage == "Error 3")
+        #expect(TorrentError.allTrackersFailed(reasons: []).displayMessage == "All trackers failed")
+        #expect(
+            TorrentError.allTrackersFailed(reasons: ["Timed out", "Refused"]).displayMessage
+                == "All trackers failed: Timed out and Refused")
+    }
+
+    @Test func trackerStatusFallsBackWhenTheDaemonGaveNoReason() {
+        #expect(TrackerAnnounceStatus.failed(reason: "").displayMessage == "Announce failed")
+        #expect(TrackerAnnounceStatus.failed(reason: "Refused").displayMessage == "Refused")
+        #expect(TrackerAnnounceStatus.notYetAnnounced.displayMessage == "Not yet announced")
+        #expect(TrackerAnnounceStatus.unknown.displayMessage.isEmpty)
+    }
+
     @Test func leakDetectedListsAtMostFiveValues() {
         let details = (1...7).map { "value-\($0)" }
         let message = SnapshotError.leakDetected(details: details).localizedDescription

@@ -270,7 +270,7 @@ private struct TrackerCard<Actions: View>: View {
                     actions
                 }
                 LinkableText(
-                    text: tracker.statusMessage,
+                    text: tracker.announceStatus.displayMessage,
                     color: tracker.state == .error ? Color.red : Color.secondary
                 )
                 .font(.caption)
