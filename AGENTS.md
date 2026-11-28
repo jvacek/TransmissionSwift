@@ -24,6 +24,21 @@ Inside Xcode, prefer the `xcode` MCP tools (`BuildProject`, `RunSomeTests`, `Xco
 - Tests: Swift Testing (`@Test`, `#expect`); XCUIAutomation for UI.
 - Packages use `.swiftLanguageMode(.v6)` (strict concurrency). `-warnings-as-errors` runs in CI (`swift test -Xswiftc -warnings-as-errors`), not in `Package.swift` — it conflicts with Xcode's `-suppress-warnings` for package deps. Don't add it to manifests.
 
+## Localisation
+
+British English (en-GB) is the development language. The app isn't translated yet, so no catalogue is committed; write copy that survives one.
+
+- **UK spelling.** Copy, comments and docs use British English: `colour`, `honour`, `normalise`, `anonymise`, `catalogue`, `licence` (noun). Keep API identifiers and Apple product names as they are: `Color`, `LocalizedStringResource`, `String Catalog`.
+- **One string per message.** Never assemble a sentence from translatable fragments or English suffixes (`"\(n) torrent" + (n == 1 ? "" : "s")`). Interpolate the count and mark the noun: `Text("^[\(count) torrent](inflect: true) selected")`. SwiftUI applies the agreement itself; outside a `Text`, use `LocalizedText.inflected("^[\(count) torrent](inflect: true)")` from `TransmissionCore`.
+- **App Intents can't inflect.** `LocalizedStringResource` has no runtime grammar agreement. Pick a whole singular/plural sentence and mark the site `// shortcut:`; a String Catalog plural variant replaces the pair when translations start.
+- **Symbols stay out of copy.** Emojis, arrows and warning glyphs are code, not text: use `Label(_, systemImage:)` or an SF Symbol image, never inside a translatable string. Only words get translated.
+- **Every user-visible string is localisable.** Use `Text`, `Button`, `Label`, `.help`, `.alert`, `LocalizedStringResource`, or `String(localized:)`. A plain `String` returned from a model or service is not localised; wrap it where it becomes copy. Add `comment:` when meaning depends on context.
+- **Don't bake English word order into code.** Keep placeholders inside the sentence; don't concatenate fragments to reorder grammar.
+- **Format with the platform.** Use `FormatStyle`, `DateFormatter`, `ByteCountFormatter`/`Measurement`, and `ListFormatter` instead of hand-built units or separators.
+- **Don't translate data.** Hostnames, URLs, paths, torrent names and version numbers go through `Text(verbatim:)`.
+
+When translations start: add a String Catalog with plural variations (CLDR one/few/many/other), pseudo-localise, and check long (German), RTL (Arabic/Hebrew) and plural edge cases (0/1/2/5) before shipping.
+
 ## Architecture
 
 Layering is compiler-enforced: app target → `TransmissionCore` → `TransmissionRPC` → Foundation. A dependency crossing it the wrong way means a refactor, not a workaround. Keep `TransmissionRPC`/`TransmissionCore` free of `AppKit` and SwiftUI (keeps an iOS target possible). Details in `ARCHITECTURE.md`.
@@ -34,7 +49,7 @@ Layering is compiler-enforced: app target → `TransmissionCore` → `Transmissi
 - RPC fixtures in `Packages/TransmissionRPC/Tests/TransmissionRPCTests/Fixtures/` were captured from a real daemon with `curl`; recapture rather than hand-edit.
 - Opt-in E2E UI test (needs the dev daemon): `TEST_RUNNER_TRANSMISSION_E2E=1 xcodebuild test -project TransmissionSwift.xcodeproj -scheme TransmissionSwift -only-testing:TransmissionSwiftUITests`.
 - New files in a Swift package: create under `Sources/<package>/`; SPM picks them up.
-- New files in the app target: filesystem-synchronized groups pick them up from disk, so no pbxproj edit for sources. Structural pbxproj edits are fine — keep them small and build immediately.
+- New files in the app target: filesystem-synchronised groups pick them up from disk, so no pbxproj edit for sources. Structural pbxproj edits are fine — keep them small and build immediately.
 
 ## Snapshot capture & replay
 

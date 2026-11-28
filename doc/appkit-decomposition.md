@@ -14,7 +14,7 @@ The AppKit code is split so its non-UI logic runs headless in
 | `TorrentTableSort` | AppKit sort descriptors → one column and direction |
 | `TorrentRowMenu` | the context-menu enablement matrix as a pure spec |
 | `TorrentTableRepresentable` | the representable and a thin `Coordinator` adapter |
-| `MappingEditorModel`, `MappingEditorSheet`, `OpenMappingPlaceholders`, `MappingsPrefsPane` | the mapping editor's state, sheet, catalog and pane |
+| `MappingEditorModel`, `MappingEditorSheet`, `OpenMappingPlaceholders`, `MappingsPrefsPane` | the mapping editor's state, sheet, catalogue and pane |
 
 Rules that keep it from rotting:
 

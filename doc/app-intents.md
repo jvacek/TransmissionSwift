@@ -66,7 +66,7 @@ torrent from `Get Torrents` instead of falling back to a picker.
 ## File map
 
 Everything App-Intents-specific lives under `TransmissionSwift/Intents/` in the
-**app target** (filesystem-synchronized group — adding a file needs no pbxproj
+**app target** (filesystem-synchronised group — adding a file needs no pbxproj
 edit).
 
 | File | Responsibility |

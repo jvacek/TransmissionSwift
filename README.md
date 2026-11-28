@@ -85,8 +85,8 @@ Alternatively, you can open the project in Xcode and build it from there.
 
 ## What's being planned
 
-1. iCloud Sync for settings (Not until I get a Dev license)
-1. Desktop Widgets (Not until I get a dev license)
+1. iCloud Sync for settings (Not until I get a Dev licence)
+1. Desktop Widgets (Not until I get a dev licence)
 1. iPhone Version
 
 ## Contributing
@@ -97,12 +97,12 @@ performance, and the above mentioned plans.
 Please familiarise yourself with the [architecture](ARCHITECTURE.md) and then
 feel free to do your thing.
 
-## License
+## Licence
 
 TransmissionSwift is licensed under the [Mozilla Public License 2.0](LICENSE).
 
 MPL is file-level copyleft: you may fork, modify and redistribute it, including
-as a Mac App Store build, but any file that already carries the license notice
+as a Mac App Store build, but any file that already carries the licence notice
 and that you change has to be published under MPL-2.0 with its source. Files you
 add yourself are yours to license however you like.
 
