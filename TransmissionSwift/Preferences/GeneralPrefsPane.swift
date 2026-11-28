@@ -85,7 +85,7 @@ struct GeneralPrefsPane: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(
-                        "Downloads a public IP-to-country database (about 4.5 MB). DB-IP releases it monthly, so daily or weekly checks usually just confirm it's current. Peer IP addresses never leave your Mac."
+                        "Downloads a public IP-to-country database (about 4.5 MB). Peer IP addresses never leave your Mac."
                     )
                     Link("IP Geolocation by DB-IP", destination: URL(string: "https://db-ip.com")!)
                 }
