@@ -173,7 +173,7 @@ struct StatusBarView: View {
             Text(ColumnFormatters.humanizedSpeed(total))
                 .foregroundStyle(color)
             if let capKBps, capKBps > 0 {
-                Text("(\(ColumnFormatters.humanizedSpeed(Int64(capKBps) * 1024)))")
+                Text(verbatim: "(\(ColumnFormatters.humanizedSpeed(Int64(capKBps) * 1024)))")
                     .foregroundStyle(.secondary)
                     .font(.caption)
             }

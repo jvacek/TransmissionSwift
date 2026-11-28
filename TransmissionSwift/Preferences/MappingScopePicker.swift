@@ -45,7 +45,7 @@ struct MappingScopePicker: View {
                             Toggle(isOn: serverToggle(profile.id)) {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(profile.label)
-                                    Text("\(profile.host):\(profile.port)")
+                                    Text(verbatim: "\(profile.host):\(profile.port)")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                         .monospaced()

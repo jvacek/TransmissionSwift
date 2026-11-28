@@ -265,9 +265,11 @@ struct ServerProfileForm: View {
                         "Port",
                         value: $fields.port,
                         format: .number.grouping(.never),
-                        prompt: Text("9091")
+                        prompt: Text(verbatim: "9091")
                     )
-                    TextField("RPC path", text: $fields.rpcPath, prompt: Text("/transmission/rpc"))
+                    TextField(
+                        "RPC path", text: $fields.rpcPath,
+                        prompt: Text(verbatim: "/transmission/rpc"))
                     Toggle("Use HTTPS", isOn: $fields.useHTTPS)
                     HStack(spacing: 8) {
                         Button("Test Connection") {
