@@ -168,6 +168,36 @@ struct DeveloperPrefsPane: View {
 }
 
 #if DEBUG
+extension SnapshotRedactionSummary {
+    /// Summary for the capture-complete alert.
+    fileprivate var summaryText: String {
+        var parts: [String] = []
+        if trackerURLs > 0 {
+            parts.append(LocalizedText.inflected("^[\(trackerURLs) tracker link](inflect: true)"))
+        }
+        if passkeysStripped > 0 {
+            parts.append(LocalizedText.inflected("^[\(passkeysStripped) passkey](inflect: true)"))
+        }
+        if peerIPs > 0 {
+            parts.append(LocalizedText.inflected("^[\(peerIPs) peer address](inflect: true)"))
+        }
+        if names > 0 { parts.append(LocalizedText.inflected("^[\(names) name](inflect: true)")) }
+        if hashes > 0 { parts.append(LocalizedText.inflected("^[\(hashes) hash](inflect: true)")) }
+        if paths > 0 { parts.append(LocalizedText.inflected("^[\(paths) path](inflect: true)")) }
+        if freeTextFields > 0 {
+            parts.append(LocalizedText.inflected("^[\(freeTextFields) message](inflect: true)"))
+        }
+        let redacted =
+            parts.isEmpty
+            ? String(localized: "Nothing was redacted.")
+            : String(
+                localized: "Redacted \(ListFormatter.localizedString(byJoining: parts)).",
+                comment: "The list holds counts such as “3 tracker links”.")
+        guard timestampsShifted else { return redacted }
+        return "\(redacted) \(String(localized: "Timestamps were shifted."))"
+    }
+}
+
 #Preview("Developer — Connected") {
     DeveloperPrefsPane()
         .environment(prefsPreviewStore)

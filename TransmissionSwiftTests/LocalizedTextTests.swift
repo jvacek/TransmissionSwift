@@ -5,7 +5,7 @@
 import Foundation
 import Testing
 
-@testable import TransmissionCore
+@testable import TransmissionSwift
 
 struct LocalizedTextTests {
     @Test("grammar agreement follows the count")

@@ -15,17 +15,4 @@ public enum TagColor: String, CaseIterable, Codable, Sendable, Hashable {
     case blue
     case purple
     case gray
-
-    /// Human-readable colour name, matching Finder's default tag labels.
-    public var displayName: String {
-        switch self {
-        case .red: return "Red"
-        case .orange: return "Orange"
-        case .yellow: return "Yellow"
-        case .green: return "Green"
-        case .blue: return "Blue"
-        case .purple: return "Purple"
-        case .gray: return "Grey"
-        }
-    }
 }

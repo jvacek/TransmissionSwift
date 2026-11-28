@@ -11,8 +11,8 @@ import Foundation
 ///
 /// The count stays a normal interpolation, so a String Catalog can supply
 /// plural variants for languages that don't support English agreement.
-public enum LocalizedText {
-    public static func inflected(_ value: String.LocalizationValue) -> String {
+nonisolated enum LocalizedText {
+    static func inflected(_ value: String.LocalizationValue) -> String {
         String(AttributedString(localized: value).characters)
     }
 }

@@ -211,30 +211,4 @@ public struct SnapshotRedactionSummary: Codable, Sendable, Equatable {
         self.freeTextFields = freeTextFields
         self.timestampsShifted = timestampsShifted
     }
-
-    /// One-line summary for the capture-complete alert.
-    public var summaryText: String {
-        var parts: [String] = []
-        if trackerURLs > 0 {
-            parts.append(LocalizedText.inflected("^[\(trackerURLs) tracker link](inflect: true)"))
-        }
-        if passkeysStripped > 0 {
-            parts.append(LocalizedText.inflected("^[\(passkeysStripped) passkey](inflect: true)"))
-        }
-        if peerIPs > 0 {
-            parts.append(LocalizedText.inflected("^[\(peerIPs) peer address](inflect: true)"))
-        }
-        if names > 0 { parts.append(LocalizedText.inflected("^[\(names) name](inflect: true)")) }
-        if hashes > 0 { parts.append(LocalizedText.inflected("^[\(hashes) hash](inflect: true)")) }
-        if paths > 0 { parts.append(LocalizedText.inflected("^[\(paths) path](inflect: true)")) }
-        if freeTextFields > 0 {
-            parts.append(LocalizedText.inflected("^[\(freeTextFields) message](inflect: true)"))
-        }
-        let joined =
-            parts.isEmpty
-            ? String(localized: "nothing")
-            : ListFormatter.localizedString(byJoining: parts)
-        let timeNote = timestampsShifted ? String(localized: " timestamps shifted") : ""
-        return String(localized: "Redacted \(joined)\(timeNote).")
-    }
 }
