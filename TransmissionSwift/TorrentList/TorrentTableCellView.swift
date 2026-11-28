@@ -68,6 +68,7 @@ final class TorrentTableCellView: NSTableCellView {
                 view.removeFromSuperview()
             }
             lastShape = content.shape
+            stack.alignment = .centerY
             var trailingDots: [NSView] = []
             switch content.shape {
             case .text:
@@ -121,6 +122,9 @@ final class TorrentTableCellView: NSTableCellView {
                 self.progressView = bar
                 self.secondaryLabel = percent
             case .twoPart:
+                // The unit is a smaller font; centring would float it mid-height
+                // beside the value, so the pair sits on a shared baseline.
+                stack.alignment = .firstBaseline
                 // Flexible spacer pushes the value+unit pair to the trailing edge.
                 let spacer = NSView()
                 spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
