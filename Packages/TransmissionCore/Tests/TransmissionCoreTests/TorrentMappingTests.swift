@@ -305,7 +305,7 @@ struct TrackerFailureStatusTests {
         )
         let t = Torrent(wire: wire)
         #expect(t.status == .error)
-        #expect(t.errorMessage == "All trackers failed — Connection timed out")
+        #expect(t.errorMessage == "All trackers failed: Connection timed out")
     }
 
     @Test("downloading torrent with all trackers failed → .error")
@@ -380,7 +380,7 @@ struct TrackerFailureStatusTests {
         )
         let t = Torrent(wire: wire)
         #expect(t.status == .error)
-        #expect(t.errorMessage == "All trackers failed — Announce failed")
+        #expect(t.errorMessage == "All trackers failed: Announce failed")
     }
 }
 

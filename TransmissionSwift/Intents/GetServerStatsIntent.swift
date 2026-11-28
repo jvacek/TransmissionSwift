@@ -105,7 +105,7 @@ struct GetServerStatsIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Server Info"
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns torrent counts, transfer speeds, free space and turtle state from a Transmission server."
+            "Returns torrent counts, speeds, free space, and turtle mode state from a Transmission server."
         )
     }
     static let openAppWhenRun = false

@@ -137,7 +137,7 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
         switch self {
         case .mappings:
             return
-                "A mapping describes how a server's download folders are reachable from this Mac, so a torrent's context menu can open them in an external app. Mappings are app-wide; each one lists the servers it applies to."
+                "A mapping tells the app how a server's download folders are reachable from this Mac, so the torrent context menu can open them in another app. Each mapping lists the servers it applies to."
         default:
             return nil
         }
@@ -152,7 +152,7 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
         case .network: return "Network"
         case .updates: return "Updates"
         case .developer: return "Developer"
-        case .tags: return "Tags"
+        case .tags: return "Labels"
         case .mappings: return "Mappings"
         }
     }

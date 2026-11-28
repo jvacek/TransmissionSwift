@@ -36,7 +36,7 @@ struct SetLocationSheet: View {
                 .foregroundStyle(.secondary)
 
             if isMixed {
-                Text("They are in different folders. Applying sets all to the same location.")
+                Text("Applying this sets every torrent to the same location.")
                     .font(.caption)
                     .foregroundStyle(.orange)
                     .lineLimit(nil)

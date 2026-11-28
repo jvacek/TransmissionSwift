@@ -263,7 +263,7 @@ struct MappingEditorSheet: View {
                         .foregroundStyle(.secondary)
                 } else {
                     Text(
-                        "This template can't form a valid URL. Check the placeholders and the scheme (e.g. \("{host}") is required for \("https://")."
+                        "This template can't form a valid URL. Check the placeholders and the scheme; for example, https:// needs {host}."
                     )
                     .font(.caption)
                     .foregroundStyle(.red)
@@ -286,7 +286,7 @@ struct MappingEditorSheet: View {
                 .pickerStyle(.menu)
                 .labelsHidden()
                 .help(
-                    "Reveal selects the item in Finder; Open hands the URL to the system's protocol handler or a chosen app"
+                    "Reveal selects the item in Finder. Open passes the URL to the system handler or an app you choose"
                 )
             }
 
@@ -305,7 +305,7 @@ struct MappingEditorSheet: View {
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
-                    .help("Which app receives the URL; the system default for the scheme when unset")
+                    .help("The app that receives the URL. Unset means the system default for the scheme.")
                     Button("Choose App…") { chooseApp() }
                         .controlSize(.small)
                 }
@@ -444,7 +444,7 @@ struct MappingEditorSheet: View {
         let panel = NSOpenPanel()
         panel.title = "Allow Access"
         panel.message =
-            "Choose a folder that “\(model.name)” may open files from. Pre-approving it now means no prompt when you open a file."
+            "Choose a folder that “\(model.name)” may open files from. If you approve it now, macOS won't ask later."
         panel.prompt = "Allow"
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
@@ -484,10 +484,10 @@ struct MappingEditorSheet: View {
     private var accessPromptMessage: String {
         if let dir = sampleDownloadDir, !dir.isEmpty {
             return
-                "This mapping opens local files. Allow access to the download folder \(dir) so macOS can hand files to another app? You can pre-approve a different folder, or skip and the app will ask on first use."
+                "This mapping opens local files. Allow access to the download folder \(dir) so macOS can hand them to another app? You can choose a different folder, or skip this and macOS will ask on first use."
         }
         return
-            "This mapping opens local files. macOS needs permission to hand them to another app. You can pre-approve a folder now, or the app will ask on first use."
+            "This mapping opens local files. macOS needs permission to hand them to another app. Approve a folder now, or macOS will ask on first use."
     }
 
     private func test() {

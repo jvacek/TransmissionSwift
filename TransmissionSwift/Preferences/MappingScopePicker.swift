@@ -115,7 +115,7 @@ struct MappingScopePicker: View {
                 "Matches servers outside your local network, such as a seedbox or a public address. Includes servers you add later."
         case .local:
             return
-                "Matches localhost and your local network: private addresses (10.x, 172.16–31.x, 192.168.x), link-local addresses, and .local names. Includes servers you add later."
+                "Matches localhost and your local network: private addresses (10.x, 172.16.x to 172.31.x, 192.168.x), link-local addresses, and .local names. Includes servers you add later."
         case .only:
             return "Matches only the servers you tick below."
         }

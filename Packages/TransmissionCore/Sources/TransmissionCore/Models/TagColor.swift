@@ -25,7 +25,7 @@ public enum TagColor: String, CaseIterable, Codable, Sendable, Hashable {
         case .green: return "Green"
         case .blue: return "Blue"
         case .purple: return "Purple"
-        case .gray: return "Gray"
+        case .gray: return "Grey"
         }
     }
 }

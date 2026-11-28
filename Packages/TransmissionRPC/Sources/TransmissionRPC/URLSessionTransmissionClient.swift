@@ -209,7 +209,7 @@ public actor URLSessionTransmissionClient: TransmissionClient {
             {
                 throw .serverError(verdict.result)
             }
-            throw .decoding("\(error) — body was: \(Self.snippet(data, limit: 300))")
+            throw .decoding("\(error). Response body: \(Self.snippet(data, limit: 300))")
         }
     }
 

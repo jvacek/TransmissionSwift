@@ -229,7 +229,7 @@ struct InspectorGeneralTab: View {
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                Text("—")
+                Text("None")
                     .font(.callout)
                     .foregroundStyle(.tertiary)
             }
@@ -250,7 +250,7 @@ struct InspectorGeneralTab: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .help(magnet)
             } else {
-                Text("—")
+                Text("None")
                     .font(.callout)
                     .foregroundStyle(.tertiary)
             }
@@ -264,7 +264,7 @@ struct InspectorGeneralTab: View {
                 .gridColumnAlignment(.trailing)
             HStack(spacing: 4) {
                 if torrent.labels.isEmpty {
-                    Text("—")
+                    Text("None")
                         .foregroundStyle(.tertiary)
                 } else {
                     ForEach(torrent.labels, id: \.self) { label in

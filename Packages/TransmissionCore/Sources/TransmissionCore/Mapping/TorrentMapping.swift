@@ -174,7 +174,7 @@ extension Torrent {
                 errorMessage =
                     reasons.isEmpty
                     ? "All trackers failed"
-                    : "All trackers failed — \(reasons.joined(separator: " · "))"
+                    : "All trackers failed: \(reasons.joined(separator: " · "))"
             }
         }
 

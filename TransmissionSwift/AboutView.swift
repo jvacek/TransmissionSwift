@@ -5,8 +5,8 @@
 import SwiftUI
 
 struct AboutView: View {
-    private let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
-    private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "—"
+    private let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
+    private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
 
     var body: some View {
         VStack(spacing: 16) {

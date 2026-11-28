@@ -88,7 +88,7 @@ final class TransmissionSwiftUITests: XCTestCase {
             "Expected snapshot data to populate at least one table row")
 
         // Replay takes its server name from the file's `source.serverName`, so
-        // test fixtures show a friendly title instead of "Snapshot — <file>".
+        // test fixtures show a friendly title instead of "Snapshot: <file>".
         XCTAssertTrue(
             app.windows.matching(NSPredicate(format: "title == %@", "My remote server"))
                 .firstMatch.waitForExistence(timeout: 10),

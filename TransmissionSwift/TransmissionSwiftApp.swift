@@ -169,7 +169,7 @@ struct TransmissionSwiftApp: App {
             let filename =
                 URL(fileURLWithPath: snapshotPath).deletingPathExtension().lastPathComponent
             let label =
-                snapshotServerName.flatMap { $0.isEmpty ? nil : $0 } ?? "Snapshot — \(filename)"
+                snapshotServerName.flatMap { $0.isEmpty ? nil : $0 } ?? "Snapshot: \(filename)"
             try? profileStore.add(ServerProfile(label: label, host: "snapshot", port: 0))
         }
         self._profileStore = State(wrappedValue: profileStore)

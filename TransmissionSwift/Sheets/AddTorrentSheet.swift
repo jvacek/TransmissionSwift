@@ -210,11 +210,9 @@ struct AddTorrentSheet: View {
                 }
                 Divider().gridCellColumns(2)
                 GridRow {
-                    Text("Tags")
+                    Text("Labels")
                     TagsInputField(tags: $tags, suggestions: store.list.facets.labels.map(\.name))
-                        .help(
-                            "Type a tag and press Return to add it, or pick an existing one from the list that appears."
-                        )
+                        .help("Type a label and press Return, or pick one from the list.")
                 }
                 Divider().gridCellColumns(2)
                 GridRow {

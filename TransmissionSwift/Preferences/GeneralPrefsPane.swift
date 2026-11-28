@@ -35,7 +35,7 @@ struct GeneralPrefsPane: View {
                 Text("Downloads")
             } footer: {
                 Text(
-                    "The Add Torrent dialog starts with this option checked; you can turn it off for a single add. Adds that skip the dialog — drag & drop and “Open With” — follow this default directly. Magnet links have no file to delete."
+                    "The Add Torrent dialog opens with this checked, and you can turn it off for a single add. Adds that skip the dialog, like drag & drop and “Open With”, always follow this setting. Magnet links have no file to delete."
                 )
             }
             Section {
@@ -54,7 +54,7 @@ struct GeneralPrefsPane: View {
                 Text("Connection")
             } footer: {
                 Text(
-                    "The full list refreshes every “Refresh interval” seconds. Changed torrents, and the inspector, refresh at the incremental interval in between, which is capped at 45 seconds and at the refresh interval. Values are whole seconds."
+                    "The full list refreshes at the refresh interval. In between, changed torrents and the inspector refresh at the incremental interval, which never exceeds the refresh interval or 45 seconds. Values are whole seconds."
                 )
             }
             Section("Sidebar") {
@@ -68,7 +68,7 @@ struct GeneralPrefsPane: View {
                     .onChange(of: showPeerFlags) { _, newValue in
                         geoip.setEnabled(newValue)
                     }
-                Picker("Check for updates", selection: $geoIPRefresh) {
+                Picker("Country database updates", selection: $geoIPRefresh) {
                     ForEach(GeoIPRefreshFrequency.allCases, id: \.self) { frequency in
                         Text(frequency.displayLabel).tag(frequency)
                     }
@@ -90,7 +90,7 @@ struct GeneralPrefsPane: View {
             }
             Section("Application") {
                 Toggle("Badge app icon with active count", isOn: $badgeAppIcon)
-                Toggle("Start minimized", isOn: $startMinimized)
+                Toggle("Start minimised", isOn: $startMinimized)
                 Toggle("Confirm before removing", isOn: $confirmRemove)
             }
             Section("Links on status bar") {

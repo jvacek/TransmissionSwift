@@ -48,7 +48,7 @@ enum OpenMappingPlaceholders {
                 PlaceholderItem(
                     token: "{password}",
                     summary:
-                        "Raw password; avoid when it can contain / or %. Prefer {password-encoded}."),
+                        "Raw password. Avoid it when it can contain / or %. Prefer {password-encoded}."),
                 PlaceholderItem(
                     token: "{password-encoded}",
                     summary: "Percent-encoded password, safe to embed for basic auth."),
@@ -65,14 +65,14 @@ enum OpenMappingPlaceholders {
                 "Finder",
                 "file:///{download-dir}/{folder}/{file}",
                 .finder,
-                "The daemon runs on this Mac — reveal the torrent's file or folder in Finder."
+                "Reveal the torrent's file or folder in Finder. The daemon runs on this Mac."
             ),
             (
                 "Reveal in Finder (mounted volume)",
                 "Finder",
                 "file:///Volumes/transmission/{folder}/{file}",
                 .finder,
-                "The daemon's download folder is mounted on this Mac — reveal the file or folder in Finder."
+                "Reveal the file or folder in Finder. The daemon's download folder is mounted on this Mac."
             ),
             (
                 "Open with default app",

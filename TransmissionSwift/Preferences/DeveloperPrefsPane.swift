@@ -49,7 +49,7 @@ struct DeveloperPrefsPane: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Snapshots", systemImage: "camera")
                     Text(
-                        "Snapshot the connected daemon's state into one JSON file for bug reports or AI agents. Torrent names are kept so you can refer to specific torrents; tracker hosts, peer IPs, paths, and timestamps are scrubbed by default."
+                        "Snapshot the connected daemon's state into one JSON file for bug reports and automated repros. Torrent names are kept so you can refer to specific torrents. Tracker hosts, peer IPs, paths, and timestamps are scrubbed by default."
                     )
                     .foregroundStyle(.secondary)
                     .font(.callout)
@@ -70,19 +70,19 @@ struct DeveloperPrefsPane: View {
                 Text("Scope")
             } footer: {
                 Text(
-                    "Defaults capture the 10 torrents you're currently looking at (filters + sort order). Turn both off to capture everything."
+                    "By default a capture covers the 10 torrents you're looking at, with your filters and sort order applied. Turn both options off to capture everything."
                 )
             }
             Section {
                 Toggle("Include torrent names", isOn: $includeNames)
-                Toggle("Anonymize tracker names", isOn: $anonymizeTrackers)
+                Toggle("Anonymise tracker names", isOn: $anonymizeTrackers)
                 Toggle("Include infohashes", isOn: $includeHashes)
                 Toggle("Preserve timestamps", isOn: $preserveTimestamps)
             } header: {
-                Text("Anonymization")
+                Text("Anonymisation")
             } footer: {
                 Text(
-                    "Names are kept so you can point at a specific torrent. Tracker hosts are fuzzed by default — turn off to keep them real (passkeys are always stripped). Infohashes and timestamps are fuzzed/shifted unless enabled."
+                    "Torrent names and labels stay readable so you can point at a specific torrent. Tracker hosts, infohashes, and timestamps are replaced by default. Use the toggles above to keep the real values. Passkeys are always stripped."
                 )
             }
             Section {
@@ -105,7 +105,7 @@ struct DeveloperPrefsPane: View {
                 Text(
                     isConnected
                         ? "Captures the currently connected server's state."
-                        : "Connect to a server first — capture needs a live connection."
+                        : "Connect to a server first. Capture needs a live connection."
                 )
             }
         }

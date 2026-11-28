@@ -11,7 +11,7 @@ struct SetServerSpeedLimitsIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Server Speed Limits"
     static var description: IntentDescription? {
         IntentDescription(
-            "Sets a Transmission server's global download and upload speed limits (KB/s).")
+            "Sets the server's global download and upload speed limits (KB/s).")
     }
     static let openAppWhenRun = false
 

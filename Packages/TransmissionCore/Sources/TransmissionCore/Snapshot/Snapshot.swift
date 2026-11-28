@@ -46,7 +46,7 @@ public enum SnapshotError: Error, LocalizedError, Sendable, Equatable {
         case .torrentNotFound(let id):
             return "Snapshot does not contain torrent \(id)."
         case .replayReadOnly:
-            return "Snapshot replays are read-only; actions are disabled."
+            return "Snapshot replays are read-only, so actions are disabled."
         }
     }
 }

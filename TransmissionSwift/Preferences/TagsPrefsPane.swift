@@ -26,9 +26,9 @@ struct TagsPrefsPane: View {
     var body: some View {
         if tags.isEmpty {
             ContentUnavailableView(
-                "No Tags",
+                "No Labels",
                 systemImage: "tag",
-                description: Text("Add labels to a torrent to manage their colours here.")
+                description: Text("Add a label to a torrent and it appears here, ready for a colour.")
             )
         } else {
             Form {
@@ -41,7 +41,7 @@ struct TagsPrefsPane: View {
                         }
                     }
                 } header: {
-                    Text("Tag Colours")
+                    Text("Label Colours")
                 }
             }
             .formStyle(.grouped)

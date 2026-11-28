@@ -50,7 +50,7 @@ struct GetTorrentsIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Torrents"
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns the torrents on a Transmission server, so a shortcut can pick one or loop over them. The filters are combined with AND: a torrent must match every filter you set, and a filter you leave blank is ignored."
+            "Returns torrents from a Transmission server. Filters combine, so a torrent must match every one you set. Blank filters are ignored."
         )
     }
     static let openAppWhenRun = false

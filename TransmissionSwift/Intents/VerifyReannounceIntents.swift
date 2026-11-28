@@ -10,7 +10,7 @@ struct VerifyTorrentsIntent: AppIntent {
     static let title: LocalizedStringResource = "Verify Torrents"
     static var description: IntentDescription? {
         IntentDescription(
-            "Re-checks the local data of the given torrents on a Transmission server. Torrents is required: verifying a whole large library can stall the daemon."
+            "Re-checks the local data of the torrents you pick. Pick at least one: verifying a whole library can stall the daemon."
         )
     }
     static let openAppWhenRun = false
@@ -41,7 +41,7 @@ struct ReannounceTorrentsIntent: AppIntent {
     static let title: LocalizedStringResource = "Reannounce Torrents"
     static var description: IntentDescription? {
         IntentDescription(
-            "Asks the trackers for more peers for the given torrents on a Transmission server. Torrents is required: re-announcing a whole large library can stall the daemon."
+            "Asks the trackers for more peers for the torrents you pick. Pick at least one: re-announcing a whole library can stall the daemon."
         )
     }
     static let openAppWhenRun = false

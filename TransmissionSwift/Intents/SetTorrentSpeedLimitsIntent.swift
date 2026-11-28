@@ -11,7 +11,7 @@ struct SetTorrentSpeedLimitsIntent: AppIntent {
     static let title: LocalizedStringResource = "Set Torrent Speed Limits"
     static var description: IntentDescription? {
         IntentDescription(
-            "Sets per-torrent download and upload speed limits (KB/s) on the given torrents."
+            "Sets download and upload speed limits (KB/s) for the torrents you pick."
         )
     }
     static let openAppWhenRun = false

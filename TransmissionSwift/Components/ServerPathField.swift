@@ -204,13 +204,13 @@ struct ServerPathField: View {
         if baseKnown, let base, !base.isEmpty {
             return [
                 "Paths are on \(serverScope)'s disk, not on this Mac.",
-                "Names without a leading / go under \(base).",
+                "Paths without a leading / are relative to \(base).",
                 "A leading / starts from the server's root.",
             ]
         }
         return [
             "Paths are on \(serverScope)'s disk, not on this Mac.",
-            "The default folder is unknown — use an absolute path.",
+            "The default folder is unknown, so use an absolute path.",
         ]
     }
 
@@ -277,20 +277,23 @@ struct ServerPathField: View {
                 .accessibilityLabel(helpExpanded ? "Hide path help" : "Learn more about paths")
             }
             if climbsAboveBase {
-                Text("⚠ “..” climbs above the default folder — clamped to \(wrappedPathDisplay)")
-                    .font(.caption)
-                    .foregroundStyle(.orange)
-                    .lineLimit(nil)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                Label(
+                    "“..” climbs above the default folder, so the path stops at \(wrappedPathDisplay)",
+                    systemImage: "exclamationmark.triangle"
+                )
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
             if isRootTarget {
-                Text("⚠ The filesystem root is an unusual location.")
+                Label("The filesystem root is an unusual location.", systemImage: "exclamationmark.triangle")
                     .font(.caption)
                     .foregroundStyle(.orange)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else if isNewFolder {
-                Text("New folder — it must exist and be writable by the daemon.")
+                Text("New folder: the daemon needs it to exist and be writable.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -310,7 +313,7 @@ struct ServerPathField: View {
                 knownFoldersMenu
             }
         }
-        .help("Paths are relative to the default download dir. Start with “/” for an absolute path.")
+        .help("Paths start from the default download folder. Start with “/” for an absolute path.")
         .padding(.leading, 8)
         .padding(.trailing, 4)
         .padding(.vertical, 4)

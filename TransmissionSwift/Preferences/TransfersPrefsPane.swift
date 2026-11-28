@@ -23,7 +23,7 @@ struct TransfersPrefsPane: View {
                 } header: {
                     Text("Downloads")
                 } footer: {
-                    Text("On the server's disk — where new torrents land unless given another destination.")
+                    Text("A folder on the server's disk. New torrents go here unless you pick another destination.")
                 }
 
                 Section {
@@ -70,7 +70,7 @@ struct TransfersPrefsPane: View {
                 } header: {
                     Text("Queue")
                 } footer: {
-                    Text("How many torrents transfer at once; stalled ones don't use a slot.")
+                    Text("How many torrents transfer at once. Stalled torrents don't use a slot.")
                 }
             }
             .formStyle(.grouped)

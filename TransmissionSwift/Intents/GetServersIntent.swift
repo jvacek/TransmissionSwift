@@ -11,7 +11,7 @@ struct GetServersIntent: AppIntent {
     static let title: LocalizedStringResource = "Get Servers"
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns the Transmission servers configured in the app, so a shortcut can pick one or loop over them."
+            "Returns the Transmission servers set up in the app, so a shortcut can pick one or loop over them."
         )
     }
     static let openAppWhenRun = false

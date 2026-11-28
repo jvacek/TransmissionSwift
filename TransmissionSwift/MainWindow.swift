@@ -364,7 +364,7 @@ struct MainWindow: View {
                     ContentUnavailableView {
                         Label("No Results for “\(store.list.searchQuery)”", systemImage: "magnifyingglass")
                     } description: {
-                        Text("Check the spelling or try a new search.")
+                        Text("Check the spelling or search for something else.")
                     } actions: {
                         Button("Clear Search") { store.list.searchQuery = "" }
                         Button("Reset Filters") {
