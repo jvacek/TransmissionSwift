@@ -6,7 +6,7 @@ Native SwiftUI macOS remote control for the Transmission BitTorrent daemon (nati
 
 ## Build, test, run
 
-Use `just <recipe>`; `just --list` shows all. The justfile wraps the common commands, including the Xcode `DEVELOPER_DIR` that package tests need (the CLT `swift` lacks the `Testing` module). Key recipes: `build`, `test` (packages + app), `test-packages` (fast: RPC + Core), `test-snapshot` (daemon-free UI test), `daemon`, `format`, `lint`.
+Use `just <recipe>`; `just --list` shows all. The justfile wraps the common commands, including the Xcode `DEVELOPER_DIR` that package tests need (the CLT `swift` lacks the `Testing` module). Key recipes: `build`, `test` (packages + app), `test-packages` (fast: RPC + Core), `test-snapshot` (daemon-free UI test), `daemon`, `format`, `lint`, `check-strings` (copy vs String Catalogs).
 
 Inside Xcode, prefer the `xcode` MCP tools (`BuildProject`, `RunSomeTests`, `XcodeRefreshCodeIssuesInFile`) over raw `xcodebuild` — they pre-parse output and save context.
 
@@ -26,15 +26,21 @@ Inside Xcode, prefer the `xcode` MCP tools (`BuildProject`, `RunSomeTests`, `Xco
 
 ## Localisation
 
-British English (en-GB) is the development language. `TransmissionSwift/Localizable.xcstrings` holds every user-visible string; it is generated from the build's `.stringsdata`, so add copy in code and let the sync fill the catalogue in.
+British English (en-GB) is the development language. Copy lives in one String Catalog per app area (`TransmissionSwift/<Area>.xcstrings`: `App`, `Components`, `Inspector`, `Intents`, `Preferences`, `Sheets`, `Support`, `TorrentList`) under semantic, manually managed keys. Code reads them through Xcode's generated symbols, never through English literals. Full workflow, naming and pitfalls: `doc/localisation.md`. After changing copy, run `just check-strings`.
+
+- **Add copy in the catalogue first**, then use the symbol: key `addTorrent.files.selectedCount`, value `%1$(count)lld files selected`, used as `Text(.Sheets.addTorrentFilesSelectedCount(count: n))`. Edit the JSON or use Xcode's String Catalog editor; set `"extractionState": "manual"` and write the translator `comment` there, not in code.
+- **Key shape:** `screen.element.role`, 2 to 4 lowerCamel segments (`setLocation.applyButton`, `inspector.files.priorityMenu`). One key per meaning: the same English in two places with different jobs gets two keys.
+- **Name every placeholder** (`%1$(name)@`, `%2$(count)lld`); the names become the argument labels. In a plural substitution the substitution's name is the label.
+- **Parameters that carry copy take `LocalizedStringResource`**, not `LocalizedStringKey` or `String`, so a symbol can be passed in. AppKit and other `String` APIs get `String(localized: .Area.key)`; the check can't see English passed to them.
+- **App Intents metadata** (`title`, `description`, `@Parameter`, `typeDisplayRepresentation`, `caseDisplayRepresentations`, `shortTitle`) must be a constant literal, so it can't use a symbol: write `LocalizedStringResource("pauseTorrents.title", defaultValue: "Pause Torrents", table: "Intents")`. `Localizable.xcstrings` only holds the `parameterSummary` App Intents extracts on its own.
 
 - **UK spelling.** Copy, comments and docs use British English: `colour`, `honour`, `normalise`, `anonymise`, `catalogue`, `licence` (noun). Keep API identifiers and Apple product names as they are: `Color`, `LocalizedStringResource`, `String Catalog`.
-- **One string per message.** Never assemble a sentence from translatable fragments or English suffixes (`"\(n) torrent" + (n == 1 ? "" : "s")`). Write the plural form in code (`Text("\(count) torrents selected")`) and let the catalog supply the singular; AppKit's `^[…](inflect: true)` markup is English-only and must not come back.
+- **One string per message.** Never assemble a sentence from translatable fragments or English suffixes (`"\(n) torrent" + (n == 1 ? "" : "s")`). Write the plural form as a variation of one key and pass the count; AppKit's `^[…](inflect: true)` markup is English-only and must not come back.
 - **One substitution per count.** A string with several counts needs a plural substitution for each of them, keyed to its argument number, not one variation for the whole sentence — otherwise only the first number agrees.
 - **App Intents have no plural selection.** `LocalizedStringResource` cannot pick a plural variant, so resolve the sentence with `String(localized:)` first and hand the finished `String` to the intent.
-- **Symbols stay out of copy.** Emojis, arrows and warning glyphs are code, not text: use `Label(_, systemImage:)` or an SF Symbol image, never inside a translatable string. Only words get translated.
+- **Glyphs stay out of copy.** Emojis, arrows and warning glyphs are code, not text: use `Label(_, systemImage:)` or an SF Symbol image, never inside a translatable string. Only words get translated.
 - **Packages hold no copy.** `TransmissionRPC` and `TransmissionCore` throw typed errors and expose typed states (`TorrentError`, `TrackerAnnounceStatus`), never sentences. The app target writes the text: error messages in `Support/ErrorDisplay.swift` through retroactive `LocalizedError` conformances, everything else in `Support/DomainDisplay.swift`. Strings a package carries are daemon data or diagnostics.
-- **Every user-visible string is localisable.** Use `Text`, `Button`, `Label`, `.help`, `.alert`, `LocalizedStringResource`, or `String(localized:)`. A plain `String` returned from a model or service is not localised; wrap it where it becomes copy. Add `comment:` when meaning depends on context.
+- **Every user-visible string is localisable.** Pass a generated symbol to `Text`, `Button`, `Label`, `.help`, `.alert`, or `String(localized:)`. A plain `String` returned from a model or service is not localised; give it a key where it becomes copy.
 - **Don't bake English word order into code.** Keep placeholders inside the sentence; don't concatenate fragments to reorder grammar.
 - **Format with the platform.** Use `FormatStyle`, `DateFormatter`, `ByteCountFormatter`/`Measurement`, and `ListFormatter` instead of hand-built units or separators.
 - **Don't translate data.** Hostnames, URLs, paths, torrent names and version numbers go through `Text(verbatim:)`.

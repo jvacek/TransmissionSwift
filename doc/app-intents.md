@@ -174,7 +174,8 @@ window until its next poll. That is fine for these actions.
 Every action takes the same optional parameter:
 
 ```swift
-@Parameter(title: "Server")
+@Parameter(
+    title: LocalizedStringResource("pauseTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
 var server: ServerEntity?
 ```
 
@@ -223,28 +224,32 @@ var server: ServerEntity?
    import TransmissionCore
 
    struct PauseEverythingIntent: AppIntent {
-       static let title: LocalizedStringResource = "Pause All Torrents"
+       // Build-time metadata: a keyed literal, never a generated symbol.
+       static let title = LocalizedStringResource(
+           "pauseEverything.title", defaultValue: "Pause All Torrents", table: "Intents")
        static let openAppWhenRun = false
 
-       @Parameter(title: "Server")
+       @Parameter(
+           title: LocalizedStringResource("pauseEverything.server.parameter", defaultValue: "Server", table: "Intents"))
        var server: ServerEntity?
 
        func perform() async throws -> some IntentResult & ProvidesDialog {
-           guard let environment = AppEnvironment.current else {
-               throw IntentError(message: "TransmissionSwift isn't ready.")
-           }
+           let environment = try AppEnvironment.require()
            guard let profile = environment.resolve(server) else {
-               throw IntentError(message: "No Transmission servers are configured.")
+               throw IntentError(message: String(localized: .Intents.intentErrorNoServers))
            }
-           guard let service = environment.service(for: profile) else {
-               throw IntentError(message: "The server “\(profile.label)” has an invalid RPC address.")
-           }
-           let ids = try await service.torrents().map(\.id)
-           try await service.stop(ids)
-           return .result(dialog: "Paused \(ids.count) torrents on \(profile.label).")
+           let (_, mutations, targets) = try await environment.mutableTargets(server: server, torrents: [])
+           try await mutations.stop(targets.map(\.id))
+           // Resolve plurals before handing the text to App Intents.
+           let text = String(localized: .Intents.pauseEverythingResult(count: targets.count, server: profile.label))
+           return .result(dialog: IntentDialog(stringLiteral: text))
        }
    }
    ```
+
+   Add the metadata keys (`pauseEverything.title`, `…server.parameter`) and the
+   run-time ones (`pauseEverything.result`) to `Intents.xcstrings` first; see
+   `doc/localisation.md`.
 
 3. **Concurrency rule (easy to get wrong).** The app target defaults to
    `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`. Helpers you call from an intent's
