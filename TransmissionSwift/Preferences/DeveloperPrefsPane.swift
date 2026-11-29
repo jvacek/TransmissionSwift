@@ -169,7 +169,6 @@ struct DeveloperPrefsPane: View {
     }
 }
 
-#if DEBUG
 extension SnapshotRedactionSummary {
     /// Summary for the capture-complete alert.
     fileprivate var summaryText: String {
@@ -200,6 +199,7 @@ extension SnapshotRedactionSummary {
     }
 }
 
+#if DEBUG
 #Preview("Developer — Connected") {
     DeveloperPrefsPane()
         .environment(prefsPreviewStore)
