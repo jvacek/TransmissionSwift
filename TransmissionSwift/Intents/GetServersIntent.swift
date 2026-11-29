@@ -8,10 +8,15 @@ import TransmissionCore
 /// Returns the configured servers as entities, so a shortcut can choose one or
 /// loop over them.
 struct GetServersIntent: AppIntent {
-    static let title: LocalizedStringResource = "Get Servers"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "getServers.title", defaultValue: "Get Servers", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns the Transmission servers set up in the app, so a shortcut can pick one or loop over them."
+            LocalizedStringResource(
+                "getServers.description",
+                defaultValue:
+                    "Returns the Transmission servers set up in the app, so a shortcut can pick one or loop over them.",
+                table: "Intents")
         )
     }
     static let openAppWhenRun = false
@@ -22,9 +27,10 @@ struct GetServersIntent: AppIntent {
         let servers = profiles.map(ServerEntity.init(profile:))
         await SpotlightIndexer.indexServers(profiles)
         guard !servers.isEmpty else {
-            return .result(value: servers, dialog: "No Transmission servers are configured.")
+            return .result(value: servers, dialog: IntentDialog(.Intents.getServersResultEmpty))
         }
-        let dialog = IntentDialog(stringLiteral: String(localized: "\(servers.count) servers."))
+        let dialog = IntentDialog(
+            stringLiteral: String(localized: .Intents.getServersResultCount(count: servers.count)))
         return .result(value: servers, dialog: dialog)
     }
 }

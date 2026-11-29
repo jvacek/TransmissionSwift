@@ -16,9 +16,9 @@ import TransmissionTestSupport
 struct SessionNotConnectedView: View {
     var body: some View {
         ContentUnavailableView {
-            Label("Not Connected", systemImage: "bolt.horizontal")
+            Label(.Preferences.sessionNotConnectedTitle, systemImage: "bolt.horizontal")
         } description: {
-            Text("Connect to a server to change these settings.")
+            Text(.Preferences.sessionNotConnectedMessage)
         }
     }
 }
@@ -31,7 +31,7 @@ struct TurtleTimeRow: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Text("Active window")
+            Text(.Preferences.turtleScheduleActiveWindowLabel)
             Spacer()
             HStack(spacing: 2) {
                 TimeField(minutes: $begin)
@@ -47,11 +47,9 @@ struct TimeField: View {
     @Binding var minutes: Int
 
     var body: some View {
-        DatePicker(
-            "",
-            selection: dateBinding,
-            displayedComponents: .hourAndMinute
-        )
+        DatePicker(selection: dateBinding, displayedComponents: .hourAndMinute) {
+            EmptyView()
+        }
         .labelsHidden()
         .frame(width: 88)
     }
@@ -73,10 +71,15 @@ struct TimeField: View {
 struct TurtleScheduleDays: View {
     @Binding var mask: Int
 
-    private let weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    // The daemon's day mask starts at Sunday, as Gregorian weekday symbols do in every locale.
+    private let weekdays: [String] = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = .autoupdatingCurrent
+        return calendar.shortStandaloneWeekdaySymbols
+    }()
 
     var body: some View {
-        LabeledContent("Active days") {
+        LabeledContent(.Preferences.turtleScheduleActiveDaysLabel) {
             HStack(spacing: 4) {
                 ForEach(0..<7) { day in
                     let bit = 1 << day
@@ -143,14 +146,14 @@ extension SessionModel {
 /// beside the value. Keeping the field in a stack with its title hidden
 /// avoids all three, and the hidden title still names it for VoiceOver.
 struct NumberRow<Format: ParseableFormatStyle>: View where Format.FormatOutput == String {
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     @Binding var value: Format.FormatInput
     let format: Format
     /// A resolved unit symbol, such as `kB/s`. Units come from the platform
     /// (`Unit.symbol`), never from the catalogue, so they are not copy.
     var unit: String? = nil
     /// Shown under the title in secondary text, as the form styles a second label line.
-    var description: LocalizedStringKey? = nil
+    var description: LocalizedStringResource? = nil
 
     var body: some View {
         LabeledContent {

@@ -99,7 +99,7 @@ extension TorrentCellContent {
                 accessibilityLabel: text)
         case .progress:
             let value = row.torrent.displayProgress
-            let percent = "\(Int((value * 100).rounded()))%"
+            let percent = value.formatted(.percent.precision(.fractionLength(0)))
             return TorrentCellContent(
                 shape: .progress,
                 text: "",
@@ -107,7 +107,7 @@ extension TorrentCellContent {
                 color: .labelColor,
                 alignment: .left,
                 toolTip: nil,
-                accessibilityLabel: "\(Int((value * 100).rounded())) percent",
+                accessibilityLabel: percent,
                 progressValue: value,
                 progressTint: row.torrent.progressNSColor,
                 percentText: percent,
@@ -162,7 +162,7 @@ extension TorrentCellContent {
                     color: .tertiaryLabelColor,
                     alignment: .left,
                     toolTip: nil,
-                    accessibilityLabel: "no tracker")
+                    accessibilityLabel: String(localized: .TorrentList.torrentListTrackerCellNone))
             }
             return TorrentCellContent(
                 shape: .text,
@@ -182,7 +182,8 @@ extension TorrentCellContent {
                 alignment: .right,
                 toolTip: nil,
                 accessibilityLabel: String(
-                    localized: "\(row.torrent.connectedPeerCount) of \(row.torrent.availablePeerCount) peers")
+                    localized: .TorrentList.torrentListPeersCellLabel(
+                        connected: row.torrent.connectedPeerCount, available: row.torrent.availablePeerCount))
             )
         case .availablePeers:
             let text = row.torrent.availablePeerCount > 0 ? "\(row.torrent.availablePeerCount)" : "\u{2014}"
@@ -193,7 +194,8 @@ extension TorrentCellContent {
                 color: row.torrent.availablePeerCount > 0 ? .secondaryLabelColor : .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "\(row.torrent.availablePeerCount) available")
+                accessibilityLabel: String(
+                    localized: .TorrentList.torrentListAvailablePeersCellLabel(count: row.torrent.availablePeerCount)))
         case .seeds:
             let text = row.torrent.seedCount > 0 ? "\(row.torrent.seedCount)" : "\u{2014}"
             return TorrentCellContent(
@@ -203,7 +205,8 @@ extension TorrentCellContent {
                 color: row.torrent.seedCount > 0 ? .secondaryLabelColor : .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: String(localized: "\(row.torrent.seedCount) seeds"))
+                accessibilityLabel: String(
+                    localized: .TorrentList.torrentListSeedsCellLabel(count: row.torrent.seedCount)))
         case .status:
             let (color, text) = statusContent(row.torrent.status)
             return TorrentCellContent(
@@ -247,7 +250,7 @@ extension TorrentCellContent {
                 color: .tertiaryLabelColor,
                 alignment: .left,
                 toolTip: nil,
-                accessibilityLabel: "no label")
+                accessibilityLabel: String(localized: .TorrentList.torrentListLabelsCellNone))
         case .priority:
             let priority = row.torrent.priority
             return TorrentCellContent(
@@ -297,7 +300,7 @@ extension TorrentCellContent {
                 color: .tertiaryLabelColor,
                 alignment: .left,
                 toolTip: nil,
-                accessibilityLabel: "no error")
+                accessibilityLabel: String(localized: .TorrentList.torrentListErrorCellNone))
         case .pieces:
             let text = ColumnFormatters.piecesText(have: row.torrent.havePieces, total: row.torrent.pieces)
             return TorrentCellContent(
@@ -329,9 +332,9 @@ extension TorrentCellContent {
                 toolTip: row.torrent.hash,
                 accessibilityLabel: row.torrent.hash)
         case .downloadedEver:
-            return totalContent(row.torrent.downloadedEver, label: "downloaded")
+            return totalContent(row.torrent.downloadedEver) { .TorrentList.torrentListDownloadedCellLabel(size: $0) }
         case .uploadedEver:
-            return totalContent(row.torrent.uploadedEver, label: "uploaded")
+            return totalContent(row.torrent.uploadedEver) { .TorrentList.torrentListUploadedCellLabel(size: $0) }
         case .leftUntilDone:
             let text = ColumnFormatters.humanizedSize(row.torrent.leftUntilDone)
             return TorrentCellContent(
@@ -341,7 +344,7 @@ extension TorrentCellContent {
                 color: .secondaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "\(text) remaining")
+                accessibilityLabel: String(localized: .TorrentList.torrentListRemainingCellLabel(size: text)))
         case .sizeWhenDone:
             let text = ColumnFormatters.humanizedSize(row.torrent.sizeWhenDone)
             return TorrentCellContent(
@@ -351,35 +354,44 @@ extension TorrentCellContent {
                 color: .secondaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "\(text) when done")
+                accessibilityLabel: String(localized: .TorrentList.torrentListSizeWhenDoneCellLabel(size: text)))
         case .secondsDownloading:
-            return durationContent(row.torrent.secondsDownloading, label: "downloading")
+            return durationContent(
+                row.torrent.secondsDownloading, none: .TorrentList.torrentListDownloadingTimeCellNone
+            ) { .TorrentList.torrentListDownloadingTimeCellLabel(duration: $0) }
         case .secondsSeeding:
-            return durationContent(row.torrent.secondsSeeding, label: "seeding")
+            return durationContent(
+                row.torrent.secondsSeeding, none: .TorrentList.torrentListSeedingTimeCellNone
+            ) { .TorrentList.torrentListSeedingTimeCellLabel(duration: $0) }
         case .downloadLimit:
             return limitContent(
                 limited: row.torrent.options.downloadLimited,
                 text: row.torrent.options.downloadLimited
                     ? ColumnFormatters.humanizedSpeed(Int64(row.torrent.options.downloadLimitKBps) * 1024) : nil,
-                label: "download limit")
+                none: .TorrentList.torrentListDownloadLimitCellNone
+            ) { .TorrentList.torrentListDownloadLimitCellLabel(limit: $0) }
         case .uploadLimit:
             return limitContent(
                 limited: row.torrent.options.uploadLimited,
                 text: row.torrent.options.uploadLimited
                     ? ColumnFormatters.humanizedSpeed(Int64(row.torrent.options.uploadLimitKBps) * 1024) : nil,
-                label: "upload limit")
+                none: .TorrentList.torrentListUploadLimitCellNone
+            ) { .TorrentList.torrentListUploadLimitCellLabel(limit: $0) }
         case .seedRatioLimit:
             return limitContent(
                 limited: row.torrent.options.seedRatioLimited,
                 text: row.torrent.options.seedRatioLimited
                     ? ColumnFormatters.ratio(row.torrent.options.seedRatioLimit) : nil,
-                label: "ratio limit")
+                none: .TorrentList.torrentListRatioLimitCellNone
+            ) { .TorrentList.torrentListRatioLimitCellLabel(limit: $0) }
         case .seedIdleLimit:
             return limitContent(
                 limited: row.torrent.options.seedIdleLimited,
                 text: row.torrent.options.seedIdleLimited
-                    ? "\(row.torrent.options.seedIdleMinutes)m" : nil,
-                label: "idle limit")
+                    ? Measurement(value: Double(row.torrent.options.seedIdleMinutes), unit: UnitDuration.minutes)
+                        .formatted(.measurement(width: .narrow)) : nil,
+                none: .TorrentList.torrentListIdleLimitCellNone
+            ) { .TorrentList.torrentListIdleLimitCellLabel(limit: $0) }
         case .peerLimit:
             let text = "\(row.torrent.options.peerLimit)"
             return TorrentCellContent(
@@ -389,7 +401,8 @@ extension TorrentCellContent {
                 color: .secondaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: String(localized: "\(row.torrent.options.peerLimit) peers"))
+                accessibilityLabel: String(
+                    localized: .TorrentList.torrentListPeerLimitCellLabel(count: row.torrent.options.peerLimit)))
         }
     }
 
@@ -402,7 +415,7 @@ extension TorrentCellContent {
                 color: .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "never")
+                accessibilityLabel: String(localized: .TorrentList.torrentListDateCellNever))
         }
         let text = ColumnFormatters.relativeDate(date)
         return TorrentCellContent(
@@ -415,7 +428,9 @@ extension TorrentCellContent {
             accessibilityLabel: date.formatted(date: .abbreviated, time: .shortened))
     }
 
-    private static func totalContent(_ bytes: Int64, label: String) -> TorrentCellContent {
+    private static func totalContent(
+        _ bytes: Int64, label: (String) -> LocalizedStringResource
+    ) -> TorrentCellContent {
         let text = ColumnFormatters.humanizedSize(bytes)
         return TorrentCellContent(
             shape: .text,
@@ -424,10 +439,12 @@ extension TorrentCellContent {
             color: .secondaryLabelColor,
             alignment: .right,
             toolTip: nil,
-            accessibilityLabel: "\(text) \(label)")
+            accessibilityLabel: String(localized: label(text)))
     }
 
-    private static func durationContent(_ seconds: Int64, label: String) -> TorrentCellContent {
+    private static func durationContent(
+        _ seconds: Int64, none: LocalizedStringResource, label: (String) -> LocalizedStringResource
+    ) -> TorrentCellContent {
         guard seconds > 0 else {
             return TorrentCellContent(
                 shape: .text,
@@ -436,7 +453,7 @@ extension TorrentCellContent {
                 color: .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "no time \(label)")
+                accessibilityLabel: String(localized: none))
         }
         let text = ColumnFormatters.humanizedDuration(seconds)
         return TorrentCellContent(
@@ -446,10 +463,12 @@ extension TorrentCellContent {
             color: .secondaryLabelColor,
             alignment: .right,
             toolTip: nil,
-            accessibilityLabel: "\(text) \(label)")
+            accessibilityLabel: String(localized: label(text)))
     }
 
-    private static func limitContent(limited: Bool, text: String?, label: String) -> TorrentCellContent {
+    private static func limitContent(
+        limited: Bool, text: String?, none: LocalizedStringResource, label: (String) -> LocalizedStringResource
+    ) -> TorrentCellContent {
         guard limited, let text else {
             return TorrentCellContent(
                 shape: .text,
@@ -458,7 +477,7 @@ extension TorrentCellContent {
                 color: .tertiaryLabelColor,
                 alignment: .right,
                 toolTip: nil,
-                accessibilityLabel: "no \(label)")
+                accessibilityLabel: String(localized: none))
         }
         return TorrentCellContent(
             shape: .text,
@@ -467,7 +486,7 @@ extension TorrentCellContent {
             color: .secondaryLabelColor,
             alignment: .right,
             toolTip: nil,
-            accessibilityLabel: "\(text) \(label)")
+            accessibilityLabel: String(localized: label(text)))
     }
 
     private static func speedContent(_ bytesPerSecond: Int64, color: NSColor) -> TorrentCellContent {
@@ -523,9 +542,9 @@ extension TorrentCellContent {
 
     private static func priorityAXLabel(_ priority: TorrentPriority) -> String {
         switch priority {
-        case .high: return "high priority"
-        case .low: return "low priority"
-        case .normal: return "normal priority"
+        case .high: return String(localized: .TorrentList.torrentListPriorityCellHigh)
+        case .low: return String(localized: .TorrentList.torrentListPriorityCellLow)
+        case .normal: return String(localized: .TorrentList.torrentListPriorityCellNormal)
         }
     }
 }

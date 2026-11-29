@@ -9,8 +9,8 @@ import SwiftUI
 /// cancelled, so the copy matches what's on disk.
 struct EditorSheetActions: View {
     let isDirty: Bool
-    let duplicateHelp: LocalizedStringKey
-    let removalTitle: LocalizedStringKey
+    let duplicateHelp: LocalizedStringResource
+    let removalTitle: LocalizedStringResource
     let removalMessage: String
     let onDuplicate: (() -> Void)?
     let onRemove: (() -> Void)?
@@ -19,15 +19,15 @@ struct EditorSheetActions: View {
 
     var body: some View {
         if let onDuplicate {
-            Button("Duplicate", action: onDuplicate)
+            Button(.Components.editorSheetActionsDuplicateButton, action: onDuplicate)
                 .disabled(isDirty)
-                .help(isDirty ? "Save or cancel your changes first" as LocalizedStringKey : duplicateHelp)
+                .help(isDirty ? .Components.editorSheetActionsDuplicateDisabledHelp : duplicateHelp)
         }
         if let onRemove {
-            Button("Remove…", role: .destructive) { confirmingRemoval = true }
-                .confirmationDialog(removalTitle, isPresented: $confirmingRemoval) {
-                    Button("Remove", role: .destructive, action: onRemove)
-                    Button("Cancel", role: .cancel) {}
+            Button(.Components.editorSheetActionsRemoveButton, role: .destructive) { confirmingRemoval = true }
+                .confirmationDialog(Text(removalTitle), isPresented: $confirmingRemoval) {
+                    Button(.Components.editorSheetActionsConfirmRemoveButton, role: .destructive, action: onRemove)
+                    Button(.Components.editorSheetActionsCancelButton, role: .cancel) {}
                 } message: {
                     Text(removalMessage)
                 }
@@ -38,21 +38,21 @@ struct EditorSheetActions: View {
 extension View {
     /// Asks before removing the item a list row's context menu staged in `item`.
     func removalConfirmation<Item>(
-        _ title: LocalizedStringKey,
+        _ title: LocalizedStringResource,
         item: Binding<Item?>,
         message: @escaping (Item) -> String,
         onRemove: @escaping (Item) -> Void
     ) -> some View {
         confirmationDialog(
-            title,
+            Text(title),
             isPresented: Binding(
                 get: { item.wrappedValue != nil },
                 set: { if !$0 { item.wrappedValue = nil } }
             ),
             presenting: item.wrappedValue
         ) { value in
-            Button("Remove", role: .destructive) { onRemove(value) }
-            Button("Cancel", role: .cancel) {}
+            Button(.Components.editorSheetActionsConfirmRemoveButton, role: .destructive) { onRemove(value) }
+            Button(.Components.editorSheetActionsCancelButton, role: .cancel) {}
         } message: { value in
             Text(message(value))
         }

@@ -1,0 +1,354 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "editorSheetActions.cancelButton": {
+      "comment": "Cancel button in the dialog that confirms removing an item in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "editorSheetActions.confirmRemoveButton": {
+      "comment": "Destructive button in the dialog that confirms removing an item (for example a server or a folder mapping) in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "editorSheetActions.duplicateButton": {
+      "comment": "Button in an editor sheet in Settings (for example a server or a folder mapping) that makes a copy of the saved item.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        }
+      }
+    },
+    "editorSheetActions.duplicateDisabledHelp": {
+      "comment": "Tooltip of the Duplicate button in an editor sheet in Settings while there are unsaved changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save or cancel your changes first"
+          }
+        }
+      }
+    },
+    "editorSheetActions.removeButton": {
+      "comment": "Button in an editor sheet in Settings that asks to remove the saved item (for example a server or a folder mapping).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.defaultLabel": {
+      "comment": "Default accessibility label of the file priority control when the caller gives no more specific label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File priority"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.mixedValue": {
+      "comment": "Accessibility value of a file priority control on a folder whose files have different priorities.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.priority.high": {
+      "comment": "File download priority shown in the file priority menu and read out by VoiceOver: High.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.priority.low": {
+      "comment": "File download priority shown in the file priority menu and read out by VoiceOver: Low.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.priority.normal": {
+      "comment": "File download priority shown in the file priority menu and read out by VoiceOver: Normal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "filePriorityPicker.priority.skip": {
+      "comment": "File priority choice that means the file is not downloaded at all, shown in the file priority menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "serverPathField.collapsedValue": {
+      "comment": "Accessibility value of the path help disclosure button under a server folder field when the help is hidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "serverPathField.expandedValue": {
+      "comment": "Accessibility value of the path help disclosure button under a server folder field when the help is shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "serverPathField.fieldHelp": {
+      "comment": "Tooltip of a server folder field. A path that does not start with / is relative to the daemon's default download folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative to the default download folder. Start with / for a full path."
+          }
+        }
+      }
+    },
+    "serverPathField.knownFoldersHelp": {
+      "comment": "Tooltip of the known folders menu inside a server folder field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump to a folder the daemon already uses"
+          }
+        }
+      }
+    },
+    "serverPathField.knownFoldersMenu": {
+      "comment": "Small menu inside a server folder field that lists folders the daemon already uses. Also its accessibility label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Known folders"
+          }
+        }
+      }
+    },
+    "serverPathField.moreHelpButton": {
+      "comment": "Small disclosure button under a server folder field that shows or hides help about paths.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More about paths"
+          }
+        }
+      }
+    },
+    "serverPathField.newFolderCaption": {
+      "comment": "Caption under a server folder field when the path is a folder the daemon does not use yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New folder: the daemon needs it to exist and be writable."
+          }
+        }
+      }
+    },
+    "serverPathField.placeholder": {
+      "comment": "Placeholder of the download folder field. Two example paths on the server: a folder relative to the default download folder, and a full path. Translate the folder name if you like; keep the full path as it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISOs or /media/torrents"
+          }
+        }
+      }
+    },
+    "serverPathField.relativeCaption": {
+      "comment": "Help text under a server folder field, shown above the full path the entry resolves to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relative to the default download folder. Below is the fully expanded path:"
+          }
+        }
+      }
+    },
+    "serverPathField.rootWarning": {
+      "comment": "Warning under a server folder field when the path is the root of the filesystem (/).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The filesystem root is an unusual location."
+          }
+        }
+      }
+    },
+    "serverPathField.tildeWarning": {
+      "comment": "Warning under a server folder field when the path starts with a tilde. The daemon treats the tilde as a plain character, so it does not mean the home folder. Keep each backslash before a tilde: it stops Markdown reading the pair of tildes as strikethrough.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server does not expand \\~, so this creates a folder named “\\~”. Enter the full path instead."
+          }
+        }
+      }
+    },
+    "serverPathField.unknownBaseCaption": {
+      "comment": "Help text under a server folder field when the daemon's default download folder is not known, so a relative path cannot be resolved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The default download folder is unknown, so enter a full path starting with /."
+          }
+        }
+      }
+    },
+    "sheetButtons.cancelButton": {
+      "comment": "Cancel button at the bottom of a sheet that closes it without changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "tagColorMenu.noColourButton": {
+      "comment": "Menu item that removes the colour from a torrent label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Colour"
+          }
+        }
+      }
+    },
+    "tagsInput.addLabel": {
+      "comment": "Accessibility label of the plus button that adds the typed label in a torrent labels field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add label"
+          }
+        }
+      }
+    },
+    "tagsInput.addPlaceholder": {
+      "comment": "Placeholder of the text field where a new torrent label is typed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add label…"
+          }
+        }
+      }
+    },
+    "tagsInput.removeLabel": {
+      "comment": "Accessibility label of the remove button on a torrent label chip. The placeholder is the label name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove label %1$(name)@"
+          }
+        }
+      }
+    },
+    "tagsInput.suggestionsCaption": {
+      "comment": "Caption above the list of suggested torrent labels when nothing has been typed yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your existing labels. Type to filter."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

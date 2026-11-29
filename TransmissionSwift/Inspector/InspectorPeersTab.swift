@@ -20,7 +20,7 @@ struct InspectorPeersTab: View {
         // the address and both speeds share a column, so the numbers never
         // scroll off to the right.
         Table(torrent.peers) {
-            TableColumn("Peer") { peer in
+            TableColumn(.Inspector.peersPeerColumn) { peer in
                 HStack(spacing: 6) {
                     if let code = countryCode(for: peer), let flag = countryFlagEmoji(for: code) {
                         Text(flag)
@@ -42,7 +42,7 @@ struct InspectorPeersTab: View {
             // way to the detail when the window is narrow.
             .width(min: 80, ideal: 90)
 
-            TableColumn("%") { peer in
+            TableColumn(Text(verbatim: "%")) { peer in
                 Text(peer.progress, format: .percent.precision(.fractionLength(0)))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
@@ -50,7 +50,7 @@ struct InspectorPeersTab: View {
             }
             .width(40)
 
-            TableColumn("Speed") { peer in
+            TableColumn(.Inspector.peersSpeedColumn) { peer in
                 let down = ColumnFormatters.humanizedSpeed(peer.downloadSpeed)
                 let up = ColumnFormatters.humanizedSpeed(peer.uploadSpeed)
                 VStack(alignment: .trailing, spacing: 1) {
@@ -65,7 +65,7 @@ struct InspectorPeersTab: View {
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Down \(down), up \(up)")
+                .accessibilityLabel(.Inspector.peersSpeedAccessibilityLabel(download: down, upload: up))
             }
             .width(84)
         }
@@ -79,9 +79,9 @@ struct InspectorPeersTab: View {
         .overlay {
             if torrent.peers.isEmpty {
                 ContentUnavailableView(
-                    "No Peers",
+                    .Inspector.peersEmptyTitle,
                     systemImage: "person.2.slash",
-                    description: Text("No peers are connected right now.")
+                    description: Text(.Inspector.peersEmptyMessage)
                 )
             }
         }

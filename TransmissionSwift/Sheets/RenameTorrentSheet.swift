@@ -26,7 +26,7 @@ struct RenameTorrentSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Rename Torrent")
+            Text(.Sheets.renameTorrentTitle)
                 .font(.headline)
             if let current = currentName {
                 Text(verbatim: "“\(current)”")
@@ -36,10 +36,12 @@ struct RenameTorrentSheet: View {
                     .truncationMode(.middle)
             }
 
-            TextField("Name", text: $newName, prompt: Text("New Name"))
-                .textFieldStyle(.roundedBorder)
-                .disabled(isSaving)
-                .onSubmit { Task { await apply() } }
+            TextField(
+                .Sheets.renameTorrentNameField, text: $newName, prompt: Text(.Sheets.renameTorrentNamePlaceholder)
+            )
+            .textFieldStyle(.roundedBorder)
+            .disabled(isSaving)
+            .onSubmit { Task { await apply() } }
 
             if let validationError {
                 Text(validationError)
@@ -56,8 +58,8 @@ struct RenameTorrentSheet: View {
             }
 
             SheetButtonRow(
-                "Rename",
-                busyTitle: "Renaming…",
+                .Sheets.renameTorrentRenameButton,
+                busyTitle: .Sheets.renameTorrentRenamingButton,
                 isBusy: isSaving,
                 canConfirm: canApply,
                 onCancel: { isPresented = false },
@@ -83,7 +85,7 @@ struct RenameTorrentSheet: View {
     /// Only a slash is worth explaining: an empty or unchanged name simply
     /// keeps Rename disabled, the way Finder behaves.
     private var validationError: String? {
-        trimmedName.contains("/") ? "The name can't contain “/”." : nil
+        trimmedName.contains("/") ? String(localized: .Sheets.renameTorrentSlashError) : nil
     }
 
     private var canApply: Bool {

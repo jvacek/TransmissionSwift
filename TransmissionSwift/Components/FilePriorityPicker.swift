@@ -39,10 +39,10 @@ enum FilePriorityChoice: CaseIterable, Hashable {
 
     var displayLabel: String {
         switch self {
-        case .high: return String(localized: "High")
-        case .normal: return String(localized: "Normal")
-        case .low: return String(localized: "Low")
-        case .skip: return String(localized: "Skip")
+        case .high: return String(localized: .Components.filePriorityPickerPriorityHigh)
+        case .normal: return String(localized: .Components.filePriorityPickerPriorityNormal)
+        case .low: return String(localized: .Components.filePriorityPickerPriorityLow)
+        case .skip: return String(localized: .Components.filePriorityPickerPrioritySkip)
         }
     }
 
@@ -87,7 +87,7 @@ struct FilePriorityPicker: View {
     /// Folder rows show a shared priority only when every descendant agrees;
     /// otherwise the chip shows a mixed glyph and the menu applies to all.
     var isMixed: Bool = false
-    var label: LocalizedStringKey = "File priority"
+    var label: LocalizedStringResource = .Components.filePriorityPickerDefaultLabel
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -123,7 +123,7 @@ struct FilePriorityPicker: View {
         .disabled(!isEnabled)
         .opacity(isEnabled ? 1 : 0.4)
         .accessibilityLabel(label)
-        .accessibilityValue(isMixed ? "Mixed" : choice.displayLabel)
+        .accessibilityValue(isMixed ? String(localized: .Components.filePriorityPickerMixedValue) : choice.displayLabel)
     }
 
     private var chip: NSImage {
@@ -164,16 +164,16 @@ struct FilePriorityPicker: View {
             }
             VStack(spacing: 6) {
                 FilePriorityPicker(
-                    choice: .constant(.normal), isMixed: true, label: "Mixed priorities")
-                Text("Mixed")
+                    choice: .constant(.normal), isMixed: true)
+                Text(verbatim: "Mixed")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
         }
         VStack(alignment: .leading, spacing: 4) {
             FilePriorityPicker(
-                choice: .constant(.normal), isEnabled: false, label: "Disabled priority")
-            Text("Disabled")
+                choice: .constant(.normal), isEnabled: false)
+            Text(verbatim: "Disabled")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

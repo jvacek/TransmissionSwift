@@ -8,18 +8,36 @@ import TransmissionCore
 /// Structured statistics for one torrent, so Shortcuts can chain individual
 /// fields (progress, speeds, ratio) instead of parsing a string.
 struct TorrentStatsEntity: TransientAppEntity {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Torrent Stats")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("torrentStatsEntity.typeName", defaultValue: "Torrent Stats", table: "Intents"))
 
-    @Property(title: "Name") var name: String
-    @Property(title: "Status") var status: String
-    @Property(title: "Progress (%)") var progressPercent: Int
-    @Property(title: "Download Speed (bytes/s)") var downloadSpeed: Int
-    @Property(title: "Upload Speed (bytes/s)") var uploadSpeed: Int
-    @Property(title: "Peers") var connectedPeerCount: Int
-    @Property(title: "Ratio") var ratio: Double
+    @Property(
+        title: LocalizedStringResource("torrentStatsEntity.name.property", defaultValue: "Name", table: "Intents"))
+    var name: String
+    @Property(
+        title: LocalizedStringResource("torrentStatsEntity.status.property", defaultValue: "Status", table: "Intents"))
+    var status: String
+    @Property(
+        title: LocalizedStringResource(
+            "torrentStatsEntity.progress.property", defaultValue: "Progress (%)", table: "Intents"))
+    var progressPercent: Int
+    @Property(
+        title: LocalizedStringResource(
+            "torrentStatsEntity.downloadSpeed.property", defaultValue: "Download Speed (bytes/s)", table: "Intents"))
+    var downloadSpeed: Int
+    @Property(
+        title: LocalizedStringResource(
+            "torrentStatsEntity.uploadSpeed.property", defaultValue: "Upload Speed (bytes/s)", table: "Intents"))
+    var uploadSpeed: Int
+    @Property(
+        title: LocalizedStringResource("torrentStatsEntity.peers.property", defaultValue: "Peers", table: "Intents"))
+    var connectedPeerCount: Int
+    @Property(
+        title: LocalizedStringResource("torrentStatsEntity.ratio.property", defaultValue: "Ratio", table: "Intents"))
+    var ratio: Double
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(summary)")
+        DisplayRepresentation(title: LocalizedStringResource(stringLiteral: summary))
     }
 
     /// Human-readable one-liner for `displayRepresentation` and tests. Not a
@@ -31,8 +49,8 @@ struct TorrentStatsEntity: TransientAppEntity {
         let parts = [
             status,
             progress,
-            String(localized: "down \(down)"),
-            String(localized: "up \(up)"),
+            String(localized: .Intents.torrentStatsEntitySummaryDownloadSpeed(speed: down)),
+            String(localized: .Intents.torrentStatsEntitySummaryUploadSpeed(speed: up)),
         ]
         return "\(name): \(parts.joined(separator: " · "))"
     }
@@ -62,17 +80,23 @@ struct TorrentStatsEntity: TransientAppEntity {
 /// Reports progress and speeds for one torrent. Server-wide counts and speeds
 /// are `GetServerStatsIntent`; this action is always scoped to a torrent.
 struct GetTorrentStatsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Get Torrent Stats"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "getTorrentStats.title", defaultValue: "Get Torrent Stats", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Reports progress and transfer speeds for a single torrent on a Transmission server.")
+            LocalizedStringResource(
+                "getTorrentStats.description",
+                defaultValue: "Reports progress and transfer speeds for a single torrent on a Transmission server.",
+                table: "Intents"))
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("getTorrentStats.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Torrent")
+    @Parameter(
+        title: LocalizedStringResource("getTorrentStats.torrent.parameter", defaultValue: "Torrent", table: "Intents"))
     var torrent: TorrentEntity
 
     func perform() async throws -> some IntentResult & ReturnsValue<TorrentStatsEntity> & ProvidesDialog {
@@ -80,9 +104,10 @@ struct GetTorrentStatsIntent: AppIntent {
         let (profile, service) = try environment.requireService(server)
         let targets = try await TorrentCatalog.targets([torrent], profile: profile, service: service)
         guard let target = targets.first else {
-            throw IntentError(message: String(localized: "That torrent isn't on \(profile.label)."))
+            throw IntentError(
+                message: String(localized: .Intents.getTorrentStatsErrorTorrentNotFound(server: profile.label)))
         }
         let stats = TorrentStatsEntity(torrent: target)
-        return .result(value: stats, dialog: "\(stats.summary)")
+        return .result(value: stats, dialog: IntentDialog(stringLiteral: stats.summary))
     }
 }

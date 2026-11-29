@@ -32,7 +32,7 @@ struct TorrentCellContentTests {
         #expect(content.shape == .progress)
         #expect(content.progressValue == 0.42)
         #expect(content.percentText == "42%")
-        #expect(content.accessibilityLabel == "42 percent")
+        #expect(content.accessibilityLabel == "42%")
         #expect(content.progressTint == torrent.status.nsDisplayColor)
     }
 

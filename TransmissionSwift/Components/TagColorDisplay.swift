@@ -70,7 +70,7 @@ struct TagColorPickerMenu: View {
         }
         if current != nil {
             Divider()
-            Button("No Colour") { onPick(nil) }
+            Button(.Components.tagColorMenuNoColourButton) { onPick(nil) }
         }
     }
 }

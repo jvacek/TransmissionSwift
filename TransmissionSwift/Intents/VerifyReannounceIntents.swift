@@ -7,18 +7,25 @@ import TransmissionCore
 
 /// Re-checks the local data of torrents on a server.
 struct VerifyTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Verify Torrents"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "verifyTorrents.title", defaultValue: "Verify Torrents", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Re-checks the local data of the torrents you pick. Pick at least one: verifying a whole library can stall the daemon."
+            LocalizedStringResource(
+                "verifyTorrents.description",
+                defaultValue:
+                    "Re-checks the local data of the torrents you pick. Pick at least one: verifying a whole library can stall the daemon.",
+                table: "Intents")
         )
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("verifyTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Torrents")
+    @Parameter(
+        title: LocalizedStringResource("verifyTorrents.torrents.parameter", defaultValue: "Torrents", table: "Intents"))
     var torrents: [TorrentEntity]
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -31,25 +38,34 @@ struct VerifyTorrentsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
         let dialog = IntentDialog(
-            stringLiteral: String(localized: "Verifying \(targets.count) torrents on \(profile.label)."))
+            stringLiteral: String(localized: .Intents.verifyTorrentsResult(count: targets.count, server: profile.label))
+        )
         return .result(dialog: dialog)
     }
 }
 
 /// Asks the trackers for more peers (reannounce).
 struct ReannounceTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Reannounce Torrents"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "reannounceTorrents.title", defaultValue: "Reannounce Torrents", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Asks the trackers for more peers for the torrents you pick. Pick at least one: re-announcing a whole library can stall the daemon."
+            LocalizedStringResource(
+                "reannounceTorrents.description",
+                defaultValue:
+                    "Asks the trackers for more peers for the torrents you pick. Pick at least one: re-announcing a whole library can stall the daemon.",
+                table: "Intents")
         )
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("reannounceTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Torrents")
+    @Parameter(
+        title: LocalizedStringResource(
+            "reannounceTorrents.torrents.parameter", defaultValue: "Torrents", table: "Intents"))
     var torrents: [TorrentEntity]
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -62,7 +78,8 @@ struct ReannounceTorrentsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
         let dialog = IntentDialog(
-            stringLiteral: String(localized: "Reannounced \(targets.count) torrents on \(profile.label)."))
+            stringLiteral: String(
+                localized: .Intents.reannounceTorrentsResult(count: targets.count, server: profile.label)))
         return .result(dialog: dialog)
     }
 }

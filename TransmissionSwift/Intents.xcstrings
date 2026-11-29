@@ -1,0 +1,2250 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "addTorrent.error.noSource": {
+      "comment": "Error shown in Shortcuts or Siri when an Add Torrent action was run with no magnet link, torrent URL or file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provide a magnet link, torrent URL or torrent file."
+          }
+        }
+      }
+    },
+    "addTorrent.result.file": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. Used when the file has no name. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the torrent file to %1$(server)@."
+          }
+        }
+      }
+    },
+    "addTorrent.result.filePaused": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. Used when the file has no name; the torrent was added without starting. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the torrent file to %1$(server)@, paused."
+          }
+        }
+      }
+    },
+    "addTorrent.result.magnetLink": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the magnet link to %1$(server)@."
+          }
+        }
+      }
+    },
+    "addTorrent.result.magnetLinkPaused": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The torrent was added without starting. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the magnet link to %1$(server)@, paused."
+          }
+        }
+      }
+    },
+    "addTorrent.result.namedFile": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The first placeholder is the torrent file name, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added “%1$(name)@” to %2$(server)@."
+          }
+        }
+      }
+    },
+    "addTorrent.result.namedFilePaused": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The torrent was added without starting. The first placeholder is the torrent file name, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added “%1$(name)@” to %2$(server)@, paused."
+          }
+        }
+      }
+    },
+    "addTorrent.result.torrentURL": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the torrent URL to %1$(server)@."
+          }
+        }
+      }
+    },
+    "addTorrent.result.torrentURLPaused": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after an Add Torrent action succeeds. The torrent was added without starting. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added the torrent URL to %1$(server)@, paused."
+          }
+        }
+      }
+    },
+    "addTorrentFile.description": {
+      "comment": "Description of the Add Torrent File action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds a .torrent file to a Transmission server."
+          }
+        }
+      }
+    },
+    "addTorrentFile.destination.parameter": {
+      "comment": "Title of the destination folder parameter of the Add Torrent File action in the Shortcuts app. The folder on the server where the download is saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination Folder"
+          }
+        }
+      }
+    },
+    "addTorrentFile.labels.parameter": {
+      "comment": "Title of the labels parameter of the Add Torrent File action in the Shortcuts app. Labels to attach to the new torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "addTorrentFile.paused.parameter": {
+      "comment": "Title of the Add Paused parameter of the Add Torrent File action in the Shortcuts app. An on/off option: add the torrent without starting it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Paused"
+          }
+        }
+      }
+    },
+    "addTorrentFile.priority.parameter": {
+      "comment": "Title of the priority parameter of the Add Torrent File action in the Shortcuts app. The bandwidth priority of the new torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "addTorrentFile.server.parameter": {
+      "comment": "Title of the server parameter of the Add Torrent File action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "addTorrentFile.title": {
+      "comment": "Name of the Add Torrent File action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Torrent File"
+          }
+        }
+      }
+    },
+    "addTorrentFile.torrentFile.parameter": {
+      "comment": "Title of the .torrent file parameter of the Add Torrent File action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent File"
+          }
+        }
+      }
+    },
+    "addTorrentLink.description": {
+      "comment": "Description of the Add Torrent Link action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds a magnet link or torrent URL to a Transmission server."
+          }
+        }
+      }
+    },
+    "addTorrentLink.destination.parameter": {
+      "comment": "Title of the destination folder parameter of the Add Torrent Link action in the Shortcuts app. The folder on the server where the download is saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination Folder"
+          }
+        }
+      }
+    },
+    "addTorrentLink.labels.parameter": {
+      "comment": "Title of the labels parameter of the Add Torrent Link action in the Shortcuts app. Labels to attach to the new torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "addTorrentLink.link.parameter": {
+      "comment": "Title of the magnet link or URL parameter of the Add Torrent Link action in the Shortcuts app. Accepts a magnet link or an http(s) link to a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet Link or URL"
+          }
+        }
+      }
+    },
+    "addTorrentLink.paused.parameter": {
+      "comment": "Title of the Add Paused parameter of the Add Torrent Link action in the Shortcuts app. An on/off option: add the torrent without starting it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Paused"
+          }
+        }
+      }
+    },
+    "addTorrentLink.priority.parameter": {
+      "comment": "Title of the priority parameter of the Add Torrent Link action in the Shortcuts app. The bandwidth priority of the new torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "addTorrentLink.server.parameter": {
+      "comment": "Title of the server parameter of the Add Torrent Link action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "addTorrentLink.title": {
+      "comment": "Name of the Add Torrent Link action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Torrent Link"
+          }
+        }
+      }
+    },
+    "getServerInfo.description": {
+      "comment": "Description of the Get Server Info action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns torrent counts, speeds, free space, and turtle mode state from a Transmission server."
+          }
+        }
+      }
+    },
+    "getServerInfo.server.parameter": {
+      "comment": "Title of the server parameter of the Get Server Info action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "getServerInfo.shortTitle": {
+      "comment": "Short title of the Get Server Info App Shortcut tile in the Shortcuts app and Spotlight. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Info"
+          }
+        }
+      }
+    },
+    "getServerInfo.title": {
+      "comment": "Name of the Get Server Info action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Server Info"
+          }
+        }
+      }
+    },
+    "getServers.description": {
+      "comment": "Description of the Get Servers action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns the Transmission servers set up in the app, so a shortcut can pick one or loop over them."
+          }
+        }
+      }
+    },
+    "getServers.result.count": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Get Servers. The placeholder is the number of servers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld server."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld servers."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "getServers.result.empty": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Get Servers when no server is set up in the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Transmission servers are configured."
+          }
+        }
+      }
+    },
+    "getServers.shortTitle": {
+      "comment": "Short title of the Get Servers App Shortcut tile in the Shortcuts app and Spotlight. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Servers"
+          }
+        }
+      }
+    },
+    "getServers.title": {
+      "comment": "Name of the Get Servers action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Servers"
+          }
+        }
+      }
+    },
+    "getTorrentStats.description": {
+      "comment": "Description of the Get Torrent Stats action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports progress and transfer speeds for a single torrent on a Transmission server."
+          }
+        }
+      }
+    },
+    "getTorrentStats.error.torrentNotFound": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when the chosen torrent is not on the server. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That torrent isn't on %1$(server)@."
+          }
+        }
+      }
+    },
+    "getTorrentStats.server.parameter": {
+      "comment": "Title of the server parameter of the Get Torrent Stats action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "getTorrentStats.title": {
+      "comment": "Name of the Get Torrent Stats action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Torrent Stats"
+          }
+        }
+      }
+    },
+    "getTorrentStats.torrent.parameter": {
+      "comment": "Title of the torrent parameter of the Get Torrent Stats action in the Shortcuts app. Picks which torrent to report on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent"
+          }
+        }
+      }
+    },
+    "getTorrents.description": {
+      "comment": "Description of the Get Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Returns torrents from a Transmission server. Filters combine, so a torrent must match every one you set. Blank filters are ignored."
+          }
+        }
+      }
+    },
+    "getTorrents.label.parameter": {
+      "comment": "Title of the label filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        }
+      }
+    },
+    "getTorrents.label.parameterDescription": {
+      "comment": "Help text under the label filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only torrents carrying this label."
+          }
+        }
+      }
+    },
+    "getTorrents.result.count": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Get Torrents. The first placeholder is the number of torrents found, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "getTorrents.result.empty": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Get Torrents when no torrent matches the filters. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching torrents on %1$(server)@."
+          }
+        }
+      }
+    },
+    "getTorrents.search.parameter": {
+      "comment": "Title of the search text filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "getTorrents.search.parameterDescription": {
+      "comment": "Help text under the search text filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only torrents whose name contains this text."
+          }
+        }
+      }
+    },
+    "getTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Get Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "getTorrents.status.parameter": {
+      "comment": "Title of the status filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "getTorrents.status.parameterDescription": {
+      "comment": "Help text under the status filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only torrents in this state. Defaults to All."
+          }
+        }
+      }
+    },
+    "getTorrents.title": {
+      "comment": "Name of the Get Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Torrents"
+          }
+        }
+      }
+    },
+    "getTorrents.tracker.parameter": {
+      "comment": "Title of the tracker filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
+        }
+      }
+    },
+    "getTorrents.tracker.parameterDescription": {
+      "comment": "Help text under the tracker filter parameter of the Get Torrents action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only torrents whose primary tracker is this host."
+          }
+        }
+      }
+    },
+    "intentError.appNotReady": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the app has not finished starting up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TransmissionSwift isn't ready. Open the app and try again."
+          }
+        }
+      }
+    },
+    "intentError.connectionFailed": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the app could not connect to the server. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't connect to “%1$(server)@”."
+          }
+        }
+      }
+    },
+    "intentError.invalidRPCAddress": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the saved server address is not valid. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server “%1$(server)@” has an invalid RPC address."
+          }
+        }
+      }
+    },
+    "intentError.keychainLocked": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the server password could not be read from the Keychain. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the saved password for “%1$(server)@”. Unlock your Keychain and try again."
+          }
+        }
+      }
+    },
+    "intentError.noMatchingTorrents": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because none of the chosen torrents were found. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching torrents on %1$(server)@."
+          }
+        }
+      }
+    },
+    "intentError.noServers": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because no Transmission server is set up in the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Transmission servers are configured. Add one in TransmissionSwift first."
+          }
+        }
+      }
+    },
+    "intentError.readOnlyServer": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the server cannot be changed (for example a read-only snapshot replay).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This server is read-only."
+          }
+        }
+      }
+    },
+    "intentError.serverRemoved": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the server chosen in the shortcut has since been deleted from the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That server is no longer configured. Pick another one in the shortcut."
+          }
+        }
+      }
+    },
+    "intentError.serverUnreachable": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the server did not respond. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't reach “%1$(server)@”."
+          }
+        }
+      }
+    },
+    "intentError.snapshotUnreadable": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the snapshot file used for replay could not be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the snapshot file."
+          }
+        }
+      }
+    },
+    "openTorrent.description": {
+      "comment": "Description of the Open Torrent action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens TransmissionSwift showing a torrent."
+          }
+        }
+      }
+    },
+    "openTorrent.title": {
+      "comment": "Name of the Open Torrent action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Torrent"
+          }
+        }
+      }
+    },
+    "openTorrent.torrent.parameter": {
+      "comment": "Title of the torrent parameter of the Open Torrent action in the Shortcuts app. Picks which torrent the app opens to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent"
+          }
+        }
+      }
+    },
+    "pauseTorrents.description": {
+      "comment": "Description of the Pause Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauses torrents on a Transmission server. Leave Torrents empty to pause them all."
+          }
+        }
+      }
+    },
+    "pauseTorrents.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Pause Torrents. The first placeholder is the number of torrents paused, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paused %1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Paused %1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pauseTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Pause Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "pauseTorrents.shortTitle": {
+      "comment": "Short title of the Pause Torrents App Shortcut tile in the Shortcuts app and Spotlight. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause Torrents"
+          }
+        }
+      }
+    },
+    "pauseTorrents.title": {
+      "comment": "Name of the Pause Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause Torrents"
+          }
+        }
+      }
+    },
+    "pauseTorrents.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Pause Torrents action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    },
+    "priority.high": {
+      "comment": "Bandwidth priority choice in the Shortcuts app, for the Priority parameter of the Add Torrent actions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        }
+      }
+    },
+    "priority.low": {
+      "comment": "Bandwidth priority choice in the Shortcuts app, for the Priority parameter of the Add Torrent actions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "priority.normal": {
+      "comment": "Bandwidth priority choice in the Shortcuts app, for the Priority parameter of the Add Torrent actions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "priority.typeName": {
+      "comment": "Type name of the bandwidth priority choice in the Shortcuts app (used by the Add Torrent actions).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "reannounceTorrents.description": {
+      "comment": "Description of the Reannounce Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks the trackers for more peers for the torrents you pick. Pick at least one: re-announcing a whole library can stall the daemon."
+          }
+        }
+      }
+    },
+    "reannounceTorrents.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Reannounce Torrents. The first placeholder is the number of torrents, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Reannounced %1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Reannounced %1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reannounceTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Reannounce Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "reannounceTorrents.title": {
+      "comment": "Name of the Reannounce Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reannounce Torrents"
+          }
+        }
+      }
+    },
+    "reannounceTorrents.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Reannounce Torrents action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    },
+    "removeTorrents.confirm": {
+      "comment": "Confirmation question shown in Shortcuts or asked by Siri before removing torrents (files are kept). The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove these torrents from %1$(server)@?"
+          }
+        }
+      }
+    },
+    "removeTorrents.confirmDeleteData": {
+      "comment": "Confirmation question shown in Shortcuts or asked by Siri before removing torrents and deleting their files. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove these torrents from %1$(server)@ and delete their downloaded data?"
+          }
+        }
+      }
+    },
+    "removeTorrents.deleteData.parameter": {
+      "comment": "Title of the delete data parameter of the Remove Torrents action in the Shortcuts app. An on/off option: also delete the downloaded files from disk.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also Delete Downloaded Data"
+          }
+        }
+      }
+    },
+    "removeTorrents.description": {
+      "comment": "Description of the Remove Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes torrents from a Transmission server, optionally deleting their downloaded data."
+          }
+        }
+      }
+    },
+    "removeTorrents.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Remove Torrents. The first placeholder is the number of torrents removed, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Removed %1$(count)lld torrent from %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Removed %1$(count)lld torrents from %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "removeTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Remove Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "removeTorrents.title": {
+      "comment": "Name of the Remove Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Torrents"
+          }
+        }
+      }
+    },
+    "removeTorrents.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Remove Torrents action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    },
+    "resumeTorrents.description": {
+      "comment": "Description of the Resume Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumes torrents on a Transmission server. Leave Torrents empty to resume them all."
+          }
+        }
+      }
+    },
+    "resumeTorrents.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Resume Torrents. The first placeholder is the number of torrents resumed, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Resumed %1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Resumed %1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "resumeTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Resume Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "resumeTorrents.shortTitle": {
+      "comment": "Short title of the Resume Torrents App Shortcut tile in the Shortcuts app and Spotlight. Keep it short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Torrents"
+          }
+        }
+      }
+    },
+    "resumeTorrents.title": {
+      "comment": "Name of the Resume Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Torrents"
+          }
+        }
+      }
+    },
+    "resumeTorrents.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Resume Torrents action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    },
+    "serverEntity.typeName": {
+      "comment": "Type name of a Transmission server in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.activeCount.property": {
+      "comment": "Title of the active count field of a server info result in the Shortcuts app, shown in the variable picker. Number of torrents currently transferring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Count"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.downloadSpeed.property": {
+      "comment": "Title of the download speed field of a server info result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.freeSpace.property": {
+      "comment": "Title of the free space field of a server info result in the Shortcuts app, shown in the variable picker. Free disk space in the server's download folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Space"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.pausedCount.property": {
+      "comment": "Title of the paused count field of a server info result in the Shortcuts app, shown in the variable picker. Number of paused torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused Count"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.server.property": {
+      "comment": "Title of the server name field of a server info result in the Shortcuts app, shown in the variable picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.serverID.property": {
+      "comment": "Title of the server ID field of a server info result in the Shortcuts app, shown in the variable picker. The value is an internal identifier.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server ID"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.activeCount": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the number of torrents currently transferring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(count)lld active"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.downloadSpeed": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the formatted download speed, for example 2.2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "down %1$(speed)@"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.freeSpace": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the formatted free disk space, for example 120 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ free"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.pausedCount": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the number of paused torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(count)lld paused"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.torrentCount": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the number of torrents on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrent"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrents"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.turtleOn": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. Added only when the alternative (turtle) speed limits are on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turtle on"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.summary.uploadSpeed": {
+      "comment": "One part of the one-line server summary shown in Shortcuts and spoken by Siri for Get Server Info. Parts are joined with a middle dot. The placeholder is the formatted upload speed, for example 2.2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up %1$(speed)@"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.torrentCount.property": {
+      "comment": "Title of the torrent count field of a server info result in the Shortcuts app, shown in the variable picker. Number of torrents on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent Count"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.turtleMode.property": {
+      "comment": "Title of the turtle mode field of a server info result in the Shortcuts app, shown in the variable picker. Yes/no: whether the alternative (turtle) speed limits are on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle Mode Active"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.typeName": {
+      "comment": "Type name of the server info result returned by the Get Server Info action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Info"
+          }
+        }
+      }
+    },
+    "serverInfoEntity.uploadSpeed.property": {
+      "comment": "Title of the upload speed field of a server info result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.description": {
+      "comment": "Description of the Set Server Speed Limits action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets the server's global download and upload speed limits."
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.downloadLimit.parameter": {
+      "comment": "Title of the download limit parameter of the Set Server Speed Limits action in the Shortcuts app. The limit value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Limit"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.limitDownload.parameter": {
+      "comment": "Title of the Limit Download Speed parameter of the Set Server Speed Limits action in the Shortcuts app. An on/off option: turn the global download limit on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit Download Speed"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.limitUpload.parameter": {
+      "comment": "Title of the Limit Upload Speed parameter of the Set Server Speed Limits action in the Shortcuts app. An on/off option: turn the global upload limit on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit Upload Speed"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Set Server Speed Limits. The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated speed limits on %1$(server)@."
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.server.parameter": {
+      "comment": "Title of the server parameter of the Set Server Speed Limits action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.speedLimit.parameterDescription": {
+      "comment": "Help text under the download and upload limit parameter of the Set Server Speed Limits action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In kilobytes per second."
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.title": {
+      "comment": "Name of the Set Server Speed Limits action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Server Speed Limits"
+          }
+        }
+      }
+    },
+    "setServerSpeedLimits.uploadLimit.parameter": {
+      "comment": "Title of the upload limit parameter of the Set Server Speed Limits action in the Shortcuts app. The limit value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Limit"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.description": {
+      "comment": "Description of the Set Torrent Speed Limits action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets download and upload speed limits for the torrents you pick."
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.downloadLimit.parameter": {
+      "comment": "Title of the download limit parameter of the Set Torrent Speed Limits action in the Shortcuts app. The limit value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Limit"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.limitDownload.parameter": {
+      "comment": "Title of the Limit Download Speed parameter of the Set Torrent Speed Limits action in the Shortcuts app. An on/off option: turn the download limit of the chosen torrents on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit Download Speed"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.limitUpload.parameter": {
+      "comment": "Title of the Limit Upload Speed parameter of the Set Torrent Speed Limits action in the Shortcuts app. An on/off option: turn the upload limit of the chosen torrents on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit Upload Speed"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Set Torrent Speed Limits. The first placeholder is the number of torrents changed, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated speed limits for %1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Updated speed limits for %1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.server.parameter": {
+      "comment": "Title of the server parameter of the Set Torrent Speed Limits action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.speedLimit.parameterDescription": {
+      "comment": "Help text under the download and upload limit parameter of the Set Torrent Speed Limits action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In kilobytes per second."
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.title": {
+      "comment": "Name of the Set Torrent Speed Limits action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Torrent Speed Limits"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Set Torrent Speed Limits action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    },
+    "setTorrentSpeedLimits.uploadLimit.parameter": {
+      "comment": "Title of the upload limit parameter of the Set Torrent Speed Limits action in the Shortcuts app. The limit value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Limit"
+          }
+        }
+      }
+    },
+    "setTurtleMode.description": {
+      "comment": "Description of the Set Turtle Mode action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turns a Transmission server's alternative (turtle) speed limits on or off."
+          }
+        }
+      }
+    },
+    "setTurtleMode.disabledResult": {
+      "comment": "Siri and Shortcuts reply after turning off turtle mode (the alternative, slower speed limits). The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle mode disabled on %1$(server)@."
+          }
+        }
+      }
+    },
+    "setTurtleMode.enabled.parameter": {
+      "comment": "Title of the Enabled parameter of the Set Turtle Mode action in the Shortcuts app. An on/off option: whether the alternative (turtle) speed limits should be on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enabled"
+          }
+        }
+      }
+    },
+    "setTurtleMode.enabledResult": {
+      "comment": "Siri and Shortcuts reply after turning on turtle mode (the alternative, slower speed limits). The placeholder is the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle mode enabled on %1$(server)@."
+          }
+        }
+      }
+    },
+    "setTurtleMode.server.parameter": {
+      "comment": "Title of the server parameter of the Set Turtle Mode action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "setTurtleMode.title": {
+      "comment": "Name of the Set Turtle Mode action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Turtle Mode"
+          }
+        }
+      }
+    },
+    "speedLimitsError.downloadValueMissing": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the download limit was turned on without a value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a download limit value, or turn the download limit off."
+          }
+        }
+      }
+    },
+    "speedLimitsError.noChanges": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because none of the speed-limit options were set.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No speed-limit changes were specified."
+          }
+        }
+      }
+    },
+    "speedLimitsError.uploadValueMissing": {
+      "comment": "Error shown in Shortcuts or spoken by Siri when an action fails because the upload limit was turned on without a value.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set an upload limit value, or turn the upload limit off."
+          }
+        }
+      }
+    },
+    "torrentEntity.downloadLimit.property": {
+      "comment": "Title of the download limit field of a torrent result in the Shortcuts app, shown in the variable picker. The torrent's own download speed limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Limit"
+          }
+        }
+      }
+    },
+    "torrentEntity.downloadLimited.property": {
+      "comment": "Title of the download limited field of a torrent result in the Shortcuts app, shown in the variable picker. Yes/no: whether the torrent has its own download limit on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Limited"
+          }
+        }
+      }
+    },
+    "torrentEntity.downloadSpeed.property": {
+      "comment": "Title of the download speed field of a torrent result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "torrentEntity.labels.property": {
+      "comment": "Title of the labels field of a torrent result in the Shortcuts app, shown in the variable picker. The torrent's labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "torrentEntity.name.property": {
+      "comment": "Title of the name field of a torrent result in the Shortcuts app, shown in the variable picker. The torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "torrentEntity.progress.property": {
+      "comment": "Title of the progress field of a torrent result in the Shortcuts app, shown in the variable picker. The value is a percentage from 0 to 100.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress (%)"
+          }
+        }
+      }
+    },
+    "torrentEntity.ratio.property": {
+      "comment": "Title of the ratio field of a torrent result in the Shortcuts app, shown in the variable picker. Upload to download ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "torrentEntity.size.property": {
+      "comment": "Title of the size field of a torrent result in the Shortcuts app, shown in the variable picker. Total size of the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "torrentEntity.status.property": {
+      "comment": "Title of the status field of a torrent result in the Shortcuts app, shown in the variable picker. The torrent state, such as Downloading or Paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "torrentEntity.tracker.property": {
+      "comment": "Title of the tracker field of a torrent result in the Shortcuts app, shown in the variable picker. Host name of the torrent's primary tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
+        }
+      }
+    },
+    "torrentEntity.typeName": {
+      "comment": "Type name of a torrent in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent"
+          }
+        }
+      }
+    },
+    "torrentEntity.uploadLimit.property": {
+      "comment": "Title of the upload limit field of a torrent result in the Shortcuts app, shown in the variable picker. The torrent's own upload speed limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Limit"
+          }
+        }
+      }
+    },
+    "torrentEntity.uploadLimited.property": {
+      "comment": "Title of the upload limited field of a torrent result in the Shortcuts app, shown in the variable picker. Yes/no: whether the torrent has its own upload limit on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Limited"
+          }
+        }
+      }
+    },
+    "torrentEntity.uploadSpeed.property": {
+      "comment": "Title of the upload speed field of a torrent result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.downloadSpeed.property": {
+      "comment": "Title of the download speed field of a torrent stats result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.name.property": {
+      "comment": "Title of the name field of a torrent stats result in the Shortcuts app, shown in the variable picker. The torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.peers.property": {
+      "comment": "Title of the peers field of a torrent stats result in the Shortcuts app, shown in the variable picker. Number of connected peers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.progress.property": {
+      "comment": "Title of the progress field of a torrent stats result in the Shortcuts app, shown in the variable picker. The value is a percentage from 0 to 100.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress (%)"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.ratio.property": {
+      "comment": "Title of the ratio field of a torrent stats result in the Shortcuts app, shown in the variable picker. Upload to download ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.status.property": {
+      "comment": "Title of the status field of a torrent stats result in the Shortcuts app, shown in the variable picker. The torrent state, such as Downloading or Paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.summary.downloadSpeed": {
+      "comment": "One part of the one-line torrent summary shown in Shortcuts and spoken by Siri for Get Torrent Stats. Parts are joined with a middle dot. The placeholder is the formatted download speed, for example 2.2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "down %1$(speed)@"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.summary.uploadSpeed": {
+      "comment": "One part of the one-line torrent summary shown in Shortcuts and spoken by Siri for Get Torrent Stats. Parts are joined with a middle dot. The placeholder is the formatted upload speed, for example 2.2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up %1$(speed)@"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.typeName": {
+      "comment": "Type name of the torrent statistics result returned by the Get Torrent Stats action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent Stats"
+          }
+        }
+      }
+    },
+    "torrentStatsEntity.uploadSpeed.property": {
+      "comment": "Title of the upload speed field of a torrent stats result in the Shortcuts app, shown in the variable picker. The value is in bytes per second.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Speed (bytes/s)"
+          }
+        }
+      }
+    },
+    "torrentStatus.active": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents that are transferring data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "torrentStatus.all": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: no filter: every torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "torrentStatus.checking": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents whose data is being verified.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking"
+          }
+        }
+      }
+    },
+    "torrentStatus.downloading": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents that are downloading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading"
+          }
+        }
+      }
+    },
+    "torrentStatus.error": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents with an error.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "torrentStatus.paused": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: paused torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "torrentStatus.queued": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents waiting in the queue.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "torrentStatus.seeding": {
+      "comment": "Choice in the Status filter of the Get Torrents action in the Shortcuts app: torrents that are seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeding"
+          }
+        }
+      }
+    },
+    "torrentStatus.typeName": {
+      "comment": "Type name of the torrent status filter choice in the Shortcuts app (used by the Get Torrents action).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent Status"
+          }
+        }
+      }
+    },
+    "verifyTorrents.description": {
+      "comment": "Description of the Verify Torrents action, shown under the action in the Shortcuts app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Re-checks the local data of the torrents you pick. Pick at least one: verifying a whole library can stall the daemon."
+          }
+        }
+      }
+    },
+    "verifyTorrents.result": {
+      "comment": "Result shown in Shortcuts or spoken by Siri after Verify Torrents starts checking data. The first placeholder is the number of torrents, the second the server name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Verifying %1$(count)lld torrent on %2$(server)@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Verifying %1$(count)lld torrents on %2$(server)@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "verifyTorrents.server.parameter": {
+      "comment": "Title of the server parameter of the Verify Torrents action in the Shortcuts app. Picks which Transmission server the action talks to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "verifyTorrents.title": {
+      "comment": "Name of the Verify Torrents action in the Shortcuts app, Siri and Spotlight.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify Torrents"
+          }
+        }
+      }
+    },
+    "verifyTorrents.torrents.parameter": {
+      "comment": "Title of the torrents parameter of the Verify Torrents action in the Shortcuts app. Picks which torrents the action applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrents"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

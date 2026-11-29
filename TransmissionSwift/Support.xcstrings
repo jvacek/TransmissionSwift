@@ -1,0 +1,1084 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "actionError.duplicateTitle": {
+      "comment": "Title of the alert shown when adding a torrent that is already in the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already in List"
+          }
+        }
+      }
+    },
+    "actionError.failedTitle": {
+      "comment": "Title of the alert shown when an action on a torrent fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action Failed"
+          }
+        }
+      }
+    },
+    "actionError.notConnected": {
+      "comment": "Error message in an alert when an action needs a server but none is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected to a server."
+          }
+        }
+      }
+    },
+    "actionError.portStatusUnavailable": {
+      "comment": "Error message in an alert from the port check in Settings when the server can't report whether its peer port is open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connected server couldn't report its port status."
+          }
+        }
+      }
+    },
+    "actionError.torrentDuplicate": {
+      "comment": "Error message in an alert when adding a torrent that is already in the list. The placeholder is the torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@” is already in your list."
+          }
+        }
+      }
+    },
+    "actionError.torrentNotInList": {
+      "comment": "Error message in an alert when the torrent was removed before the action ran.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The torrent is no longer in the list."
+          }
+        }
+      }
+    },
+    "addError.fileTooLarge": {
+      "comment": "Error message in the Add Torrent flow when the .torrent file exceeds the size limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That torrent file is too large to add."
+          }
+        }
+      }
+    },
+    "addError.notConnected": {
+      "comment": "Error message in the Add Torrent flow when no server is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to a server before adding a torrent."
+          }
+        }
+      }
+    },
+    "announceStatus.announced": {
+      "comment": "Announce status in the Trackers tab of the inspector. The placeholder is a relative time, such as 5 minutes ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announced %1$(time)@"
+          }
+        }
+      }
+    },
+    "announceStatus.failed": {
+      "comment": "Announce status in the Trackers tab of the inspector when an announce failed and the tracker gave no reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce failed"
+          }
+        }
+      }
+    },
+    "announceStatus.notYetAnnounced": {
+      "comment": "Announce status in the Trackers tab of the inspector before the first announce.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yet announced"
+          }
+        }
+      }
+    },
+    "announceStatus.waiting": {
+      "comment": "Announce status in the Trackers tab of the inspector when the next announce is scheduled.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to announce"
+          }
+        }
+      }
+    },
+    "announceStatus.working": {
+      "comment": "Announce status in the Trackers tab of the inspector when the tracker works but the time of the last announce is unknown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working"
+          }
+        }
+      }
+    },
+    "geoIPRefresh.daily": {
+      "comment": "Option in the GeoIP database refresh frequency picker in Settings: refresh once a day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
+          }
+        }
+      }
+    },
+    "geoIPRefresh.monthly": {
+      "comment": "Option in the GeoIP database refresh frequency picker in Settings: refresh once a month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        }
+      }
+    },
+    "geoIPRefresh.onStartup": {
+      "comment": "Option in the GeoIP database refresh frequency picker in Settings: refresh every time the app starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On startup"
+          }
+        }
+      }
+    },
+    "geoIPRefresh.weekly": {
+      "comment": "Option in the GeoIP database refresh frequency picker in Settings: refresh once a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        }
+      }
+    },
+    "inspectorTab.files": {
+      "comment": "Tab name in the torrent inspector, shown in the tab picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        }
+      }
+    },
+    "inspectorTab.general": {
+      "comment": "Tab name in the torrent inspector, shown in the tab picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "inspectorTab.peers": {
+      "comment": "Tab name in the torrent inspector, shown in the tab picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers"
+          }
+        }
+      }
+    },
+    "inspectorTab.trackers": {
+      "comment": "Tab name in the torrent inspector, shown in the tab picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackers"
+          }
+        }
+      }
+    },
+    "lastActivity.justNow": {
+      "comment": "Relative time in the Last Activity column for an event less than a minute ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just now"
+          }
+        }
+      }
+    },
+    "openMapping.allowAccess.button": {
+      "comment": "Confirm button of the folder picker that grants access to a folder for an Open With mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        }
+      }
+    },
+    "openMapping.allowAccess.message": {
+      "comment": "Message in the folder picker shown when an Open With mapping needs access to a folder. First placeholder: the mapping name; second: the folder path.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@” opens files in %2$(folder)@. Choose the folder to allow access."
+          }
+        }
+      }
+    },
+    "openMapping.allowAccess.title": {
+      "comment": "Title of the folder picker that asks the user to grant access to the folder an Open With mapping opens files in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Access"
+          }
+        }
+      }
+    },
+    "openMapping.appNotFound": {
+      "comment": "Error message in an alert when the app chosen for an Open With mapping isn't installed. The placeholder is the app's bundle identifier.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not find the app for “%1$(bundleID)@”."
+          }
+        }
+      }
+    },
+    "openMapping.invalidTemplate": {
+      "comment": "Error message in an alert when an Open With mapping's URL template doesn't produce a valid URL. The placeholder is the template as the user typed it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not build a URL from “%1$(template)@”"
+          }
+        }
+      }
+    },
+    "openMapping.keychainError": {
+      "comment": "Error message in an alert when an Open With mapping needs the server password and the Keychain can't provide it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the saved password from the Keychain."
+          }
+        }
+      }
+    },
+    "openMapping.noAppForLink": {
+      "comment": "Error message in an alert when an Open With mapping produces a link no app can open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app handles this link."
+          }
+        }
+      }
+    },
+    "openMapping.noAppForScheme": {
+      "comment": "Error message in an alert when an Open With mapping produces a link no app can open. The placeholder is the URL scheme, such as smb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app handles %1$(scheme)@ links."
+          }
+        }
+      }
+    },
+    "openMapping.revealNeedsFileURL": {
+      "comment": "Error message in an alert when a Reveal in Finder mapping produces a link that is not a file. The placeholder is the URL scheme that was produced, such as smb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Reveal in Finder” needs a file:// URL, got %1$(scheme)@."
+          }
+        }
+      }
+    },
+    "openMapping.revealNeedsFileURLNoScheme": {
+      "comment": "Error message in an alert when a Reveal in Finder mapping produces a link without a scheme, so it is not a file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Reveal in Finder” needs a file:// URL."
+          }
+        }
+      }
+    },
+    "openMapping.saveAccessFailed": {
+      "comment": "Error message in an alert when the granted folder access can't be saved. The placeholder is the system's error description.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save access permission: %1$(detail)@"
+          }
+        }
+      }
+    },
+    "rpcError.decoding": {
+      "comment": "Error message in an alert when the server's reply can't be parsed. The placeholder is a technical detail in English, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read the server's response: %1$(detail)@"
+          }
+        }
+      }
+    },
+    "rpcError.http": {
+      "comment": "Error message in an alert. The placeholder is the HTTP status code, such as 500.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server returned HTTP %1$(status)lld."
+          }
+        }
+      }
+    },
+    "rpcError.invalidResponse": {
+      "comment": "Error message in an alert when the server's reply is not what the app expected. The placeholder is a technical detail in English, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server sent an unexpected response: %1$(detail)@"
+          }
+        }
+      }
+    },
+    "rpcError.serverError": {
+      "comment": "Error message in an alert. The placeholder is the server's own error message, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server reported an error: %1$(message)@"
+          }
+        }
+      }
+    },
+    "rpcError.sessionConflict": {
+      "comment": "Error message in an alert when the server keeps refusing the session ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server kept rejecting the session. It may be restarting."
+          }
+        }
+      }
+    },
+    "rpcError.torrentDuplicate": {
+      "comment": "Error message in an alert when adding a torrent the server already has. The placeholder is the torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@” is already in your list."
+          }
+        }
+      }
+    },
+    "rpcError.unauthorized": {
+      "comment": "Error message in an alert when the server rejects the login.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server rejected the username or password."
+          }
+        }
+      }
+    },
+    "serverListError.quarantined": {
+      "comment": "Error message in an alert at launch when the saved server list is corrupt. The placeholder is the name of the backup file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your server list couldn't be read. A copy was saved as %1$(fileName)@ in the app's data folder."
+          }
+        }
+      }
+    },
+    "serverListError.unreadableNotMoved": {
+      "comment": "Error message in an alert at launch when the saved server list is corrupt and couldn't be moved. The placeholder is the server list's file name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your server list couldn't be read, and %1$(fileName)@ couldn't be moved aside. Changes to servers won't be saved until you move it out of the app's data folder and relaunch."
+          }
+        }
+      }
+    },
+    "serviceError.labelsSupportUnknown": {
+      "comment": "Error message in an alert when the app hasn't yet learned whether the server supports torrent labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether the server supports labels. Try again in a moment."
+          }
+        }
+      }
+    },
+    "serviceError.labelsUnsupported": {
+      "comment": "Error message in an alert. The placeholder is the server's RPC protocol version number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This server (RPC version %1$(rpcVersion)lld) doesn't support labels."
+          }
+        }
+      }
+    },
+    "serviceError.notConnected": {
+      "comment": "Error message in an alert when an action needs a server but none is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No server is connected."
+          }
+        }
+      }
+    },
+    "serviceError.torrentNotFound": {
+      "comment": "Error message in an alert when the torrent was removed on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server no longer has this torrent."
+          }
+        }
+      }
+    },
+    "serviceError.trackerEditingSupportUnknown": {
+      "comment": "Error message in an alert when the app hasn't yet learned whether the server supports editing a torrent's trackers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't check whether the server supports editing trackers. Try again in a moment."
+          }
+        }
+      }
+    },
+    "serviceError.trackerEditingUnsupported": {
+      "comment": "Error message in an alert. The placeholder is the server's RPC protocol version number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This server (RPC version %1$(rpcVersion)lld) doesn't support editing trackers."
+          }
+        }
+      }
+    },
+    "snapshotError.captureUnsupported": {
+      "comment": "Error message in an alert from Settings > Developer > Capture Snapshot when no live server is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot capture requires a live server connection."
+          }
+        }
+      }
+    },
+    "snapshotError.leakDetected": {
+      "comment": "Error when a captured snapshot (a redacted copy of the server state for bug reports) still contains identifying data. The number is how many values were found; the values follow on their own lines.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The snapshot was not saved: the privacy check still found %1$#@count@ that looked identifying after redaction. This is a bug in the app's redaction, not a problem with your server. Please report it with this message."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld value"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld values"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "snapshotError.malformed": {
+      "comment": "Error message in an alert when a snapshot file can't be built or read. The placeholder is a technical detail in English, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The snapshot could not be built: %1$(detail)@"
+          }
+        }
+      }
+    },
+    "snapshotError.moreValues": {
+      "comment": "Last line of the snapshot privacy-check error, after a list of up to five flagged values. The placeholder is how many more values were not listed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "…and %1$(count)lld more value."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "…and %1$(count)lld more values."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "snapshotError.replayReadOnly": {
+      "comment": "Error message in an alert when an action is tried while replaying a snapshot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot replays are read-only, so actions are disabled."
+          }
+        }
+      }
+    },
+    "snapshotError.torrentNotFound": {
+      "comment": "Error message in an alert during snapshot replay. The placeholder is the numeric torrent ID.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The snapshot does not contain torrent %1$(torrentID)lld."
+          }
+        }
+      }
+    },
+    "snapshotError.unsupportedVersion": {
+      "comment": "Error message in an alert when opening a snapshot file. The first placeholder is the file's format version, the second the version this build supports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot format version %1$(version)lld is not supported by this build (expected %2$(expectedVersion)lld)."
+          }
+        }
+      }
+    },
+    "speed.perSecond": {
+      "comment": "Transfer speed, such as 2.2 MB/s, in the speed columns. The placeholder is a formatted size or a size unit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(value)@/s"
+          }
+        }
+      }
+    },
+    "statusFilter.active": {
+      "comment": "Status filter in the sidebar; shows torrents that are currently transferring data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "statusFilter.all": {
+      "comment": "Status filter in the sidebar; shows every torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Torrents"
+          }
+        }
+      }
+    },
+    "statusFilter.checking": {
+      "comment": "Status filter in the sidebar; shows torrents whose data is being verified.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking"
+          }
+        }
+      }
+    },
+    "statusFilter.downloading": {
+      "comment": "Status filter in the sidebar; shows torrents that are downloading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading"
+          }
+        }
+      }
+    },
+    "statusFilter.error": {
+      "comment": "Status filter in the sidebar; shows torrents that have an error.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "statusFilter.paused": {
+      "comment": "Status filter in the sidebar; shows torrents that are paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "statusFilter.queued": {
+      "comment": "Status filter in the sidebar; shows torrents waiting in a queue.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "statusFilter.seeding": {
+      "comment": "Status filter in the sidebar; shows torrents that are seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeding"
+          }
+        }
+      }
+    },
+    "tagColor.blue": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
+    "tagColor.green": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green"
+          }
+        }
+      }
+    },
+    "tagColor.grey": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grey"
+          }
+        }
+      }
+    },
+    "tagColor.orange": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orange"
+          }
+        }
+      }
+    },
+    "tagColor.purple": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purple"
+          }
+        }
+      }
+    },
+    "tagColor.red": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red"
+          }
+        }
+      }
+    },
+    "tagColor.yellow": {
+      "comment": "Name of a Finder-style tag colour, shown in the label colour picker and in accessibility labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow"
+          }
+        }
+      }
+    },
+    "torrentError.allTrackersFailed": {
+      "comment": "Torrent error shown in the torrent list and inspector when every tracker failed and none gave a reason.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All trackers failed"
+          }
+        }
+      }
+    },
+    "torrentError.allTrackersFailedReasons": {
+      "comment": "Torrent error shown in the torrent list and inspector when every tracker failed. The placeholder is a list of the trackers' own error messages, which are not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All trackers failed: %1$(reasons)@"
+          }
+        }
+      }
+    },
+    "torrentError.daemonCode": {
+      "comment": "Torrent error shown in the torrent list and inspector when the server gave an error code without a message. The placeholder is the numeric error code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error %1$(code)lld"
+          }
+        }
+      }
+    },
+    "torrentPriority.high": {
+      "comment": "Bandwidth priority of a torrent or file, shown in the priority column, menus and pickers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        }
+      }
+    },
+    "torrentPriority.low": {
+      "comment": "Bandwidth priority of a torrent or file, shown in the priority column, menus and pickers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "torrentPriority.normal": {
+      "comment": "Bandwidth priority of a torrent or file, shown in the priority column, menus and pickers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "torrentStatus.checking": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector. The torrent's data is being verified.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking"
+          }
+        }
+      }
+    },
+    "torrentStatus.completed": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector. The torrent finished downloading and is not seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "torrentStatus.downloading": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading"
+          }
+        }
+      }
+    },
+    "torrentStatus.error": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "torrentStatus.paused": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "torrentStatus.queued": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queued"
+          }
+        }
+      }
+    },
+    "torrentStatus.seeding": {
+      "comment": "Torrent status shown in the status column of the torrent list and in the inspector.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeding"
+          }
+        }
+      }
+    },
+    "trackerState.error": {
+      "comment": "State of a tracker in the Trackers tab of the inspector: the last contact failed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "trackerState.idle": {
+      "comment": "State of a tracker in the Trackers tab of the inspector: the tracker is not being contacted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle"
+          }
+        }
+      }
+    },
+    "trackerState.working": {
+      "comment": "State of a tracker in the Trackers tab of the inspector: the tracker is responding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

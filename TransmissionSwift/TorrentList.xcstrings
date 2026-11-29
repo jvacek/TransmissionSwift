@@ -1,0 +1,1060 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "torrentList.availablePeersCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: how many peers are available.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld available"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld available"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "torrentList.column.added": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the date the torrent was added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added"
+          }
+        }
+      }
+    },
+    "torrentList.column.availablePeers": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the number of peers known in the swarm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        }
+      }
+    },
+    "torrentList.column.completed": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the date the download finished.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
+          }
+        }
+      }
+    },
+    "torrentList.column.downloadLimit": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent download speed limit, abbreviated (DL means download).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DL Limit"
+          }
+        }
+      }
+    },
+    "torrentList.column.downloadSpeed": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the current download speed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Speed"
+          }
+        }
+      }
+    },
+    "torrentList.column.downloadTime": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the total time spent downloading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Time"
+          }
+        }
+      }
+    },
+    "torrentList.column.error": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the latest error message for the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error"
+          }
+        }
+      }
+    },
+    "torrentList.column.eta": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: estimated time left until the download finishes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ETA"
+          }
+        }
+      }
+    },
+    "torrentList.column.folder": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the download folder on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        }
+      }
+    },
+    "torrentList.column.hash": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent info hash.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hash"
+          }
+        }
+      }
+    },
+    "torrentList.column.idleLimit": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the idle time after which the torrent stops seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle Limit"
+          }
+        }
+      }
+    },
+    "torrentList.column.labels": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the labels set on the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "torrentList.column.lastActive": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the date of the latest upload or download activity.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last Active"
+          }
+        }
+      }
+    },
+    "torrentList.column.name": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "torrentList.column.peerLimit": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the maximum number of peers for the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer Limit"
+          }
+        }
+      }
+    },
+    "torrentList.column.peers": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the number of connected peers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers"
+          }
+        }
+      }
+    },
+    "torrentList.column.pieces": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the piece count and piece size.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieces"
+          }
+        }
+      }
+    },
+    "torrentList.column.priority": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "torrentList.column.progress": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: how much of the torrent has downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "torrentList.column.queue": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent position in the download queue.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queue"
+          }
+        }
+      }
+    },
+    "torrentList.column.ratio": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the upload to download ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "torrentList.column.ratioLimit": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the ratio at which the torrent stops seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio Limit"
+          }
+        }
+      }
+    },
+    "torrentList.column.remaining": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the amount still left to download.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining"
+          }
+        }
+      }
+    },
+    "torrentList.column.seedingTime": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the total time spent seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeding Time"
+          }
+        }
+      }
+    },
+    "torrentList.column.seeds": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the number of seeds in the swarm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seeds"
+          }
+        }
+      }
+    },
+    "torrentList.column.size": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the total size of the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "torrentList.column.sizeWhenDone": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the size of the wanted files once the download finishes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size When Done"
+          }
+        }
+      }
+    },
+    "torrentList.column.speedHeader": {
+      "comment": "Short header of the download and upload speed columns in the torrent list, drawn after an arrow icon that shows the direction.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "torrentList.column.started": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the date the torrent was last started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started"
+          }
+        }
+      }
+    },
+    "torrentList.column.status": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent state, such as Downloading or Paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "torrentList.column.totalDownloaded": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the total amount downloaded, abbreviated (DL means download).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total DL"
+          }
+        }
+      }
+    },
+    "torrentList.column.totalUploaded": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the total amount uploaded, abbreviated (UL means upload).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total UL"
+          }
+        }
+      }
+    },
+    "torrentList.column.tracker": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the host name of the main tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
+        }
+      }
+    },
+    "torrentList.column.uploadLimit": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the torrent upload speed limit, abbreviated (UL means upload).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UL Limit"
+          }
+        }
+      }
+    },
+    "torrentList.column.uploadSpeed": {
+      "comment": "Column title in the torrent list, also shown in the column chooser menu: the current upload speed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Speed"
+          }
+        }
+      }
+    },
+    "torrentList.columnGroup.dates": {
+      "comment": "Submenu of the torrent list column chooser that holds the date and duration columns.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates & Time"
+          }
+        }
+      }
+    },
+    "torrentList.columnGroup.general": {
+      "comment": "Submenu of the torrent list column chooser that holds the general columns.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "torrentList.columnGroup.limits": {
+      "comment": "Submenu of the torrent list column chooser that holds the speed, ratio and peer limit columns.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limits"
+          }
+        }
+      }
+    },
+    "torrentList.columnGroup.totals": {
+      "comment": "Submenu of the torrent list column chooser that holds the total amount columns (downloaded, uploaded, remaining).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totals"
+          }
+        }
+      }
+    },
+    "torrentList.columnGroup.transfer": {
+      "comment": "Submenu of the torrent list column chooser that holds the transfer columns (speeds, peers, ratio).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.editLabels": {
+      "comment": "Context menu item that opens the Edit Labels sheet for the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Labels…"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.openWith": {
+      "comment": "Context menu item on a torrent that opens its files with an app. The placeholder is the name of the app or folder mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with %1$(app)@"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.pause": {
+      "comment": "Context menu item that pauses the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.priorityIconLabel": {
+      "comment": "Accessibility description of the icon on the Priority submenu in the torrent context menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.priorityMenu": {
+      "comment": "Submenu of the torrent context menu that sets the bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.reannounce": {
+      "comment": "Context menu item that asks the trackers of the selected torrents for more peers now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reannounce to Trackers"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.remove": {
+      "comment": "Context menu item that asks to remove the selected torrents from the list and keep their data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.removeAndDelete": {
+      "comment": "Context menu item that asks to remove the selected torrents and delete their downloaded data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove and Delete Data…"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.rename": {
+      "comment": "Context menu item that opens the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.resume": {
+      "comment": "Context menu item that resumes the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.revealIn": {
+      "comment": "Context menu item on a torrent that shows its files in a file manager. The placeholder is the name of the app or folder mapping, for example Finder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in %1$(app)@"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.setLocation": {
+      "comment": "Context menu item that opens the Set Location sheet for the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location…"
+          }
+        }
+      }
+    },
+    "torrentList.contextMenu.verify": {
+      "comment": "Context menu item that rechecks the downloaded data of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify Local Data"
+          }
+        }
+      }
+    },
+    "torrentList.dateCell.never": {
+      "comment": "VoiceOver label of a cell in the torrent table for a date column (such as Last Active) when the event never happened.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "never"
+          }
+        }
+      }
+    },
+    "torrentList.downloadLimitCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent's own download limit. The placeholder is a speed, such as 2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(limit)@ download limit"
+          }
+        }
+      }
+    },
+    "torrentList.downloadLimitCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no download limit of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no download limit"
+          }
+        }
+      }
+    },
+    "torrentList.downloadedCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: total data downloaded so far. The placeholder is a formatted size, such as 1.2 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ downloaded"
+          }
+        }
+      }
+    },
+    "torrentList.downloadingTimeCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: total time spent downloading. The placeholder is a formatted duration, such as 3d 4h.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(duration)@ downloading"
+          }
+        }
+      }
+    },
+    "torrentList.downloadingTimeCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when no time has been spent downloading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no time downloading"
+          }
+        }
+      }
+    },
+    "torrentList.errorCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no error.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no error"
+          }
+        }
+      }
+    },
+    "torrentList.headerMenu.hideColumn": {
+      "comment": "Item in the column header context menu of the torrent list that hides the clicked column. Shown when no column is under the pointer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide This Column"
+          }
+        }
+      }
+    },
+    "torrentList.headerMenu.hideNamedColumn": {
+      "comment": "Item in the column header context menu of the torrent list that hides the clicked column. The placeholder is the column title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide “%1$(column)@”"
+          }
+        }
+      }
+    },
+    "torrentList.headerMenu.resetColumns": {
+      "comment": "Item in the column header context menu of the torrent list that restores the default columns.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Columns"
+          }
+        }
+      }
+    },
+    "torrentList.idleLimitCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent's own idle limit. The placeholder is a duration, such as 30m.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(limit)@ idle limit"
+          }
+        }
+      }
+    },
+    "torrentList.idleLimitCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no idle limit of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no idle limit"
+          }
+        }
+      }
+    },
+    "torrentList.labelsCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no label"
+          }
+        }
+      }
+    },
+    "torrentList.peerLimitCell.label": {
+      "comment": "Accessibility label of a Peer Limit cell in the torrent list. The placeholder is the maximum number of peers for the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld peer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld peers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "torrentList.peersCell.label": {
+      "comment": "Accessibility label of a Peers cell in the torrent list. The first placeholder is the number of connected peers, the second the number of peers known in the swarm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(connected)lld of %2$#@available@"
+          },
+          "substitutions": {
+            "available": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld peer"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld peers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "torrentList.priorityCell.high": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent has high bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "high priority"
+          }
+        }
+      }
+    },
+    "torrentList.priorityCell.low": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent has low bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "low priority"
+          }
+        }
+      }
+    },
+    "torrentList.priorityCell.normal": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent has normal bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "normal priority"
+          }
+        }
+      }
+    },
+    "torrentList.ratioLimitCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent's own ratio limit. The placeholder is a share ratio, such as 2.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(limit)@ ratio limit"
+          }
+        }
+      }
+    },
+    "torrentList.ratioLimitCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no ratio limit of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no ratio limit"
+          }
+        }
+      }
+    },
+    "torrentList.remainingCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: data left to download. The placeholder is a formatted size, such as 1.2 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ remaining"
+          }
+        }
+      }
+    },
+    "torrentList.seedingTimeCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: total time spent seeding. The placeholder is a formatted duration, such as 3d 4h.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(duration)@ seeding"
+          }
+        }
+      }
+    },
+    "torrentList.seedingTimeCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when no time has been spent seeding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no time seeding"
+          }
+        }
+      }
+    },
+    "torrentList.seedsCell.label": {
+      "comment": "Accessibility label of a Seeds cell in the torrent list. The placeholder is the number of seeds in the swarm.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seeds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "torrentList.sizeWhenDoneCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: the size of the wanted files once complete. The placeholder is a formatted size, such as 1.2 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ when done"
+          }
+        }
+      }
+    },
+    "torrentList.trackerCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no tracker"
+          }
+        }
+      }
+    },
+    "torrentList.uploadLimitCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: the torrent's own upload limit. The placeholder is a speed, such as 2 MB/s.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(limit)@ upload limit"
+          }
+        }
+      }
+    },
+    "torrentList.uploadLimitCell.none": {
+      "comment": "VoiceOver label of a cell in the torrent table when the torrent has no upload limit of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no upload limit"
+          }
+        }
+      }
+    },
+    "torrentList.uploadedCell.label": {
+      "comment": "VoiceOver label of a cell in the torrent table: total data uploaded so far. The placeholder is a formatted size, such as 1.2 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ uploaded"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

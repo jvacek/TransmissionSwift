@@ -37,9 +37,9 @@ struct InspectorView: View {
             }
         } else {
             ContentUnavailableView(
-                "No Selection",
+                .Inspector.noSelectionTitle,
                 systemImage: "info.circle",
-                description: Text("Select a torrent to see its details.")
+                description: Text(.Inspector.noSelectionMessage)
             )
         }
     }

@@ -8,8 +8,8 @@ import SwiftUI
 /// button, a status line), then Cancel and the default action, trailing. The
 /// default action is tinted by `.defaultAction`, so no explicit button style.
 struct SheetButtonRow<Leading: View>: View {
-    private let confirmTitle: LocalizedStringKey
-    private let busyTitle: LocalizedStringKey?
+    private let confirmTitle: LocalizedStringResource
+    private let busyTitle: LocalizedStringResource?
     private let isBusy: Bool
     private let canConfirm: Bool
     private let onCancel: () -> Void
@@ -17,8 +17,8 @@ struct SheetButtonRow<Leading: View>: View {
     private let leading: Leading
 
     init(
-        _ confirmTitle: LocalizedStringKey,
-        busyTitle: LocalizedStringKey? = nil,
+        _ confirmTitle: LocalizedStringResource,
+        busyTitle: LocalizedStringResource? = nil,
         isBusy: Bool = false,
         canConfirm: Bool = true,
         onCancel: @escaping () -> Void,
@@ -38,7 +38,7 @@ struct SheetButtonRow<Leading: View>: View {
         HStack(spacing: 8) {
             leading
             Spacer(minLength: 8)
-            Button("Cancel", action: onCancel)
+            Button(.Components.sheetButtonsCancelButton, action: onCancel)
                 .keyboardShortcut(.cancelAction)
                 .disabled(isBusy)
             Button(isBusy ? (busyTitle ?? confirmTitle) : confirmTitle, action: onConfirm)
@@ -50,8 +50,8 @@ struct SheetButtonRow<Leading: View>: View {
 
 extension SheetButtonRow where Leading == EmptyView {
     init(
-        _ confirmTitle: LocalizedStringKey,
-        busyTitle: LocalizedStringKey? = nil,
+        _ confirmTitle: LocalizedStringResource,
+        busyTitle: LocalizedStringResource? = nil,
         isBusy: Bool = false,
         canConfirm: Bool = true,
         onCancel: @escaping () -> Void,

@@ -14,57 +14,67 @@ struct TransfersPrefsPane: View {
                 Section {
                     // Same shape as `NumberRow`: a grouped Form restyles a bare
                     // TextField row, so the field sits in a stack with its title hidden.
-                    LabeledContent("Default folder") {
+                    LabeledContent(.Preferences.transfersPrefsDefaultFolderLabel) {
                         HStack {
-                            TextField("Default folder", text: stringBinding(\.downloadDirectory))
-                                .labelsHidden()
-                                .textFieldStyle(.roundedBorder)
-                                .monospaced()
-                                .frame(maxWidth: 280)
+                            TextField(
+                                .Preferences.transfersPrefsDefaultFolderLabel, text: stringBinding(\.downloadDirectory)
+                            )
+                            .labelsHidden()
+                            .textFieldStyle(.roundedBorder)
+                            .monospaced()
+                            .frame(maxWidth: 280)
                         }
                     }
                 } header: {
-                    Text("Downloads")
+                    Text(.Preferences.transfersPrefsDownloadsSectionTitle)
                 } footer: {
-                    Text("New torrents go here unless you pick another destination.")
+                    Text(.Preferences.transfersPrefsDownloadsFooter)
                 }
 
                 Section {
-                    Toggle("Stop seeding at ratio", isOn: boolBinding(\.seedRatioLimited))
+                    Toggle(.Preferences.transfersPrefsSeedRatioToggle, isOn: boolBinding(\.seedRatioLimited))
                     if store.session.effectiveSessionSettings.seedRatioLimited {
-                        NumberRow(title: "Ratio", value: ratioBinding, format: .number.precision(.fractionLength(1)))
+                        NumberRow(
+                            title: .Preferences.transfersPrefsRatioLabel, value: ratioBinding,
+                            format: .number.precision(.fractionLength(1)))
                     }
-                    Toggle("Stop seeding when idle", isOn: boolBinding(\.idleSeedingLimitEnabled))
+                    Toggle(.Preferences.transfersPrefsIdleSeedingToggle, isOn: boolBinding(\.idleSeedingLimitEnabled))
                     if store.session.effectiveSessionSettings.idleSeedingLimitEnabled {
                         NumberRow(
-                            title: "Idle for", value: intBinding(\.idleSeedingLimitMinutes), format: .number,
-                            unit: "min")
+                            title: .Preferences.transfersPrefsIdleForLabel,
+                            value: intBinding(\.idleSeedingLimitMinutes), format: .number,
+                            unit: UnitDuration.minutes.symbol)
                     }
                 } header: {
-                    Text("Global Seeding Defaults")
+                    Text(.Preferences.transfersPrefsSeedingSectionTitle)
                 } footer: {
-                    Text("The defaults applied to torrents set to “use global”.")
+                    Text(.Preferences.transfersPrefsSeedingFooter)
                 }
 
                 Section {
-                    Toggle("Limit simultaneous downloads", isOn: boolBinding(\.downloadQueueEnabled))
+                    Toggle(.Preferences.transfersPrefsDownloadQueueToggle, isOn: boolBinding(\.downloadQueueEnabled))
                     if store.session.effectiveSessionSettings.downloadQueueEnabled {
-                        NumberRow(title: "Download queue", value: intBinding(\.downloadQueueSize), format: .number)
+                        NumberRow(
+                            title: .Preferences.transfersPrefsDownloadQueueLabel,
+                            value: intBinding(\.downloadQueueSize), format: .number)
                     }
-                    Toggle("Limit simultaneous seeds", isOn: boolBinding(\.seedQueueEnabled))
+                    Toggle(.Preferences.transfersPrefsSeedQueueToggle, isOn: boolBinding(\.seedQueueEnabled))
                     if store.session.effectiveSessionSettings.seedQueueEnabled {
-                        NumberRow(title: "Seed queue", value: intBinding(\.seedQueueSize), format: .number)
+                        NumberRow(
+                            title: .Preferences.transfersPrefsSeedQueueLabel, value: intBinding(\.seedQueueSize),
+                            format: .number)
                     }
-                    Toggle("Treat idle torrents as stalled", isOn: boolBinding(\.queueStalledEnabled))
+                    Toggle(.Preferences.transfersPrefsStalledToggle, isOn: boolBinding(\.queueStalledEnabled))
                     if store.session.effectiveSessionSettings.queueStalledEnabled {
                         NumberRow(
-                            title: "Stalled after", value: intBinding(\.queueStalledMinutes), format: .number,
-                            unit: "min")
+                            title: .Preferences.transfersPrefsStalledAfterLabel,
+                            value: intBinding(\.queueStalledMinutes), format: .number,
+                            unit: UnitDuration.minutes.symbol)
                     }
                 } header: {
-                    Text("Queue")
+                    Text(.Preferences.transfersPrefsQueueSectionTitle)
                 } footer: {
-                    Text("How many torrents transfer at once. Stalled torrents don't use a slot.")
+                    Text(.Preferences.transfersPrefsQueueFooter)
                 }
             }
             .formStyle(.grouped)

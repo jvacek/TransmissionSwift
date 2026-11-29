@@ -253,7 +253,7 @@ struct TransmissionSwiftApp: App {
             HelpCommands(torrentStore: torrentStore)
         }
 
-        Window("About TransmissionSwift", id: "about") {
+        Window(.App.aboutWindowTitle, id: "about") {
             AboutView()
         }
         .windowResizability(.contentSize)
@@ -265,7 +265,7 @@ struct TransmissionSwiftApp: App {
         // Xcode-Settings look — traffic lights inside the sidebar's glass card.
         // The title is blank: the detail column draws its own pane title in a
         // material inset bar, so a window title would just double it.
-        Window("", id: "preferences") {
+        Window(Text(verbatim: ""), id: "preferences") {
             PreferencesView()
                 .environment(profileStore)
                 .environment(mappingStore)
@@ -289,12 +289,12 @@ private struct FileCommands: Commands {
 
     var body: some Commands {
         CommandGroup(before: .newItem) {
-            Button("Add Torrent…") {
+            Button(.App.menuFileAddTorrent) {
                 torrentStore.openAddSheet()
             }
             .keyboardShortcut("o", modifiers: .command)
 
-            Button("Add Link…") {
+            Button(.App.menuFileAddLink) {
                 torrentStore.openAddSheet(mode: .link)
             }
             .keyboardShortcut("o", modifiers: [.command, .shift])
@@ -313,14 +313,14 @@ private struct EditCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .pasteboard) {
-            Button("Find…") {
+            Button(.App.menuEditFind) {
                 torrentStore.ui.focusSearch()
             }
             .keyboardShortcut("f", modifiers: .command)
 
             Divider()
 
-            Button("Copy Magnet Link") {
+            Button(.App.menuEditCopyMagnetLink) {
                 torrentStore.copyMagnetLinks()
             }
             .keyboardShortcut("c", modifiers: [.command, .shift])
@@ -337,12 +337,12 @@ private struct ViewCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .sidebar) {
-            Button(sidebarVisible ? "Hide Sidebar" : "Show Sidebar") {
+            Button(sidebarVisible ? .App.menuViewHideSidebar : .App.menuViewShowSidebar) {
                 sidebarVisible.toggle()
             }
             .keyboardShortcut("s", modifiers: [.command, .control])
 
-            Button(torrentStore.inspector.isVisible ? "Hide Inspector" : "Show Inspector") {
+            Button(torrentStore.inspector.isVisible ? .App.menuViewHideInspector : .App.menuViewShowInspector) {
                 torrentStore.inspector.isVisible.toggle()
             }
             .keyboardShortcut("i", modifiers: .command)
@@ -363,14 +363,14 @@ private struct TorrentCommands: Commands {
     private var canRename: Bool { canAct && ids.count == 1 }
 
     var body: some Commands {
-        CommandMenu("Torrent") {
-            Button("Resume") {
+        CommandMenu(.App.menuTorrentTitle) {
+            Button(.App.menuTorrentResume) {
                 torrentStore.perform(.resume, ids: ids)
             }
             .keyboardShortcut("r", modifiers: .command)
             .disabled(!canAct || !torrentStore.list.selectionStartStop.canStart)
 
-            Button("Pause") {
+            Button(.App.menuTorrentPause) {
                 torrentStore.perform(.pause, ids: ids)
             }
             .keyboardShortcut("p", modifiers: .command)
@@ -379,31 +379,31 @@ private struct TorrentCommands: Commands {
             // Same submenu the row context menu shows. No checkmarks: reading a
             // torrent's live priority here would rebuild the menu bar on every
             // poll. Shortcuts follow the canonical high → normal → low order.
-            Menu("Priority") {
-                Button("High") {
+            Menu(.App.menuTorrentPriority) {
+                Button(.App.menuTorrentPriorityHigh) {
                     torrentStore.perform(.setPriority(.high), ids: ids)
                 }
                 .keyboardShortcut("1", modifiers: [.command, .option])
 
-                Button("Normal") {
+                Button(.App.menuTorrentPriorityNormal) {
                     torrentStore.perform(.setPriority(.normal), ids: ids)
                 }
                 .keyboardShortcut("2", modifiers: [.command, .option])
 
-                Button("Low") {
+                Button(.App.menuTorrentPriorityLow) {
                     torrentStore.perform(.setPriority(.low), ids: ids)
                 }
                 .keyboardShortcut("3", modifiers: [.command, .option])
             }
             .disabled(!canAct)
 
-            Button("Start or Stop Selected") {
+            Button(.App.menuTorrentToggleSelected) {
                 toggle(ids)
             }
             .keyboardShortcut("s", modifiers: .command)
             .disabled(!canAct)
 
-            Button("Start or Stop All") {
+            Button(.App.menuTorrentToggleAll) {
                 toggle(torrentStore.list.torrents.map(\.id))
             }
             .keyboardShortcut("s", modifiers: [.command, .shift])
@@ -411,31 +411,31 @@ private struct TorrentCommands: Commands {
 
             Divider()
 
-            Button("Verify Local Data") {
+            Button(.App.menuTorrentVerify) {
                 torrentStore.perform(.verify, ids: ids)
             }
             .disabled(!canAct)
 
-            Button("Reannounce to Trackers") {
+            Button(.App.menuTorrentReannounce) {
                 torrentStore.perform(.reannounce, ids: ids)
             }
             .disabled(!canAct)
 
             Divider()
 
-            Button("Edit Labels…") {
+            Button(.App.menuTorrentEditLabels) {
                 torrentStore.perform(.editLabels, ids: ids)
             }
             .keyboardShortcut("l", modifiers: [.command, .shift])
             .disabled(!canAct || !torrentStore.session.supportsLabels)
 
-            Button("Set Location…") {
+            Button(.App.menuTorrentSetLocation) {
                 torrentStore.perform(.setLocation, ids: ids)
             }
             .keyboardShortcut("g", modifiers: [.command, .shift])
             .disabled(!canAct)
 
-            Button("Rename…") {
+            Button(.App.menuTorrentRename) {
                 torrentStore.perform(.rename, ids: ids)
             }
             // F2 is the AppKit function-key scalar (NSF2FunctionKey); SwiftUI
@@ -445,13 +445,13 @@ private struct TorrentCommands: Commands {
 
             Divider()
 
-            Button("Remove…") {
+            Button(.App.menuTorrentRemove) {
                 torrentStore.perform(.remove, ids: ids)
             }
             .keyboardShortcut(.delete, modifiers: .command)
             .disabled(!canAct)
 
-            Button("Remove and Delete Data…") {
+            Button(.App.menuTorrentRemoveAndDeleteData) {
                 torrentStore.perform(.removeAndDeleteData, ids: ids)
             }
             .keyboardShortcut(.delete, modifiers: [.command, .option])
@@ -518,10 +518,10 @@ private struct AboutCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About TransmissionSwift") {
+            Button(.App.menuAppAbout) {
                 openWindow(id: "about")
             }
-            Button("Check for Updates…") {
+            Button(.App.menuAppCheckForUpdates) {
                 updateService.checkForUpdates(nil)
             }
         }
@@ -537,7 +537,7 @@ private struct PreferencesCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appSettings) {
-            Button("Preferences…") {
+            Button(.App.menuAppPreferences) {
                 openWindow(id: "preferences")
             }
             .keyboardShortcut(",", modifiers: .command)
@@ -587,7 +587,7 @@ private struct HelpCommands: Commands {
 
     var body: some Commands {
         CommandGroup(after: .help) {
-            Button("Report Bug…") {
+            Button(.App.menuHelpReportBug) {
                 if let url = BugReport.url(daemonVersion: torrentStore.session.daemonVersion) {
                     openURL(url)
                 }
@@ -604,9 +604,9 @@ private struct ServerCommands: Commands {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
-        CommandMenu("Server") {
+        CommandMenu(.App.menuServerTitle) {
             if profileStore.profiles.isEmpty {
-                Text("No servers configured")
+                Text(.App.menuServerNoServers)
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(Array(profileStore.profiles.enumerated()), id: \.element.id) {
@@ -627,7 +627,7 @@ private struct ServerCommands: Commands {
                 }
             }
             Divider()
-            Button("Server Settings…") {
+            Button(.App.menuServerServerSettings) {
                 UserDefaults.standard.set(PrefsTab.servers.rawValue, forKey: PreferenceKeys.prefsPendingNavTab)
                 openWindow(id: "preferences")
             }

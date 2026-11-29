@@ -36,7 +36,7 @@ enum CrashReporting {
     nonisolated static var privacySummary: String {
         String(
             localized:
-                "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
+                .App.crashReportingPrivacySummary
         )
     }
 

@@ -12,24 +12,50 @@ import TransmissionRPC
 /// Free space lives here rather than in its own action: it is a server fact, and
 /// a single "server stats" result is easier to chain than two.
 struct ServerStatsEntity: TransientAppEntity {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Server Info")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("serverInfoEntity.typeName", defaultValue: "Server Info", table: "Intents"))
 
-    @Property(title: "Server") var server: String
+    @Property(
+        title: LocalizedStringResource("serverInfoEntity.server.property", defaultValue: "Server", table: "Intents"))
+    var server: String
     /// The profile UUID, so the result is self-describing and a shortcut can
     /// build a `transmissionswift://<serverID>/<torrentID>` link.
-    @Property(title: "Server ID") var serverID: String
-    @Property(title: "Torrent Count") var torrentCount: Int
-    @Property(title: "Active Count") var activeCount: Int
-    @Property(title: "Paused Count") var pausedCount: Int
-    @Property(title: "Download Speed (bytes/s)") var downloadSpeed: Int
-    @Property(title: "Upload Speed (bytes/s)") var uploadSpeed: Int
-    @Property(title: "Turtle Mode Active") var turtleModeActive: Bool
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.serverID.property", defaultValue: "Server ID", table: "Intents")) var serverID: String
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.torrentCount.property", defaultValue: "Torrent Count", table: "Intents"))
+    var torrentCount: Int
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.activeCount.property", defaultValue: "Active Count", table: "Intents")) var activeCount:
+        Int
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.pausedCount.property", defaultValue: "Paused Count", table: "Intents")) var pausedCount:
+        Int
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.downloadSpeed.property", defaultValue: "Download Speed (bytes/s)", table: "Intents"))
+    var downloadSpeed: Int
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.uploadSpeed.property", defaultValue: "Upload Speed (bytes/s)", table: "Intents"))
+    var uploadSpeed: Int
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.turtleMode.property", defaultValue: "Turtle Mode Active", table: "Intents"))
+    var turtleModeActive: Bool
     /// A real file-size measurement, so Shortcuts can convert it and shows units,
     /// instead of a bare byte count plus a duplicate humanized string.
-    @Property(title: "Free Space") var freeSpace: Measurement<UnitInformationStorage>
+    @Property(
+        title: LocalizedStringResource(
+            "serverInfoEntity.freeSpace.property", defaultValue: "Free Space", table: "Intents")) var freeSpace:
+        Measurement<UnitInformationStorage>
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(summary)")
+        DisplayRepresentation(title: LocalizedStringResource(stringLiteral: summary))
     }
 
     /// Human-readable one-liner for `displayRepresentation` and tests. Not a
@@ -40,14 +66,14 @@ struct ServerStatsEntity: TransientAppEntity {
         let down = ColumnFormatters.humanizedSpeed(Int64(downloadSpeed))
         let up = ColumnFormatters.humanizedSpeed(Int64(uploadSpeed))
         var parts = [
-            String(localized: "\(torrentCount) torrents"),
-            String(localized: "\(activeCount) active"),
-            String(localized: "\(pausedCount) paused"),
-            String(localized: "down \(down)"),
-            String(localized: "up \(up)"),
-            String(localized: "\(free) free"),
+            String(localized: .Intents.serverInfoEntitySummaryTorrentCount(count: torrentCount)),
+            String(localized: .Intents.serverInfoEntitySummaryActiveCount(count: activeCount)),
+            String(localized: .Intents.serverInfoEntitySummaryPausedCount(count: pausedCount)),
+            String(localized: .Intents.serverInfoEntitySummaryDownloadSpeed(speed: down)),
+            String(localized: .Intents.serverInfoEntitySummaryUploadSpeed(speed: up)),
+            String(localized: .Intents.serverInfoEntitySummaryFreeSpace(size: free)),
         ]
-        if turtleModeActive { parts.append(String(localized: "turtle on")) }
+        if turtleModeActive { parts.append(String(localized: .Intents.serverInfoEntitySummaryTurtleOn)) }
         return "\(server): \(parts.joined(separator: " · "))"
     }
 
@@ -109,15 +135,21 @@ struct ServerStatsEntity: TransientAppEntity {
 /// Reads torrent counts, transfer speeds, free space and turtle state from a
 /// Transmission server.
 struct GetServerStatsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Get Server Info"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "getServerInfo.title", defaultValue: "Get Server Info", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns torrent counts, speeds, free space, and turtle mode state from a Transmission server."
+            LocalizedStringResource(
+                "getServerInfo.description",
+                defaultValue:
+                    "Returns torrent counts, speeds, free space, and turtle mode state from a Transmission server.",
+                table: "Intents")
         )
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("getServerInfo.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
     func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<ServerStatsEntity> {
@@ -140,8 +172,8 @@ struct GetServerStatsIntent: AppIntent {
                 torrents: torrents, server: profile.label, serverID: profile.id.uuidString,
                 freeSpaceBytes: freeSpaceBytes, turtleModeActive: turtleModeActive)
         } else {
-            throw IntentError(message: String(localized: "Couldn't reach “\(profile.label)”."))
+            throw IntentError(message: String(localized: .Intents.intentErrorServerUnreachable(server: profile.label)))
         }
-        return .result(value: stats, dialog: "\(stats.summary)")
+        return .result(value: stats, dialog: IntentDialog(stringLiteral: stats.summary))
     }
 }

@@ -10,13 +10,18 @@ import TransmissionCore
 /// Siri use to open an indexed torrent, and a shortcut's way to deep-link into
 /// the app.
 struct OpenTorrentIntent: OpenIntent {
-    static let title: LocalizedStringResource = "Open Torrent"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "openTorrent.title", defaultValue: "Open Torrent", table: "Intents")
     static var description: IntentDescription? {
-        IntentDescription("Opens TransmissionSwift showing a torrent.")
+        IntentDescription(
+            LocalizedStringResource(
+                "openTorrent.description", defaultValue: "Opens TransmissionSwift showing a torrent.", table: "Intents")
+        )
     }
     static let openAppWhenRun = true
 
-    @Parameter(title: "Torrent")
+    @Parameter(
+        title: LocalizedStringResource("openTorrent.torrent.parameter", defaultValue: "Torrent", table: "Intents"))
     var target: TorrentEntity
 
     func perform() async throws -> some IntentResult {

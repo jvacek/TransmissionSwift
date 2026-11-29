@@ -6,8 +6,10 @@ import SwiftUI
 
 struct AboutView: View {
     private let appVersion =
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? String(localized: "Unknown")
-    private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? String(localized: "Unknown")
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        ?? String(localized: .App.aboutUnknownValue)
+    private let buildNumber =
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? String(localized: .App.aboutUnknownValue)
 
     var body: some View {
         VStack(spacing: 16) {
@@ -19,7 +21,7 @@ struct AboutView: View {
                 .font(.title2)
                 .fontWeight(.medium)
 
-            Text("Version \(appVersion) (\(buildNumber))")
+            Text(.App.aboutVersion(version: appVersion, build: buildNumber))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
@@ -32,7 +34,7 @@ struct AboutView: View {
                 .frame(width: 240)
 
             Text(
-                "A native macOS remote control for the Transmission BitTorrent daemon."
+                .App.aboutTagline
             )
             .font(.caption)
             .foregroundStyle(.secondary)

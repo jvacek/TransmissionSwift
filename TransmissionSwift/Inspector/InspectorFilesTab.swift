@@ -31,7 +31,7 @@ struct InspectorFilesTab: View {
             headerRow
             Divider()
             Table(sortedFiles, selection: $selectedFiles) {
-                TableColumn("") { file in
+                TableColumn(Text(verbatim: "")) { file in
                     FileRow(
                         file: file,
                         sizeColumnWidth: sizeColumnWidth,
@@ -69,31 +69,31 @@ struct InspectorFilesTab: View {
     /// direction to that key's natural one (largest and most complete first).
     private var headerRow: some View {
         HStack {
-            Text("\(torrent.files.count) files")
+            Text(.Inspector.filesFileCount(count: torrent.files.count))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
             Spacer()
             Menu {
-                Picker("Sort By", selection: sortKeyBinding) {
+                Picker(.Inspector.filesSortByPicker, selection: sortKeyBinding) {
                     ForEach(FileSortKey.allCases) { key in
                         Text(key.displayLabel).tag(key)
                     }
                 }
                 .pickerStyle(.inline)
-                Picker("Order", selection: $sortAscending) {
-                    Text("Ascending").tag(true)
-                    Text("Descending").tag(false)
+                Picker(.Inspector.filesOrderPicker, selection: $sortAscending) {
+                    Text(.Inspector.filesOrderAscending).tag(true)
+                    Text(.Inspector.filesOrderDescending).tag(false)
                 }
                 .pickerStyle(.inline)
             } label: {
-                Text("Sort by \(sortKey.displayLabel)")
+                Text(sortKey.menuTitle)
             }
             .menuStyle(.button)
             .buttonStyle(.borderless)
             .controlSize(.small)
             .fixedSize()
-            .help("Sort files")
+            .help(.Inspector.filesSortHelp)
             .accessibilityIdentifier("inspector.files.sort")
         }
         .padding(.horizontal, 8)
@@ -134,11 +134,11 @@ struct InspectorFilesTab: View {
     @ViewBuilder
     private func fileMenu(for file: TorrentFile) -> some View {
         let ids = fileTargetIDs(selected: selectedFiles, clicked: file.id)
-        Button("Download Selected") { setWanted(true, for: ids) }
+        Button(.Inspector.filesDownloadSelectedMenuItem) { setWanted(true, for: ids) }
             .disabled(!store.actionsEnabled)
-        Button("Don't Download Selected") { setWanted(false, for: ids) }
+        Button(.Inspector.filesSkipSelectedMenuItem) { setWanted(false, for: ids) }
             .disabled(!store.actionsEnabled)
-        Menu("Priority") {
+        Menu(.Inspector.filesPriorityMenu) {
             ForEach(FilePriorityChoice.allCases, id: \.self) { choice in
                 Button {
                     setPriority(choice, for: ids)
@@ -157,7 +157,7 @@ struct InspectorFilesTab: View {
         let profile = profileStore.activeProfile
         let mappings = profile.map { mappingStore.mappings(for: $0) } ?? []
         if mappings.isEmpty {
-            Button("No file mappings configured") {}.disabled(true)
+            Button(.Inspector.filesNoMappingsMenuItem) {}.disabled(true)
         } else {
             ForEach(mappings) { mapping in
                 Button {
@@ -170,7 +170,8 @@ struct InspectorFilesTab: View {
                 } label: {
                     Label(
                         mapping.action == .finder
-                            ? "Reveal in \(mapping.name)" : "Open with \(mapping.name)",
+                            ? .Inspector.filesRevealInMenuItem(name: mapping.name)
+                            : .Inspector.filesOpenWithMenuItem(name: mapping.name),
                         systemImage: mapping.action == .finder ? "folder" : "arrow.up.right.square")
                 }
                 .disabled(!store.actionsEnabled)
@@ -238,10 +239,10 @@ private struct FileRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .top, spacing: 7) {
-                Toggle("Download", isOn: $wanted)
+                Toggle(.Inspector.filesDownloadToggle, isOn: $wanted)
                     .toggleStyle(.checkbox)
                     .labelsHidden()
-                    .accessibilityLabel("Download \(file.displayName)")
+                    .accessibilityLabel(.Inspector.filesDownloadFileLabel(path: file.displayName))
                     .disabled(!actionsEnabled)
                     .focusable(false)
                     .padding(.top, 2)
@@ -255,7 +256,7 @@ private struct FileRow: View {
                 FilePriorityPicker(
                     choice: $priority,
                     isEnabled: actionsEnabled,
-                    label: "Priority for \(file.displayName)"
+                    label: .Inspector.filesFilePriorityLabel(path: file.displayName)
                 )
                 .focusable(false)
                 .padding(.top, 1)
@@ -289,10 +290,19 @@ private enum FileSortKey: CaseIterable, Identifiable {
 
     var displayLabel: String {
         switch self {
-        case .name: return String(localized: "Name")
-        case .size: return String(localized: "Size")
-        case .priority: return String(localized: "Priority")
-        case .progress: return String(localized: "Progress")
+        case .name: return String(localized: .Inspector.filesSortKeyName)
+        case .size: return String(localized: .Inspector.filesSortKeySize)
+        case .priority: return String(localized: .Inspector.filesSortKeyPriority)
+        case .progress: return String(localized: .Inspector.filesSortKeyProgress)
+        }
+    }
+
+    var menuTitle: LocalizedStringResource {
+        switch self {
+        case .name: .Inspector.filesSortMenuName
+        case .size: .Inspector.filesSortMenuSize
+        case .priority: .Inspector.filesSortMenuPriority
+        case .progress: .Inspector.filesSortMenuProgress
         }
     }
 

@@ -41,7 +41,7 @@ struct AddTorrentFilesSection: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(filesExpanded ? 90 : 0))
-                    AddTorrentSectionLabel(title: "Files", systemImage: "doc.on.doc")
+                    AddTorrentSectionLabel(title: .Sheets.addTorrentFilesSectionTitle, systemImage: "doc.on.doc")
                     Spacer()
                     Text(selectionSummary)
                         .font(.caption)
@@ -50,18 +50,20 @@ struct AddTorrentFilesSection: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(filesExpanded ? "Hide files" : "Show files")
-            .accessibilityValue(filesExpanded ? "Expanded" : "Collapsed")
-            .help(filesExpanded ? "Hide the file list" : "Show the file list")
+            .accessibilityLabel(filesExpanded ? .Sheets.addTorrentFilesHideLabel : .Sheets.addTorrentFilesShowLabel)
+            .accessibilityValue(
+                filesExpanded ? .Sheets.addTorrentFilesExpandedValue : .Sheets.addTorrentFilesCollapsedValue
+            )
+            .help(filesExpanded ? .Sheets.addTorrentFilesHideHelp : .Sheets.addTorrentFilesShowHelp)
 
             if filesExpanded {
                 VStack(spacing: 6) {
                     HStack(spacing: 8) {
                         fileFilterField
                         HStack(spacing: 6) {
-                            Button("Download All") { setAllWanted(true) }
+                            Button(.Sheets.addTorrentFilesDownloadAllButton) { setAllWanted(true) }
                             Divider().frame(height: 12)
-                            Button("None") { setAllWanted(false) }
+                            Button(.Sheets.addTorrentFilesDownloadNoneButton) { setAllWanted(false) }
                         }
                         .buttonStyle(.borderless)
                         .controlSize(.small)
@@ -72,7 +74,7 @@ struct AddTorrentFilesSection: View {
                     }
 
                     if filteredFileIndices.isEmpty {
-                        Text("No files match the filter.")
+                        Text(.Sheets.addTorrentFilesNoFilterMatches)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity)
@@ -89,7 +91,7 @@ struct AddTorrentFilesSection: View {
                 }
 
                 if !addFiles.isEmpty, wantedFiles.isEmpty {
-                    Text("No files selected. The torrent will be added with every file skipped.")
+                    Text(.Sheets.addTorrentFilesNoneSelectedWarning)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -195,15 +197,17 @@ struct AddTorrentFilesSection: View {
     /// selected, so the checkbox and priority are the primary per-file controls.
     private var fileBulkActions: some View {
         HStack(spacing: 8) {
-            Text("\(selectedTargetFileIndices.count) files selected")
+            Text(.Sheets.addTorrentFilesSelectedCount(count: selectedTargetFileIndices.count))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(.secondary)
             Spacer()
             HStack(spacing: 6) {
-                Button("Download") { setWanted(true, for: selectedTargetFileIndices) }
+                Button(.Sheets.addTorrentFilesDownloadSelectedButton) {
+                    setWanted(true, for: selectedTargetFileIndices)
+                }
                 Divider().frame(height: 12)
-                Button("Skip") { setWanted(false, for: selectedTargetFileIndices) }
-                Menu("Priority") {
+                Button(.Sheets.addTorrentFilesSkipSelectedButton) { setWanted(false, for: selectedTargetFileIndices) }
+                Menu(.Sheets.addTorrentFilesPriorityMenu) {
                     priorityMenuItems(ids: selectedTargetFileIndices)
                 }
                 .menuStyle(.borderlessButton)
@@ -218,7 +222,7 @@ struct AddTorrentFilesSection: View {
                     .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Clear selection")
+            .accessibilityLabel(.Sheets.addTorrentFilesClearSelectionLabel)
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 5)
@@ -247,10 +251,10 @@ struct AddTorrentFilesSection: View {
         let ids =
             selectedNodeIDs.contains(node.id)
             ? selectedTargetFileIndices : Set(node.fileIndices)
-        Button("Download") { setWanted(true, for: ids) }
-        Button("Skip") { setWanted(false, for: ids) }
+        Button(.Sheets.addTorrentFilesDownloadSelectedButton) { setWanted(true, for: ids) }
+        Button(.Sheets.addTorrentFilesSkipSelectedButton) { setWanted(false, for: ids) }
         Divider()
-        Menu("Priority") {
+        Menu(.Sheets.addTorrentFilesPriorityMenu) {
             priorityMenuItems(ids: ids)
         }
     }
@@ -259,7 +263,7 @@ struct AddTorrentFilesSection: View {
     /// rounded field has no clear affordance on macOS.
     private var fileFilterField: some View {
         HStack(spacing: 4) {
-            TextField("Filter Files", text: $fileFilter)
+            TextField(.Sheets.addTorrentFilesFilterPlaceholder, text: $fileFilter)
                 .textFieldStyle(.roundedBorder)
             if !fileFilter.isEmpty {
                 Button {
@@ -269,7 +273,7 @@ struct AddTorrentFilesSection: View {
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Clear file filter")
+                .accessibilityLabel(.Sheets.addTorrentFilesClearFilterLabel)
             }
         }
     }
@@ -322,7 +326,8 @@ struct AddTorrentFilesSection: View {
 
     private var selectionSummary: String {
         let size = ColumnFormatters.humanizedSize(wantedFiles.reduce(0) { $0 + $1.length })
-        return String(localized: "Files: \(wantedFiles.count) of \(addFiles.count), \(size)")
+        return String(
+            localized: .Sheets.addTorrentFilesSummary(wanted: wantedFiles.count, total: addFiles.count, size: size))
     }
 
     private func setAllWanted(_ wanted: Bool) {
@@ -369,7 +374,7 @@ struct InsetCardBackground: View {
 
 /// A section heading in the Add Torrent sheet.
 struct AddTorrentSectionLabel: View {
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     let systemImage: String
 
     var body: some View {

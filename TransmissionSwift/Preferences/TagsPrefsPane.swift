@@ -26,9 +26,9 @@ struct TagsPrefsPane: View {
     var body: some View {
         if tags.isEmpty {
             ContentUnavailableView(
-                "No Labels",
+                .Preferences.tagsPrefsEmptyTitle,
                 systemImage: "tag",
-                description: Text("Add a label to a torrent and it appears here, ready for a colour.")
+                description: Text(.Preferences.tagsPrefsEmptyMessage)
             )
         } else {
             Form {
@@ -41,7 +41,7 @@ struct TagsPrefsPane: View {
                         }
                     }
                 } header: {
-                    Text("Label Colours")
+                    Text(.Preferences.tagsPrefsSectionTitle)
                 }
             }
             .formStyle(.grouped)
@@ -91,7 +91,7 @@ private struct TagColorRadioPicker: View {
                     }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("No Colour")
+            .accessibilityLabel(.Preferences.tagsPrefsNoColourLabel)
         }
     }
 }

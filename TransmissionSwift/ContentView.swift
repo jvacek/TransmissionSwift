@@ -113,20 +113,20 @@ private struct CrashReportingConsentView: View {
             Image(systemName: "ladybug.fill")
                 .font(.system(size: 40))
                 .foregroundStyle(.secondary)
-            Text("Help improve TransmissionSwift")
+            Text(.App.crashConsentTitle)
                 .font(.title2.weight(.semibold))
-            Text("Send anonymous crash reports? \(CrashReporting.privacySummary)")
+            Text(.App.crashConsentMessage(privacySummary: CrashReporting.privacySummary))
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 380)
-            Text("You can change this later in Settings.")
+            Text(.App.crashConsentSettingsCaption)
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
             HStack(spacing: 12) {
-                Button("Not Now") { onDecision(false) }
+                Button(.App.crashConsentDeclineButton) { onDecision(false) }
                     .accessibilityIdentifier("crashConsent.decline")
-                Button("Enable Crash Reports") { onDecision(true) }
+                Button(.App.crashConsentEnableButton) { onDecision(true) }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
                     .accessibilityIdentifier("crashConsent.accept")

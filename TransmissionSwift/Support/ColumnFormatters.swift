@@ -14,18 +14,21 @@ nonisolated enum ColumnFormatters {
         byteCountStyle(locale).format(bytes)
     }
 
-    /// The unit the speed limits are expressed in, such as `kB/s`. A symbol, so
-    /// it is data and stays out of the catalogue.
+    /// The unit the speed limits are expressed in, such as `kB/s`.
     static var kilobyteRateSymbol: String {
-        String(localized: "\(UnitInformationStorage.kilobytes.symbol)/s")
+        String(localized: .Support.speedPerSecond(value: UnitInformationStorage.kilobytes.symbol))
+    }
+
+    private static func perSecond(_ amount: String, locale: Locale) -> String {
+        var resource = LocalizedStringResource.Support.speedPerSecond(value: amount)
+        resource.locale = locale
+        return String(localized: resource)
     }
 
     static func humanizedSpeed(_ bytesPerSecond: Int64, locale: Locale = .autoupdatingCurrent) -> String {
         if bytesPerSecond == 0 { return "\u{2014}" }
         let size = humanizedSize(bytesPerSecond, locale: locale)
-        return String(
-            localized: "\(size)/s", locale: locale,
-            comment: "Transfer speed, such as 2.2 MB/s; the placeholder is a size or unit")
+        return perSecond(size, locale: locale)
     }
 
     /// Splits `humanizedSpeed` into its numeric and unit parts ("2.2", "MB/s")
@@ -50,9 +53,7 @@ nonisolated enum ColumnFormatters {
         }
         return (
             value,
-            String(
-                localized: "\(unit)/s", locale: locale,
-                comment: "Transfer speed, such as 2.2 MB/s; the placeholder is a size or unit")
+            perSecond(unit, locale: locale)
         )
     }
 
@@ -131,7 +132,7 @@ nonisolated enum ColumnFormatters {
     }
 
     private static var justNow: String {
-        String(localized: "Just now", comment: "Relative time for an event less than a minute ago")
+        String(localized: .Support.lastActivityJustNow)
     }
 
     static func queuePosition(_ position: Int?) -> String {

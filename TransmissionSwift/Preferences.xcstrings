@@ -1,0 +1,3436 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "developerPrefs.anonymise.footer": {
+      "comment": "Footnote under the Anonymisation section in the Developer settings pane. Passkeys are secret tokens in tracker links.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passkeys are always removed."
+          }
+        }
+      }
+    },
+    "developerPrefs.anonymise.hashesToggle": {
+      "comment": "Toggle in the Developer settings pane that keeps torrent infohashes in a snapshot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include infohashes"
+          }
+        }
+      }
+    },
+    "developerPrefs.anonymise.namesToggle": {
+      "comment": "Toggle in the Developer settings pane that keeps real torrent names in a snapshot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include torrent names"
+          }
+        }
+      }
+    },
+    "developerPrefs.anonymise.sectionTitle": {
+      "comment": "Heading of the section in the Developer settings pane that chooses what a snapshot hides.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonymisation"
+          }
+        }
+      }
+    },
+    "developerPrefs.anonymise.timestampsToggle": {
+      "comment": "Toggle in the Developer settings pane that keeps the real dates in a snapshot instead of shifting them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preserve timestamps"
+          }
+        }
+      }
+    },
+    "developerPrefs.anonymise.trackersToggle": {
+      "comment": "Toggle in the Developer settings pane that replaces tracker names in a snapshot.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonymise tracker names"
+          }
+        }
+      }
+    },
+    "developerPrefs.captureButton": {
+      "comment": "Button in the Developer settings pane that captures a snapshot and asks where to save it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture Snapshot…"
+          }
+        }
+      }
+    },
+    "developerPrefs.capturedCount": {
+      "comment": "First line of the Snapshot Saved alert message: torrents saved in the snapshot, and torrents the server has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captured %1$#@captured@ out of %2$(total)lld."
+          },
+          "substitutions": {
+            "captured": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrent"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrents"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.capturingButton": {
+      "comment": "Capture button in the Developer settings pane while a snapshot is being taken.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturing…"
+          }
+        }
+      }
+    },
+    "developerPrefs.failedAlert.title": {
+      "comment": "Title of the alert shown when a snapshot could not be captured.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture Failed"
+          }
+        }
+      }
+    },
+    "developerPrefs.notConnectedFooter": {
+      "comment": "Shown under the capture button in the Developer settings pane when no server is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to a server first. Capture needs a live connection."
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.hashes": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Hashes are torrent infohashes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld hash"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld hashes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.messages": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Messages are free text such as tracker and error messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld message"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.names": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Names are torrent and file names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld name"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld names"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.nothing": {
+      "comment": "Line in the Snapshot Saved alert when nothing had to be hidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was redacted."
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.passkeys": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Passkeys are secret tokens in tracker links.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld passkey"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld passkeys"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.paths": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Paths are folder paths on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld path"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld paths"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.peerAddresses": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Peer addresses are peer IP addresses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld peer address"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld peer addresses"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.summary": {
+      "comment": "Line in the Snapshot Saved alert. The placeholder is a list of counts such as “3 tracker links, 2 passkeys and 5 names”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redacted %1$(items)@."
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.timestampsShifted": {
+      "comment": "Sentence added after the redaction summary in the Snapshot Saved alert when dates were moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timestamps were shifted."
+          }
+        }
+      }
+    },
+    "developerPrefs.redacted.trackerLinks": {
+      "comment": "Item in the redaction summary of the Snapshot Saved alert, joined into a list with the other items. The placeholder is the count. Tracker links are tracker web addresses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld tracker link"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld tracker links"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "developerPrefs.savePanel.title": {
+      "comment": "Title of the save panel that picks where a snapshot is written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Snapshot"
+          }
+        }
+      }
+    },
+    "developerPrefs.savedAlert.title": {
+      "comment": "Title of the alert shown when a snapshot was saved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot Saved"
+          }
+        }
+      }
+    },
+    "developerPrefs.scope.footer": {
+      "comment": "Footnote under the Scope section in the Developer settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By default a capture covers the 10 torrents you're looking at, with your filters and sort order applied. Turn both options off to capture everything."
+          }
+        }
+      }
+    },
+    "developerPrefs.scope.limitCountToggle": {
+      "comment": "Toggle in the Developer settings pane that caps how many torrents a snapshot captures.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit torrent count"
+          }
+        }
+      }
+    },
+    "developerPrefs.scope.maxTorrentsLabel": {
+      "comment": "Label of the number field for the maximum torrent count in the Developer settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max torrents"
+          }
+        }
+      }
+    },
+    "developerPrefs.scope.respectFiltersToggle": {
+      "comment": "Toggle in the Developer settings pane that limits a snapshot to the torrents the current filters show.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only capture torrents visible with current filters"
+          }
+        }
+      }
+    },
+    "developerPrefs.scope.sectionTitle": {
+      "comment": "Heading of the section in the Developer settings pane that chooses which torrents a snapshot covers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        }
+      }
+    },
+    "developerPrefs.snapshots.message": {
+      "comment": "Explanation under the Snapshots heading in the Developer settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves the connected server's state as one JSON file for bug reports."
+          }
+        }
+      }
+    },
+    "developerPrefs.snapshots.title": {
+      "comment": "Heading of the snapshot section in the Developer settings pane, shown with a camera icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshots"
+          }
+        }
+      }
+    },
+    "generalPrefs.application.badgeToggle": {
+      "comment": "Toggle in the General settings pane that shows the number of active torrents on the Dock icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Badge app icon with active count"
+          }
+        }
+      }
+    },
+    "generalPrefs.application.confirmRemoveToggle": {
+      "comment": "Toggle in the General settings pane that asks for confirmation before removing torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm before removing"
+          }
+        }
+      }
+    },
+    "generalPrefs.application.sectionTitle": {
+      "comment": "Heading of the section in the General settings pane with app behaviour settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        }
+      }
+    },
+    "generalPrefs.application.startMinimisedToggle": {
+      "comment": "Toggle in the General settings pane that starts the app with its window minimised.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start minimised"
+          }
+        }
+      }
+    },
+    "generalPrefs.deleteTorrentFileToggle": {
+      "comment": "Toggle in the General settings pane that deletes the .torrent file from disk after adding, by default.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete .torrent file after adding by default"
+          }
+        }
+      }
+    },
+    "generalPrefs.diagnostics.crashReportsToggle": {
+      "comment": "Toggle in the General settings pane that sends anonymous crash reports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send anonymous crash reports"
+          }
+        }
+      }
+    },
+    "generalPrefs.diagnostics.footer": {
+      "comment": "Footnote under the Diagnostics section in the General settings pane. The placeholder is a separate sentence describing what a crash report contains.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash reports help fix bugs. %1$(privacySummary)@ Off by default."
+          }
+        }
+      }
+    },
+    "generalPrefs.diagnostics.sectionTitle": {
+      "comment": "Heading of the Diagnostics section in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics"
+          }
+        }
+      }
+    },
+    "generalPrefs.downloads.footer": {
+      "comment": "Footnote under the Downloads section in the General settings pane. “Open With” is the Finder menu command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also applies to adds that skip the dialog, like drag and drop and “Open With”."
+          }
+        }
+      }
+    },
+    "generalPrefs.downloads.sectionTitle": {
+      "comment": "Heading of the Downloads section in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads"
+          }
+        }
+      }
+    },
+    "generalPrefs.peers.dbipLink": {
+      "comment": "Attribution link to the DB-IP website under the Peers section in the General settings pane. DB-IP is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP Geolocation by DB-IP"
+          }
+        }
+      }
+    },
+    "generalPrefs.peers.flagsToggle": {
+      "comment": "Toggle in the General settings pane that shows a country flag next to each peer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show country flags for peers"
+          }
+        }
+      }
+    },
+    "generalPrefs.peers.footer": {
+      "comment": "Footnote under the Peers section in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads a public IP-to-country database (about 4.5 MB). Peer IP addresses never leave your Mac."
+          }
+        }
+      }
+    },
+    "generalPrefs.peers.geoIPUpdatesPicker": {
+      "comment": "Label of the picker in the General settings pane that sets how often the IP-to-country database is updated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Country database updates"
+          }
+        }
+      }
+    },
+    "generalPrefs.peers.sectionTitle": {
+      "comment": "Heading of the Peers section in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.freeSpaceCaption": {
+      "comment": "Caption under the free space refresh interval in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checks how much disk space the server has left."
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.freeSpaceHelp": {
+      "comment": "Tooltip of the free space refresh interval in the General settings pane. The placeholders are the smallest and largest allowed values in seconds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often free disk space is re-read, between %1$(minimum)lld and %2$(maximum)lld seconds"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.freeSpaceLabel": {
+      "comment": "Label of the seconds field for the free space refresh interval in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free space"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.fullListCaption": {
+      "comment": "Caption under the full torrent list interval in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reloads the full list and every torrent."
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.fullListHelp": {
+      "comment": "Tooltip of the full torrent list interval in the General settings pane. The placeholders are the smallest and largest allowed values in seconds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often every torrent is reloaded, between %1$(minimum)lld and %2$(maximum)lld seconds"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.fullListLabel": {
+      "comment": "Label of the seconds field for the full torrent list refresh interval in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full torrent list"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.incrementalCaption": {
+      "comment": "Caption under the incremental refresh interval in the General settings pane. The inspector is the torrent detail panel.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refreshes the inspector and fetches only the torrents that changed."
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.incrementalHelp": {
+      "comment": "Tooltip of the incremental refresh interval in the General settings pane. The placeholders are the smallest and largest allowed values in seconds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often changed torrents are fetched, between %1$(minimum)lld and %2$(maximum)lld seconds, and never longer than the full torrent list interval"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.incrementalLabel": {
+      "comment": "Label of the seconds field for the incremental refresh interval in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incremental changes"
+          }
+        }
+      }
+    },
+    "generalPrefs.refresh.sectionTitle": {
+      "comment": "Heading of the refresh interval section in the General settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh Intervals"
+          }
+        }
+      }
+    },
+    "generalPrefs.showAddDialogToggle": {
+      "comment": "Toggle in the General settings pane that shows the Add Torrent sheet before adding.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show dialog before adding a torrent"
+          }
+        }
+      }
+    },
+    "generalPrefs.sidebar.faviconsToggle": {
+      "comment": "Toggle in the General settings pane that downloads tracker website icons for the sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetch tracker favicons"
+          }
+        }
+      }
+    },
+    "generalPrefs.sidebar.sectionTitle": {
+      "comment": "Heading of the section in the General settings pane with settings for the main window sidebar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidebar"
+          }
+        }
+      }
+    },
+    "generalPrefs.statusBar.bugReportToggle": {
+      "comment": "Toggle in the General settings pane that shows the bug report button in the status bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show bug report button"
+          }
+        }
+      }
+    },
+    "generalPrefs.statusBar.donateToggle": {
+      "comment": "Toggle in the General settings pane that shows the donate button in the status bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show donate button"
+          }
+        }
+      }
+    },
+    "generalPrefs.statusBar.sectionTitle": {
+      "comment": "Heading of the section in the General settings pane that chooses which links appear in the status bar at the bottom of the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links on status bar"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.cancelButton": {
+      "comment": "Cancel button in the file access alert of the mapping editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.message": {
+      "comment": "Message of the alert offering to pre-approve file access when saving a mapping that opens local files, when no download folder is known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This mapping opens local files. macOS needs permission to hand them to another app. Approve a folder now, or macOS will ask on first use."
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.messageWithFolder": {
+      "comment": "Message of the alert offering to pre-approve file access when saving a mapping that opens local files. The placeholder is the download folder path.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This mapping opens local files. Allow access to the download folder %1$(folder)@ so macOS can hand them to another app? You can choose a different folder, or skip this and macOS will ask on first use."
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.preapproveButton": {
+      "comment": "Button in the file access alert of the mapping editor that picks a folder to approve, then saves.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-approve directory…"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.skipButton": {
+      "comment": "Button in the file access alert of the mapping editor that saves without approving a folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save without access"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessAlert.title": {
+      "comment": "Title of the alert shown when saving a mapping that opens local files without an approved folder, in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to local files?"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessPanel.message": {
+      "comment": "Message in the folder picker that pre-approves file access for a mapping. The placeholder is the mapping name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder that “%1$(name)@” may open files from. If you approve it now, macOS won't ask later."
+          }
+        }
+      }
+    },
+    "mappingEditor.accessPanel.prompt": {
+      "comment": "Confirm button of the folder panel that approves a folder for file access in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessPanel.saveError": {
+      "comment": "Error under the preview in the mapping editor sheet when an approved folder could not be stored. The placeholder is the system error message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save access permission: %1$(error)@"
+          }
+        }
+      }
+    },
+    "mappingEditor.accessPanel.title": {
+      "comment": "Title of the folder panel that approves a folder for file access in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Access"
+          }
+        }
+      }
+    },
+    "mappingEditor.action.finder": {
+      "comment": "Option of the Action picker in the mapping editor sheet: show the item in Finder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in Finder"
+          }
+        }
+      }
+    },
+    "mappingEditor.action.open": {
+      "comment": "Option of the Action picker in the mapping editor sheet: open the URL in an app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "mappingEditor.actionHelp": {
+      "comment": "Tooltip of the Action picker in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal selects the item in Finder. Open passes the URL to the system handler or an app you choose"
+          }
+        }
+      }
+    },
+    "mappingEditor.actionLabel": {
+      "comment": "Label of the picker in the mapping editor sheet that chooses what the mapping does. Also used as the accessibility label of the picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        }
+      }
+    },
+    "mappingEditor.addButton": {
+      "comment": "Confirm button of the mapping editor sheet when creating a mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "mappingEditor.addTitle": {
+      "comment": "Title of the mapping editor sheet when creating a new mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Mapping"
+          }
+        }
+      }
+    },
+    "mappingEditor.chooseAppButton": {
+      "comment": "Button in the mapping editor sheet that opens a file panel to pick any app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose App…"
+          }
+        }
+      }
+    },
+    "mappingEditor.chooseAppPanel.prompt": {
+      "comment": "Confirm button of the file panel that picks an app in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        }
+      }
+    },
+    "mappingEditor.chooseAppPanel.title": {
+      "comment": "Title of the file panel that picks an app in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose App"
+          }
+        }
+      }
+    },
+    "mappingEditor.duplicateHelp": {
+      "comment": "Tooltip of the Duplicate button in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a copy of this mapping"
+          }
+        }
+      }
+    },
+    "mappingEditor.editTitle": {
+      "comment": "Title of the mapping editor sheet when editing an existing mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Mapping"
+          }
+        }
+      }
+    },
+    "mappingEditor.examplePlaceholder": {
+      "comment": "Placeholder of a text field in the mapping editor, showing an example value. The placeholder is the example (an app name or a URL template) and is not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. %1$(example)@"
+          }
+        }
+      }
+    },
+    "mappingEditor.fileAccess.addButton": {
+      "comment": "Button in the mapping editor sheet that picks another folder the mapping may open files from, once one is approved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add directory…"
+          }
+        }
+      }
+    },
+    "mappingEditor.fileAccess.caption": {
+      "comment": "Small heading of the file access area in the mapping editor sheet, shown for file:// templates.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File access"
+          }
+        }
+      }
+    },
+    "mappingEditor.fileAccess.grantedPath": {
+      "comment": "One line per approved folder in the file access area of the mapping editor sheet. The placeholder is the folder path.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access granted to %1$(path)@"
+          }
+        }
+      }
+    },
+    "mappingEditor.fileAccess.message": {
+      "comment": "Shown in the file access area of the mapping editor sheet before any folder has been approved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS needs permission to hand local files to another app."
+          }
+        }
+      }
+    },
+    "mappingEditor.fileAccess.preapproveButton": {
+      "comment": "Button in the mapping editor sheet that picks the first folder the mapping may open files from.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pre-approve directory…"
+          }
+        }
+      }
+    },
+    "mappingEditor.insertPlaceholderMenu": {
+      "comment": "Menu in the mapping editor sheet that inserts a placeholder such as {file} into the template.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert placeholder"
+          }
+        }
+      }
+    },
+    "mappingEditor.nameField": {
+      "comment": "Label of the mapping name field in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "mappingEditor.openWith.systemDefault": {
+      "comment": "First option of the Open with picker in the mapping editor sheet: let macOS pick the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let the system handle it"
+          }
+        }
+      }
+    },
+    "mappingEditor.openWithHelp": {
+      "comment": "Tooltip of the Open with picker in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app that receives the URL. Unset means the system default for the scheme."
+          }
+        }
+      }
+    },
+    "mappingEditor.openWithLabel": {
+      "comment": "Label of the picker in the mapping editor sheet that chooses the app that opens the URL. Also used as the accessibility label of the picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with"
+          }
+        }
+      }
+    },
+    "mappingEditor.placeholderReferenceHelp": {
+      "comment": "Tooltip of the question mark button in the mapping editor sheet that opens the placeholder reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placeholder reference"
+          }
+        }
+      }
+    },
+    "mappingEditor.presetsMenu": {
+      "comment": "Menu in the mapping editor sheet that fills in a ready-made template.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presets"
+          }
+        }
+      }
+    },
+    "mappingEditor.preview.caption": {
+      "comment": "Small heading above the example URL the template produces in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        }
+      }
+    },
+    "mappingEditor.preview.emptyMessage": {
+      "comment": "Shown in place of the preview in the mapping editor sheet while the template is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a template to see a preview."
+          }
+        }
+      }
+    },
+    "mappingEditor.preview.invalidError": {
+      "comment": "Error in place of the preview in the mapping editor sheet when the template gives no valid URL. The placeholders are a URL scheme (https://) and the placeholder it needs ({host}); neither is translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This template can't form a valid URL. Check the placeholders and the scheme; for example, %1$(scheme)@ needs %2$(token)@."
+          }
+        }
+      }
+    },
+    "mappingEditor.preview.testButton": {
+      "comment": "Button in the mapping editor sheet that opens the example URL to try the mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        }
+      }
+    },
+    "mappingEditor.preview.testHelp": {
+      "comment": "Tooltip of the Test button in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the preview URL in the chosen app"
+          }
+        }
+      }
+    },
+    "mappingEditor.safariAuthWarning": {
+      "comment": "Warning in the mapping editor when the link template contains a password and opens in Safari. Chrome is an example of another browser.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safari doesn't handle basic-auth URLs correctly and will re-prompt for credentials. Pick a different app (e.g. Chrome)."
+          }
+        }
+      }
+    },
+    "mappingEditor.saveButton": {
+      "comment": "Confirm button of the mapping editor sheet when editing a mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "mappingEditor.templateField": {
+      "comment": "Label of the URL template field in the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Template"
+          }
+        }
+      }
+    },
+    "mappingEditor.test.nothingToReveal": {
+      "comment": "Result of testing a Reveal in Finder mapping when the file does not exist on this Mac. The placeholder is the file path.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to reveal at %1$(path)@. Reveal in Finder only works for files that exist on this Mac (a local daemon or mounted volume)."
+          }
+        }
+      }
+    },
+    "mappingEditor.test.openError": {
+      "comment": "Error under the preview in the mapping editor sheet when Test could not open the URL. The placeholder is the system error message.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not open: %1$(error)@"
+          }
+        }
+      }
+    },
+    "mappingEditor.test.opened": {
+      "comment": "Result of testing an Open With mapping that uses a chosen app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened."
+          }
+        }
+      }
+    },
+    "mappingEditor.test.openedInDefaultApp": {
+      "comment": "Result of testing an Open With mapping that uses the system default app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened in the default app."
+          }
+        }
+      }
+    },
+    "mappingEditor.test.revealed": {
+      "comment": "Result under the preview in the mapping editor sheet after Test showed the item in Finder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revealed in Finder."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.downloadDirSummary": {
+      "comment": "Description of the {download-dir} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The daemon's default download folder."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.fileAbsoluteSummary": {
+      "comment": "Description of the {fileAbsolute} placeholder in the mapping editor's placeholder menu and reference. The placeholder is the {file} token, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as %1$(token)@, but prefixed with the torrent's full download folder (absolute path)."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.fileGroup": {
+      "comment": "Group heading in the mapping editor's placeholder menu and reference, over the placeholders for the opened file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.fileSummary": {
+      "comment": "Description of the {file} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file or folder being opened, relative to the folder the torrent is saved under."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.folderSummary": {
+      "comment": "Description of the {folder} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The folder the torrent is saved under, relative to the daemon's default download folder."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.hostSummary": {
+      "comment": "Description of the {host} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server host."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.passwordEncodedSummary": {
+      "comment": "Description of the {password-encoded} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percent-encoded password, safe to embed for basic auth."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.passwordSummary": {
+      "comment": "Description of the {password} placeholder in the mapping editor's placeholder menu and reference. Keep the / and % characters. The placeholder is the {password-encoded} token, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw password. Avoid it when it can contain / or %%. Prefer %1$(token)@."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.pathSummary": {
+      "comment": "Description of the {path} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The torrent's full download folder."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.portSummary": {
+      "comment": "Description of the {port} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server port."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.reference.absolute": {
+      "comment": "Last line in the mapping editor's placeholder reference popover. The placeholder is the {fileAbsolute} token, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(token)@ is the same path, prefixed with the torrent's download folder."
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.reference.filesTab": {
+      "comment": "Line in the mapping editor's placeholder reference popover. Files tab is the file list in the torrent inspector. The placeholder is an example file path.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files tab, one file selected: that file, e.g. %1$(example)@"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.reference.multiFile": {
+      "comment": "Line in the mapping editor's placeholder reference popover. The placeholder is an example folder name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent list, multi-file torrent: the torrent's folder, e.g. %1$(example)@"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.reference.resolvesTitle": {
+      "comment": "Heading in the mapping editor's placeholder reference popover. The placeholder is the {file} token, not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How %1$(token)@ resolves"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.reference.singleFile": {
+      "comment": "Line in the mapping editor's placeholder reference popover. The placeholder is an example file name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent list, single-file torrent: the file itself, e.g. %1$(example)@"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.serverGroup": {
+      "comment": "Group heading in the mapping editor's placeholder menu and reference, over the placeholders for the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.torrentGroup": {
+      "comment": "Group heading in the mapping editor's placeholder menu and reference, over the placeholders for the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent"
+          }
+        }
+      }
+    },
+    "mappingPlaceholders.userSummary": {
+      "comment": "Description of the {user} placeholder in the mapping editor's placeholder menu and reference.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server username (empty when unset)."
+          }
+        }
+      }
+    },
+    "mappingPresets.cyberduck.explanation": {
+      "comment": "Caption of the Open in Cyberduck item in the mapping editor's Presets menu. SFTP is a protocol name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the file or download folder over SFTP in Cyberduck."
+          }
+        }
+      }
+    },
+    "mappingPresets.cyberduck.label": {
+      "comment": "Item in the mapping editor's Presets menu. Cyberduck is an app name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Cyberduck"
+          }
+        }
+      }
+    },
+    "mappingPresets.defaultApp.explanation": {
+      "comment": "Caption of the Open with default app item in the mapping editor's Presets menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the file with its default macOS app (e.g. Music for mp3, TextEdit for txt)."
+          }
+        }
+      }
+    },
+    "mappingPresets.defaultApp.label": {
+      "comment": "Item in the mapping editor's Presets menu: open the file with its default app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with default app"
+          }
+        }
+      }
+    },
+    "mappingPresets.defaultApp.name": {
+      "comment": "Mapping name filled in when the Open with default app preset is picked and the name field is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default app"
+          }
+        }
+      }
+    },
+    "mappingPresets.finderLocal.explanation": {
+      "comment": "Caption of the Reveal in Finder (from local daemon) item in the mapping editor's Presets menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal the torrent's file or folder in Finder. The daemon runs on this Mac."
+          }
+        }
+      }
+    },
+    "mappingPresets.finderLocal.label": {
+      "comment": "Item in the mapping editor's Presets menu: a Finder template for a daemon running on this Mac.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in Finder (from local daemon)"
+          }
+        }
+      }
+    },
+    "mappingPresets.finderMounted.explanation": {
+      "comment": "Caption of the Reveal in Finder (mounted volume) item in the mapping editor's Presets menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal the file or folder in Finder. The daemon's download folder is mounted on this Mac."
+          }
+        }
+      }
+    },
+    "mappingPresets.finderMounted.label": {
+      "comment": "Item in the mapping editor's Presets menu: a Finder template for a download folder mounted as a network volume.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in Finder (mounted volume)"
+          }
+        }
+      }
+    },
+    "mappingPresets.swizzin.explanation": {
+      "comment": "Caption of the Open in Swizzin web item in the mapping editor's Presets menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the file in swizzin's web downloads view (basic auth)."
+          }
+        }
+      }
+    },
+    "mappingPresets.swizzin.label": {
+      "comment": "Item in the mapping editor's Presets menu. Swizzin is a product name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Swizzin web"
+          }
+        }
+      }
+    },
+    "mappingScope.allHelp": {
+      "comment": "Caption under the Applies to picker in the mapping editor when All Servers is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches every server, including servers you add later."
+          }
+        }
+      }
+    },
+    "mappingScope.label": {
+      "comment": "Label of the picker in the mapping editor that chooses which servers a mapping applies to. Also used as the accessibility label of the picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to"
+          }
+        }
+      }
+    },
+    "mappingScope.localHelp": {
+      "comment": "Help text under the server scope picker in the mapping editor when \"local servers\" is chosen. The address ranges are technical and stay as written.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches localhost and your local network: private addresses (10.x, 172.16.x to 172.31.x, 192.168.x), link-local addresses, and .local names. Includes servers you add later."
+          }
+        }
+      }
+    },
+    "mappingScope.noServersMessage": {
+      "comment": "Shown in the mapping editor in place of the server checklist when no server has been added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers configured yet."
+          }
+        }
+      }
+    },
+    "mappingScope.noneSelectedError": {
+      "comment": "Error in the mapping editor when Selected Servers is chosen but no server is ticked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select at least one server."
+          }
+        }
+      }
+    },
+    "mappingScope.option.all": {
+      "comment": "Option of the Applies to picker in the mapping editor: every server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Servers"
+          }
+        }
+      }
+    },
+    "mappingScope.option.local": {
+      "comment": "Option of the Applies to picker in the mapping editor: servers on this Mac or the local network.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Local Servers"
+          }
+        }
+      }
+    },
+    "mappingScope.option.remote": {
+      "comment": "Option of the Applies to picker in the mapping editor: servers outside the local network.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Remote Servers"
+          }
+        }
+      }
+    },
+    "mappingScope.option.selected": {
+      "comment": "Option of the Applies to picker in the mapping editor: only the servers ticked in a list below it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected Servers"
+          }
+        }
+      }
+    },
+    "mappingScope.remoteHelp": {
+      "comment": "Help text under the server scope picker in the mapping editor when \"remote servers\" is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches servers outside your local network, such as a seedbox or a public address. Includes servers you add later."
+          }
+        }
+      }
+    },
+    "mappingScope.selectedHelp": {
+      "comment": "Caption under the Applies to picker in the mapping editor when Selected Servers is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches only the servers you tick below."
+          }
+        }
+      }
+    },
+    "mappingsPrefs.addButton": {
+      "comment": "Button in the Mappings settings pane that opens the mapping editor for a new mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Mapping…"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.detailsHelp": {
+      "comment": "Tooltip of the info button on a row in the Mappings settings pane that opens the mapping editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapping Details"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.detailsLabel": {
+      "comment": "Accessibility label of the info button on a row in the Mappings settings pane. The placeholder is the mapping name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details for %1$(name)@"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.emptyMessage": {
+      "comment": "Shown in the Mappings settings pane when no mapping exists.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mappings yet."
+          }
+        }
+      }
+    },
+    "mappingsPrefs.errorAlert.okButton": {
+      "comment": "Button that dismisses the mapping error alert.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.errorAlert.title": {
+      "comment": "Title of the alert shown when a mapping could not be saved, duplicated or removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Update Mappings"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.menu.duplicate": {
+      "comment": "Context menu item on a mapping row in the Mappings settings pane that makes a copy of the mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.menu.edit": {
+      "comment": "Context menu item on a mapping row in the Mappings settings pane that opens the mapping editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit…"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.menu.remove": {
+      "comment": "Context menu item on a mapping row in the Mappings settings pane that asks to remove the mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.removeConfirmMessage": {
+      "comment": "Message of the confirmation shown before a mapping is removed. The placeholder is the mapping name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@” will be deleted. This can't be undone."
+          }
+        }
+      }
+    },
+    "mappingsPrefs.removeConfirmTitle": {
+      "comment": "Title of the confirmation shown before a mapping is removed, from the Mappings settings pane or the mapping editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Mapping?"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.scope.all": {
+      "comment": "Caption on a mapping row in the Mappings settings pane: the mapping applies to every server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Servers"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.scope.local": {
+      "comment": "Caption on a mapping row in the Mappings settings pane: the mapping applies to servers on this Mac or the local network.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Local Servers"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.scope.noServers": {
+      "comment": "Caption on a mapping row in the Mappings settings pane when it is limited to selected servers but none of them exist any more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers"
+          }
+        }
+      }
+    },
+    "mappingsPrefs.scope.remote": {
+      "comment": "Caption on a mapping row in the Mappings settings pane: the mapping applies to servers outside the local network.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Remote Servers"
+          }
+        }
+      }
+    },
+    "networkPrefs.blocklistToggle": {
+      "comment": "Toggle in the Network settings pane that blocks peers listed in an IP blocklist.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable blocklist"
+          }
+        }
+      }
+    },
+    "networkPrefs.blocklistURLField": {
+      "comment": "Label of the text field for the blocklist web address in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocklist URL"
+          }
+        }
+      }
+    },
+    "networkPrefs.connections.footer": {
+      "comment": "Footnote under the Connections section in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tests whether the listening port is reachable from the outside."
+          }
+        }
+      }
+    },
+    "networkPrefs.connections.sectionTitle": {
+      "comment": "Heading of the Connections section in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
+          }
+        }
+      }
+    },
+    "networkPrefs.encryption.preferred": {
+      "comment": "Option of the Encryption picker in the Network settings pane: use encryption when the peer supports it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefer encrypted"
+          }
+        }
+      }
+    },
+    "networkPrefs.encryption.required": {
+      "comment": "Option of the Encryption picker in the Network settings pane: only connect to peers that use encryption.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Require encrypted"
+          }
+        }
+      }
+    },
+    "networkPrefs.encryption.tolerated": {
+      "comment": "Option of the Encryption picker in the Network settings pane: prefer unencrypted connections.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow unencrypted"
+          }
+        }
+      }
+    },
+    "networkPrefs.encryptionLabel": {
+      "comment": "Label of the encryption picker in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encryption"
+          }
+        }
+      }
+    },
+    "networkPrefs.peerPortLabel": {
+      "comment": "Label of the number field for the incoming peer port in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer listening port"
+          }
+        }
+      }
+    },
+    "networkPrefs.portForwardingToggle": {
+      "comment": "Toggle in the Network settings pane that asks the router to forward the peer port. UPnP and NAT-PMP are protocol names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable UPnP/NAT-PMP port forwarding"
+          }
+        }
+      }
+    },
+    "networkPrefs.portStatus.closed": {
+      "comment": "Port status in the Network settings pane: the peer port is not reachable from the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
+          }
+        }
+      }
+    },
+    "networkPrefs.portStatus.notTested": {
+      "comment": "Port status in the Network settings pane before the port has been tested.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not tested"
+          }
+        }
+      }
+    },
+    "networkPrefs.portStatus.open": {
+      "comment": "Port status in the Network settings pane: the peer port is reachable from the internet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "networkPrefs.portStatus.testButton": {
+      "comment": "Button in the Network settings pane that checks whether the peer port is reachable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        }
+      }
+    },
+    "networkPrefs.portStatusLabel": {
+      "comment": "Label of the row in the Network settings pane that shows whether the peer port is reachable.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port status"
+          }
+        }
+      }
+    },
+    "networkPrefs.privacy.sectionTitle": {
+      "comment": "Heading of the Privacy section in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "networkPrefs.protocol.dhtToggle": {
+      "comment": "Toggle in the Network settings pane. DHT (distributed hash table) is a protocol name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable DHT"
+          }
+        }
+      }
+    },
+    "networkPrefs.protocol.lpdToggle": {
+      "comment": "Toggle in the Network settings pane. Local Peer Discovery and LPD are protocol names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Local Peer Discovery (LPD)"
+          }
+        }
+      }
+    },
+    "networkPrefs.protocol.pexToggle": {
+      "comment": "Toggle in the Network settings pane. Peer Exchange and PEX are protocol names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Peer Exchange (PEX)"
+          }
+        }
+      }
+    },
+    "networkPrefs.protocol.sectionTitle": {
+      "comment": "Heading of the Protocol section in the Network settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol"
+          }
+        }
+      }
+    },
+    "networkPrefs.protocol.utpToggle": {
+      "comment": "Toggle in the Network settings pane. µTP is a protocol name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable µTP"
+          }
+        }
+      }
+    },
+    "networkPrefs.randomPortToggle": {
+      "comment": "Toggle in the Network settings pane that picks a random peer port each time the daemon starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick random port on launch"
+          }
+        }
+      }
+    },
+    "preferences.mappingsHelp": {
+      "comment": "Explanation under the Mappings pane title in the Settings window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mapping tells the app how a server's download folders are reachable from this Mac, so the torrent context menu can open them in another app."
+          }
+        }
+      }
+    },
+    "preferences.sidebar.applicationSection": {
+      "comment": "Sidebar section in the Settings window over the panes for app settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        }
+      }
+    },
+    "preferences.sidebar.serverSection": {
+      "comment": "Sidebar section in the Settings window over the server settings panes, when no server is active.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "preferences.sidebar.serverSectionNamed": {
+      "comment": "Sidebar section in the Settings window over the panes for the active server's settings. The placeholder is the server label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server (%1$(name)@)"
+          }
+        }
+      }
+    },
+    "preferences.tab.developer": {
+      "comment": "Name of the Developer pane, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developer"
+          }
+        }
+      }
+    },
+    "preferences.tab.general": {
+      "comment": "Name of the General pane, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "preferences.tab.labels": {
+      "comment": "Name of the pane that sets torrent label colours, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "preferences.tab.mappings": {
+      "comment": "Name of the pane that lists mappings (rules for opening a server's download folders on this Mac), in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappings"
+          }
+        }
+      }
+    },
+    "preferences.tab.network": {
+      "comment": "Name of the Network pane, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        }
+      }
+    },
+    "preferences.tab.servers": {
+      "comment": "Name of the pane that lists saved servers, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
+    "preferences.tab.speed": {
+      "comment": "Name of the speed limits pane, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "preferences.tab.transfers": {
+      "comment": "Name of the transfers pane (download folder, seeding and queue), in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfers"
+          }
+        }
+      }
+    },
+    "preferences.tab.updates": {
+      "comment": "Name of the app updates pane, in the Settings window sidebar and as the pane title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
+    "serverEditor.addButton": {
+      "comment": "Confirm button of the server editor sheet when adding a server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Server"
+          }
+        }
+      }
+    },
+    "serverEditor.addTitle": {
+      "comment": "Title of the server editor sheet when adding a new server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Server"
+          }
+        }
+      }
+    },
+    "serverEditor.authentication.sectionTitle": {
+      "comment": "Heading of the Authentication section in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentication"
+          }
+        }
+      }
+    },
+    "serverEditor.connection.sectionTitle": {
+      "comment": "Heading of the Connection section in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection"
+          }
+        }
+      }
+    },
+    "serverEditor.duplicateHelp": {
+      "comment": "Tooltip of the Duplicate button in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a copy of this server"
+          }
+        }
+      }
+    },
+    "serverEditor.editTitle": {
+      "comment": "Title of the server editor sheet when editing a saved server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Server"
+          }
+        }
+      }
+    },
+    "serverEditor.hostField": {
+      "comment": "Label of the host name or IP address field in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host"
+          }
+        }
+      }
+    },
+    "serverEditor.httpsToggle": {
+      "comment": "Toggle in the server editor sheet that connects over HTTPS.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use HTTPS"
+          }
+        }
+      }
+    },
+    "serverEditor.keepPasswordButton": {
+      "comment": "Button in the server editor sheet that undoes Remove Saved Password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Saved Password"
+          }
+        }
+      }
+    },
+    "serverEditor.keepPasswordPlaceholder": {
+      "comment": "Placeholder of the password field in the server editor sheet when a password is already saved: leave it empty to keep that password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave blank to keep"
+          }
+        }
+      }
+    },
+    "serverEditor.labelField": {
+      "comment": "Label of the field for the server's display name in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        }
+      }
+    },
+    "serverEditor.labelPlaceholder": {
+      "comment": "Example placeholder in the server name field in the server editor sheet. NAS is a network storage box.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home NAS"
+          }
+        }
+      }
+    },
+    "serverEditor.optionalPlaceholder": {
+      "comment": "Placeholder of the username and password fields in the server editor sheet: the field can be left empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        }
+      }
+    },
+    "serverEditor.passwordField": {
+      "comment": "Label of the password field in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        }
+      }
+    },
+    "serverEditor.passwordRemovedCaption": {
+      "comment": "Caption in the server editor sheet after Remove Saved Password was clicked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved password will be removed when you save."
+          }
+        }
+      }
+    },
+    "serverEditor.portField": {
+      "comment": "Label of the port number field in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port"
+          }
+        }
+      }
+    },
+    "serverEditor.removePasswordButton": {
+      "comment": "Button in the server editor sheet that deletes the saved password from the Keychain on save.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Saved Password"
+          }
+        }
+      }
+    },
+    "serverEditor.rpcPathField": {
+      "comment": "Label of the field for the daemon's RPC address path in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RPC path"
+          }
+        }
+      }
+    },
+    "serverEditor.saveButton": {
+      "comment": "Confirm button of the server editor sheet when editing a server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "serverEditor.savePasswordError": {
+      "comment": "Error in the server editor sheet when the server was saved but the password could not be stored.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server was saved, but the password couldn't be updated in the Keychain."
+          }
+        }
+      }
+    },
+    "serverEditor.test.connected": {
+      "comment": "Result of the connection test in the server editor. First placeholder: the Transmission daemon version, such as 4.0.6; second: its RPC protocol version number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected · Transmission %1$(version)@ (RPC %2$(rpcVersion)lld)"
+          }
+        }
+      }
+    },
+    "serverEditor.test.invalidURL": {
+      "comment": "Result next to Test Connection in the server editor sheet when the host, port and path do not form a valid address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid URL"
+          }
+        }
+      }
+    },
+    "serverEditor.test.keychainError": {
+      "comment": "Result next to Test Connection in the server editor sheet when the saved password could not be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the saved password from the Keychain."
+          }
+        }
+      }
+    },
+    "serverEditor.testButton": {
+      "comment": "Button in the server editor sheet that tries to connect with the values entered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test Connection"
+          }
+        }
+      }
+    },
+    "serverEditor.usernameField": {
+      "comment": "Label of the username field in the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Username"
+          }
+        }
+      }
+    },
+    "serversPrefs.activeHelp": {
+      "comment": "Tooltip of the tick on the active server's row in the Servers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active server"
+          }
+        }
+      }
+    },
+    "serversPrefs.addButton": {
+      "comment": "Button in the Servers settings pane that opens the server editor for a new server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Server…"
+          }
+        }
+      }
+    },
+    "serversPrefs.detailsHelp": {
+      "comment": "Tooltip of the info button on a row in the Servers settings pane that opens the server editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Details"
+          }
+        }
+      }
+    },
+    "serversPrefs.detailsLabel": {
+      "comment": "Accessibility label of the info button on a row in the Servers settings pane. The placeholder is the server label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details for %1$(name)@"
+          }
+        }
+      }
+    },
+    "serversPrefs.duplicatePasswordError": {
+      "comment": "Error alert message when a server was duplicated but its saved password could not be copied.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The copy was created, but its saved password couldn't be copied."
+          }
+        }
+      }
+    },
+    "serversPrefs.emptyMessage": {
+      "comment": "Shown in the Servers settings pane when no server has been added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers yet."
+          }
+        }
+      }
+    },
+    "serversPrefs.errorAlert.okButton": {
+      "comment": "Button that dismisses the server error alert.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "serversPrefs.errorAlert.title": {
+      "comment": "Title of the alert shown when a server could not be activated, duplicated or removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't Update Servers"
+          }
+        }
+      }
+    },
+    "serversPrefs.menu.duplicate": {
+      "comment": "Context menu item on a server row in the Servers settings pane that makes a copy of the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        }
+      }
+    },
+    "serversPrefs.menu.edit": {
+      "comment": "Context menu item on a server row in the Servers settings pane that opens the server editor.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit…"
+          }
+        }
+      }
+    },
+    "serversPrefs.menu.makeActive": {
+      "comment": "Context menu item on a server row in the Servers settings pane that connects to that server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make Active"
+          }
+        }
+      }
+    },
+    "serversPrefs.menu.remove": {
+      "comment": "Context menu item on a server row in the Servers settings pane that asks to remove the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "serversPrefs.removeConfirmMessage": {
+      "comment": "Message of the confirmation shown before a server is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The saved password will be deleted. Torrents on the daemon are not affected."
+          }
+        }
+      }
+    },
+    "serversPrefs.removeConfirmTitle": {
+      "comment": "Title of the confirmation shown before a server is removed, from the Servers settings pane or the server editor sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Server?"
+          }
+        }
+      }
+    },
+    "serversPrefs.sectionTitle": {
+      "comment": "Heading of the server list in the Servers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
+    "sessionNotConnected.message": {
+      "comment": "Message under Not Connected in the Speed, Transfers and Network settings panes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to a server to change these settings."
+          }
+        }
+      }
+    },
+    "sessionNotConnected.title": {
+      "comment": "Title shown in the Speed, Transfers and Network settings panes when no server is connected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Connected"
+          }
+        }
+      }
+    },
+    "speedPrefs.downLimitLabel": {
+      "comment": "Label of the number field for the global download speed limit in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download limit"
+          }
+        }
+      }
+    },
+    "speedPrefs.downLimitToggle": {
+      "comment": "Toggle in the Speed settings pane that turns on the global download speed limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable global download limit"
+          }
+        }
+      }
+    },
+    "speedPrefs.global.footer": {
+      "comment": "Footnote under the global speed limits section in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applied to every torrent unless it overrides them."
+          }
+        }
+      }
+    },
+    "speedPrefs.global.sectionTitle": {
+      "comment": "Heading of the global speed limits section in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global Limits"
+          }
+        }
+      }
+    },
+    "speedPrefs.turtle.footer": {
+      "comment": "Footnote under the turtle limits section in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle speed limits override the global limits while active."
+          }
+        }
+      }
+    },
+    "speedPrefs.turtle.sectionTitle": {
+      "comment": "Heading of the turtle limits section in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle Schedule"
+          }
+        }
+      }
+    },
+    "speedPrefs.turtleDownLabel": {
+      "comment": "Label of the number field for the turtle download speed limit in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle download"
+          }
+        }
+      }
+    },
+    "speedPrefs.turtleScheduleToggle": {
+      "comment": "Toggle in the Speed settings pane that turns the turtle limits on automatically at set times.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable scheduled turtle times"
+          }
+        }
+      }
+    },
+    "speedPrefs.turtleToggle": {
+      "comment": "Toggle in the Speed settings pane that turns on the alternative speed limits. Turtle is Transmission's name for these slower limits.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable alternative (turtle) speed limits"
+          }
+        }
+      }
+    },
+    "speedPrefs.turtleUpLabel": {
+      "comment": "Label of the number field for the turtle upload speed limit in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle upload"
+          }
+        }
+      }
+    },
+    "speedPrefs.upLimitLabel": {
+      "comment": "Label of the number field for the global upload speed limit in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload limit"
+          }
+        }
+      }
+    },
+    "speedPrefs.upLimitToggle": {
+      "comment": "Toggle in the Speed settings pane that turns on the global upload speed limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable global upload limit"
+          }
+        }
+      }
+    },
+    "tagsPrefs.emptyMessage": {
+      "comment": "Message under No Labels in the Labels settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a label to a torrent and it appears here, ready for a colour."
+          }
+        }
+      }
+    },
+    "tagsPrefs.emptyTitle": {
+      "comment": "Title shown in the Labels settings pane when no torrent has a label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Labels"
+          }
+        }
+      }
+    },
+    "tagsPrefs.noColourLabel": {
+      "comment": "Accessibility label of the colour button that clears a label's colour in the Labels settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Colour"
+          }
+        }
+      }
+    },
+    "tagsPrefs.sectionTitle": {
+      "comment": "Heading of the list of labels and their colour pickers in the Labels settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label Colours"
+          }
+        }
+      }
+    },
+    "transfersPrefs.defaultFolderLabel": {
+      "comment": "Label of the default download folder field in the Transfers settings pane. Also used as the accessibility label of the field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default folder"
+          }
+        }
+      }
+    },
+    "transfersPrefs.downloadQueueLabel": {
+      "comment": "Label of the number field for the download queue size in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download queue"
+          }
+        }
+      }
+    },
+    "transfersPrefs.downloadQueueToggle": {
+      "comment": "Toggle in the Transfers settings pane that limits how many torrents download at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit simultaneous downloads"
+          }
+        }
+      }
+    },
+    "transfersPrefs.downloads.footer": {
+      "comment": "Footnote under the Downloads section in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New torrents go here unless you pick another destination."
+          }
+        }
+      }
+    },
+    "transfersPrefs.downloads.sectionTitle": {
+      "comment": "Heading of the Downloads section in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads"
+          }
+        }
+      }
+    },
+    "transfersPrefs.idleForLabel": {
+      "comment": "Label of the number field, in minutes, for the idle seeding limit in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idle for"
+          }
+        }
+      }
+    },
+    "transfersPrefs.idleSeedingToggle": {
+      "comment": "Toggle in the Transfers settings pane that stops seeding after a torrent has had no activity for a while.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop seeding when idle"
+          }
+        }
+      }
+    },
+    "transfersPrefs.queue.footer": {
+      "comment": "Footnote under the Queue section in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many torrents transfer at once. Stalled torrents don't use a slot."
+          }
+        }
+      }
+    },
+    "transfersPrefs.queue.sectionTitle": {
+      "comment": "Heading of the Queue section in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queue"
+          }
+        }
+      }
+    },
+    "transfersPrefs.ratioLabel": {
+      "comment": "Label of the number field for the seeding ratio limit in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "transfersPrefs.seedQueueLabel": {
+      "comment": "Label of the number field for the seed queue size in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seed queue"
+          }
+        }
+      }
+    },
+    "transfersPrefs.seedQueueToggle": {
+      "comment": "Toggle in the Transfers settings pane that limits how many torrents seed at once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit simultaneous seeds"
+          }
+        }
+      }
+    },
+    "transfersPrefs.seedRatioToggle": {
+      "comment": "Toggle in the Transfers settings pane that stops seeding once a torrent reaches an upload ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop seeding at ratio"
+          }
+        }
+      }
+    },
+    "transfersPrefs.seeding.footer": {
+      "comment": "Footnote under the seeding section in the Transfers settings pane. “use global” is the torrent setting that follows these defaults.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The defaults applied to torrents set to “use global”."
+          }
+        }
+      }
+    },
+    "transfersPrefs.seeding.sectionTitle": {
+      "comment": "Heading of the global seeding defaults section in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Global Seeding Defaults"
+          }
+        }
+      }
+    },
+    "transfersPrefs.stalledAfterLabel": {
+      "comment": "Label of the number field, in minutes, after which an inactive torrent counts as stalled, in the Transfers settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stalled after"
+          }
+        }
+      }
+    },
+    "transfersPrefs.stalledToggle": {
+      "comment": "Toggle in the Transfers settings pane that stops counting inactive torrents against the queue.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treat idle torrents as stalled"
+          }
+        }
+      }
+    },
+    "turtleSchedule.activeDaysLabel": {
+      "comment": "Label of the weekday buttons for the scheduled turtle speed limits in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active days"
+          }
+        }
+      }
+    },
+    "turtleSchedule.activeWindowLabel": {
+      "comment": "Label of the start and end time fields for the scheduled turtle speed limits in the Speed settings pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active window"
+          }
+        }
+      }
+    },
+    "updatesPrefs.checkOnStartupToggle": {
+      "comment": "Toggle in the Updates settings pane that checks for a new app version at launch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for updates on startup"
+          }
+        }
+      }
+    },
+    "updatesPrefs.prereleasesToggle": {
+      "comment": "Toggle in the Updates settings pane that also offers beta versions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include pre-release versions"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

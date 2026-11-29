@@ -13,11 +13,15 @@ enum PriorityOption: String, AppEnum, CaseIterable, Sendable {
     case normal
     case high
 
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Priority")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("priority.typeName", defaultValue: "Priority", table: "Intents"))
     static let caseDisplayRepresentations: [PriorityOption: DisplayRepresentation] = [
-        .low: "Low",
-        .normal: "Normal",
-        .high: "High",
+        .low: DisplayRepresentation(
+            title: LocalizedStringResource("priority.low", defaultValue: "Low", table: "Intents")),
+        .normal: DisplayRepresentation(
+            title: LocalizedStringResource("priority.normal", defaultValue: "Normal", table: "Intents")),
+        .high: DisplayRepresentation(
+            title: LocalizedStringResource("priority.high", defaultValue: "High", table: "Intents")),
     ]
 
     var domain: TorrentPriority {

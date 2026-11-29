@@ -1,0 +1,864 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "addTorrent.addButton": {
+      "comment": "Confirm button of the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "addTorrent.addingButton": {
+      "comment": "Confirm button of the Add Torrent sheet while the torrent is being added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding…"
+          }
+        }
+      }
+    },
+    "addTorrent.deleteSourceFileToggle": {
+      "comment": "Toggle in the Add Torrent sheet that deletes the .torrent file from disk once the torrent is added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete .torrent file after adding"
+          }
+        }
+      }
+    },
+    "addTorrent.destinationLabel": {
+      "comment": "Label of the download folder field in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination"
+          }
+        }
+      }
+    },
+    "addTorrent.files.clearFilterLabel": {
+      "comment": "Accessibility label of the button that clears the file filter in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear file filter"
+          }
+        }
+      }
+    },
+    "addTorrent.files.clearSelectionLabel": {
+      "comment": "Accessibility label of the button that clears the selection in the Add Torrent file list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear selection"
+          }
+        }
+      }
+    },
+    "addTorrent.files.collapseFolderLabel": {
+      "comment": "Accessibility label of the disclosure button on an expanded folder in the Add Torrent file list. The placeholder is the folder name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapse folder %1$(name)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.collapsedValue": {
+      "comment": "Accessibility value of the file list toggle in the Add Torrent sheet when the list is hidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "addTorrent.files.downloadAllButton": {
+      "comment": "Button that marks every file in the torrent for download.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download All"
+          }
+        }
+      }
+    },
+    "addTorrent.files.downloadFileLabel": {
+      "comment": "Accessibility label of the checkbox that includes a file in the download, in the Add Torrent file list. The placeholder is the file path inside the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %1$(path)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.downloadFolderLabel": {
+      "comment": "Accessibility label of the checkbox that includes a whole folder in the download, in the Add Torrent file list. The placeholder is the folder name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download folder %1$(name)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.downloadNoneButton": {
+      "comment": "Button that marks no file in the torrent for download (the opposite of Download All).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "addTorrent.files.downloadSelectedButton": {
+      "comment": "Button or menu item that marks the selected files for download.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "addTorrent.files.expandFolderLabel": {
+      "comment": "Accessibility label of the disclosure button on a collapsed folder in the Add Torrent file list. The placeholder is the folder name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expand folder %1$(name)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.expandedValue": {
+      "comment": "Accessibility value of the file list toggle in the Add Torrent sheet when the list is shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "addTorrent.files.filePriorityLabel": {
+      "comment": "Accessibility label of the priority control on a file row in the Add Torrent file list. The placeholder is the file path inside the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority for %1$(path)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.filterPlaceholder": {
+      "comment": "Placeholder of the search field that filters the Add Torrent file list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter Files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.folderPriorityLabel": {
+      "comment": "Accessibility label of the priority control on a folder row in the Add Torrent file list. The placeholder is the folder name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority for folder %1$(name)@"
+          }
+        }
+      }
+    },
+    "addTorrent.files.folderState.all": {
+      "comment": "Accessibility value of a folder checkbox in the Add Torrent file list when every file in it will be downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.folderState.none": {
+      "comment": "Accessibility value of a folder checkbox in the Add Torrent file list when no file in it will be downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.folderState.some": {
+      "comment": "Accessibility value of a folder checkbox in the Add Torrent file list when only some files in it will be downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.hideHelp": {
+      "comment": "Tooltip of the button that collapses the file list in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the file list"
+          }
+        }
+      }
+    },
+    "addTorrent.files.hideLabel": {
+      "comment": "Accessibility label of the button that collapses the file list in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.noFilterMatches": {
+      "comment": "Shown in the Add Torrent file list when the filter matches no file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No files match the filter."
+          }
+        }
+      }
+    },
+    "addTorrent.files.noneSelectedWarning": {
+      "comment": "Warning in the Add Torrent sheet when every file is skipped.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No files selected. The torrent will be added with every file skipped."
+          }
+        }
+      }
+    },
+    "addTorrent.files.priorityMenu": {
+      "comment": "Menu that sets the download priority of the selected files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "addTorrent.files.sectionTitle": {
+      "comment": "Heading of the file list section in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.selectedCount": {
+      "comment": "Number of selected rows in the Add Torrent file list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld file selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld files selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "addTorrent.files.showHelp": {
+      "comment": "Tooltip of the button that expands the file list in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the file list"
+          }
+        }
+      }
+    },
+    "addTorrent.files.showLabel": {
+      "comment": "Accessibility label of the button that expands the file list in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show files"
+          }
+        }
+      }
+    },
+    "addTorrent.files.skipSelectedButton": {
+      "comment": "Button or menu item that marks the selected files as not downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "addTorrent.files.summary": {
+      "comment": "Summary under the Add Torrent file list: files to download, files in the torrent, and the formatted download size (for example 1.2 GB).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files: %1$(wanted)lld of %2$(total)lld, %3$(size)@"
+          }
+        }
+      }
+    },
+    "addTorrent.labelsHelp": {
+      "comment": "Tooltip of the torrent labels field in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type a label and press Return, or pick one from the list."
+          }
+        }
+      }
+    },
+    "addTorrent.labelsLabel": {
+      "comment": "Label of the torrent labels field in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "addTorrent.link.placeholder": {
+      "comment": "Placeholder of the link field in the Add Torrent sheet. The placeholders are example links (magnet:… and https://…) and are not translated.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(magnetExample)@ or %2$(webExample)@"
+          }
+        }
+      }
+    },
+    "addTorrent.link.sectionTitle": {
+      "comment": "Heading of the section that takes a magnet link or web address in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet Link or URL"
+          }
+        }
+      }
+    },
+    "addTorrent.priorityLabel": {
+      "comment": "Label of the torrent priority picker in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "addTorrent.source.file": {
+      "comment": "Segment in the Add Torrent sheet for adding from a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File"
+          }
+        }
+      }
+    },
+    "addTorrent.source.link": {
+      "comment": "Segment in the Add Torrent sheet for adding from a magnet link or web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet / URL"
+          }
+        }
+      }
+    },
+    "addTorrent.startWhenAddedToggle": {
+      "comment": "Toggle in the Add Torrent sheet that starts the torrent straight away.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start when added"
+          }
+        }
+      }
+    },
+    "addTorrent.title": {
+      "comment": "Title of the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Torrent"
+          }
+        }
+      }
+    },
+    "addTorrent.torrentFile.chooseButton": {
+      "comment": "Button that opens a file picker for a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose…"
+          }
+        }
+      }
+    },
+    "addTorrent.torrentFile.noFileSelected": {
+      "comment": "Shown in the Add Torrent sheet before a .torrent file is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No file selected"
+          }
+        }
+      }
+    },
+    "addTorrent.torrentFile.readingLabel": {
+      "comment": "Accessibility label of the spinner shown while a .torrent file is read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading torrent file"
+          }
+        }
+      }
+    },
+    "addTorrent.torrentFile.sectionTitle": {
+      "comment": "Heading of the section that picks a .torrent file in the Add Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent File"
+          }
+        }
+      }
+    },
+    "editLabels.applyButton": {
+      "comment": "Confirm button of the Edit Labels sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "editLabels.applyingButton": {
+      "comment": "Confirm button of the Edit Labels sheet while the change is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying…"
+          }
+        }
+      }
+    },
+    "editLabels.selectedCount": {
+      "comment": "Subtitle of the Edit Labels sheet: how many torrents the change applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrent selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrents selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "editLabels.title": {
+      "comment": "Title of the sheet that edits the labels of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Labels"
+          }
+        }
+      }
+    },
+    "renameTorrent.nameField": {
+      "comment": "Accessibility label of the name field in the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "renameTorrent.namePlaceholder": {
+      "comment": "Placeholder of the name field in the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Name"
+          }
+        }
+      }
+    },
+    "renameTorrent.renameButton": {
+      "comment": "Confirm button of the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
+    "renameTorrent.renamingButton": {
+      "comment": "Confirm button of the Rename Torrent sheet while the rename is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renaming…"
+          }
+        }
+      }
+    },
+    "renameTorrent.slashError": {
+      "comment": "Error under the name field in the Rename Torrent sheet when the name contains a slash.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name can't contain “/”."
+          }
+        }
+      }
+    },
+    "renameTorrent.title": {
+      "comment": "Title of the sheet that renames a torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Torrent"
+          }
+        }
+      }
+    },
+    "setLocation.alreadyThereMessage": {
+      "comment": "Shown in the Set Location sheet when the chosen folder is the current one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already at this location."
+          }
+        }
+      }
+    },
+    "setLocation.applyButton": {
+      "comment": "Confirm button of the Set Location sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "setLocation.applyingButton": {
+      "comment": "Confirm button of the Set Location sheet while the change is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying…"
+          }
+        }
+      }
+    },
+    "setLocation.keepDataCaption": {
+      "comment": "Caption under the move toggle in the Set Location sheet when files will not be moved. SSH is the remote login tool.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only use this if you already moved the files yourself (e.g. via SSH). Otherwise the torrents will error."
+          }
+        }
+      }
+    },
+    "setLocation.mixedWarning": {
+      "comment": "Warning in the Set Location sheet when the selected torrents are in different folders.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying this sets every torrent to the same location."
+          }
+        }
+      }
+    },
+    "setLocation.moveDataCaption": {
+      "comment": "Caption under the move toggle in the Set Location sheet when files will be moved.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmission moves the existing files for you."
+          }
+        }
+      }
+    },
+    "setLocation.moveDataToggle": {
+      "comment": "Toggle in the Set Location sheet that moves the downloaded files as well.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move data to the new location"
+          }
+        }
+      }
+    },
+    "setLocation.subtitle": {
+      "comment": "Subtitle of the Set Location sheet: how many torrents the change applies to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrent selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld torrents selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "setLocation.subtitleMixed": {
+      "comment": "Subtitle of the Set Location sheet when the selected torrents are in different folders. First number: torrents selected; second: how many different folders they are in (always 2 or more).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@torrents@ selected · in %2$#@folders@"
+          },
+          "substitutions": {
+            "torrents": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrent"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrents"
+                    }
+                  }
+                }
+              }
+            },
+            "folders": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld different folder"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld different folders"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "setLocation.title": {
+      "comment": "Title of the sheet that changes where the selected torrents keep their data.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

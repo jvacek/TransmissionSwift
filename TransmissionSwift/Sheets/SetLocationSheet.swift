@@ -28,14 +28,14 @@ struct SetLocationSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Set Location")
+            Text(.Sheets.setLocationTitle)
                 .font(.headline)
             Text(subtitle)
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
             if isMixed {
-                Text("Applying this sets every torrent to the same location.")
+                Text(.Sheets.setLocationMixedWarning)
                     .font(.caption)
                     .foregroundStyle(.orange)
                     .lineLimit(nil)
@@ -53,7 +53,7 @@ struct SetLocationSheet: View {
             )
 
             VStack(alignment: .leading, spacing: 4) {
-                Toggle("Move data to the new location", isOn: $moveData)
+                Toggle(.Sheets.setLocationMoveDataToggle, isOn: $moveData)
                     .disabled(isSaving)
                 Text(moveCaption)
                     .font(.caption)
@@ -63,7 +63,7 @@ struct SetLocationSheet: View {
             }
 
             if isNoOp {
-                Text("Already at this location.")
+                Text(.Sheets.setLocationAlreadyThereMessage)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -77,8 +77,8 @@ struct SetLocationSheet: View {
             }
 
             SheetButtonRow(
-                "Apply",
-                busyTitle: "Applying…",
+                .Sheets.setLocationApplyButton,
+                busyTitle: .Sheets.setLocationApplyingButton,
                 isBusy: isSaving,
                 canConfirm: canApply,
                 onCancel: { isPresented = false },
@@ -99,19 +99,14 @@ struct SetLocationSheet: View {
         }
     }
 
-    private var subtitle: String {
-        let selected = String(localized: "\(ids.count) torrents selected")
-        guard isMixed else { return selected }
-        let folders = String(localized: "in \(distinctCount) different folders")
-        return "\(selected) · \(folders)"
+    private var subtitle: LocalizedStringResource {
+        isMixed
+            ? .Sheets.setLocationSubtitleMixed(torrents: ids.count, folders: distinctCount)
+            : .Sheets.setLocationSubtitle(count: ids.count)
     }
 
-    private var moveCaption: String {
-        if moveData {
-            return String(localized: "Transmission moves the existing files for you.")
-        }
-        return
-            "Only use this if you already moved the files yourself (e.g. via SSH). Otherwise the torrents will error."
+    private var moveCaption: LocalizedStringResource {
+        moveData ? .Sheets.setLocationMoveDataCaption : .Sheets.setLocationKeepDataCaption
     }
 
     private var resolvedLocation: String {

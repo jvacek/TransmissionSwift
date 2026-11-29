@@ -1,0 +1,1360 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "addTracker.addButton": {
+      "comment": "Confirm button of the Add Tracker sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "addTracker.addHint": {
+      "comment": "Hint under the title of the Add Tracker sheet. The placeholder is an example URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The announce URL, e.g. %1$(example)@"
+          }
+        }
+      }
+    },
+    "addTracker.addTitle": {
+      "comment": "Title of the sheet that adds a tracker to a torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Tracker"
+          }
+        }
+      }
+    },
+    "addTracker.addingButton": {
+      "comment": "Confirm button of the Add Tracker sheet while the tracker is being added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding…"
+          }
+        }
+      }
+    },
+    "addTracker.changeButton": {
+      "comment": "Confirm button of the sheet that changes a tracker's announce URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
+          }
+        }
+      }
+    },
+    "addTracker.changeHint": {
+      "comment": "Hint under the title of the sheet that changes a tracker's announce URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The new announce URL for this tracker. It keeps its tier."
+          }
+        }
+      }
+    },
+    "addTracker.changeTitle": {
+      "comment": "Title of the sheet that changes the announce URL of an existing tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Tracker URL"
+          }
+        }
+      }
+    },
+    "addTracker.changingButton": {
+      "comment": "Confirm button of the Change Announce URL sheet while the change is being sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing…"
+          }
+        }
+      }
+    },
+    "addTracker.duplicateError": {
+      "comment": "Error in the Add Tracker sheet when the torrent already has a tracker with this URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This tracker is already in the list."
+          }
+        }
+      }
+    },
+    "addTracker.emptyError": {
+      "comment": "Error in the Add Tracker sheet when the announce URL field is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an announce URL."
+          }
+        }
+      }
+    },
+    "addTracker.invalidError": {
+      "comment": "Error in the Add Tracker sheet when the text is not a full URL. The placeholder is an example URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a full announce URL, like %1$(example)@."
+          }
+        }
+      }
+    },
+    "addTracker.privateNote": {
+      "comment": "Note in the Add Tracker sheet for a private torrent, explaining which announce URL to use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the announce URL from the tracker you got this torrent from. Another tracker won't have this torrent, and a public one won't count toward your ratio."
+          }
+        }
+      }
+    },
+    "addTracker.unchangedError": {
+      "comment": "Error in the sheet that changes a tracker's announce URL when the new URL is the same as the old one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a different announce URL."
+          }
+        }
+      }
+    },
+    "addTracker.urlField": {
+      "comment": "Placeholder of the announce URL field in the Add Tracker sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce URL"
+          }
+        }
+      }
+    },
+    "files.downloadFileLabel": {
+      "comment": "Accessibility label of the download checkbox on a file row in the inspector's Files tab. The placeholder is the file path inside the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download %1$(path)@"
+          }
+        }
+      }
+    },
+    "files.downloadSelectedMenuItem": {
+      "comment": "Context menu item in the inspector's Files tab that marks the selected files for download.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Selected"
+          }
+        }
+      }
+    },
+    "files.downloadToggle": {
+      "comment": "Checkbox on a file row in the inspector's Files tab that marks the file for download. The label is hidden on screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "files.fileCount": {
+      "comment": "Caption above the file list in the inspector's Files tab: how many files the torrent has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "files.filePriorityLabel": {
+      "comment": "Accessibility label of the priority control on a file row in the inspector's Files tab. The placeholder is the file path inside the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority for %1$(path)@"
+          }
+        }
+      }
+    },
+    "files.noMappingsMenuItem": {
+      "comment": "Disabled context menu item in the inspector's Files tab, shown when no file mapping (a rule for opening downloaded files locally) is set up for this server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No file mappings configured"
+          }
+        }
+      }
+    },
+    "files.openWithMenuItem": {
+      "comment": "Context menu item in the inspector's Files tab that opens the file through a file mapping. The placeholder is the name the user gave the mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with %1$(name)@"
+          }
+        }
+      }
+    },
+    "files.order.ascending": {
+      "comment": "Sort order choice in the sort menu of the inspector's Files tab: smallest or A first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascending"
+          }
+        }
+      }
+    },
+    "files.order.descending": {
+      "comment": "Sort order choice in the sort menu of the inspector's Files tab: largest or Z first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descending"
+          }
+        }
+      }
+    },
+    "files.orderPicker": {
+      "comment": "Label of the sort order choices (ascending or descending) inside the sort menu of the inspector's Files tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        }
+      }
+    },
+    "files.priorityMenu": {
+      "comment": "Context menu submenu in the inspector's Files tab that sets the download priority of the selected files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "files.revealInMenuItem": {
+      "comment": "Context menu item in the inspector's Files tab that shows the file in Finder through a file mapping. The placeholder is the name the user gave the mapping.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in %1$(name)@"
+          }
+        }
+      }
+    },
+    "files.skipSelectedMenuItem": {
+      "comment": "Context menu item in the inspector's Files tab that marks the selected files as not downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't Download Selected"
+          }
+        }
+      }
+    },
+    "files.sortByPicker": {
+      "comment": "Label of the sort key choices inside the sort menu of the inspector's Files tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort By"
+          }
+        }
+      }
+    },
+    "files.sortHelp": {
+      "comment": "Tooltip of the sort menu button in the inspector's Files tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort files"
+          }
+        }
+      }
+    },
+    "files.sortKey.name": {
+      "comment": "Sort key choice in the sort menu of the inspector's Files tab: sort by file name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "files.sortKey.priority": {
+      "comment": "Sort key choice in the sort menu of the inspector's Files tab: sort by download priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "files.sortKey.progress": {
+      "comment": "Sort key choice in the sort menu of the inspector's Files tab: sort by how much of the file is downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "files.sortKey.size": {
+      "comment": "Sort key choice in the sort menu of the inspector's Files tab: sort by file size.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "files.sortMenu.name": {
+      "comment": "Title of the sort menu in the inspector Files tab when files are sorted by name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by Name"
+          }
+        }
+      }
+    },
+    "files.sortMenu.priority": {
+      "comment": "Title of the sort menu in the inspector Files tab when files are sorted by priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by Priority"
+          }
+        }
+      }
+    },
+    "files.sortMenu.progress": {
+      "comment": "Title of the sort menu in the inspector Files tab when files are sorted by progress.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by Progress"
+          }
+        }
+      }
+    },
+    "files.sortMenu.size": {
+      "comment": "Title of the sort menu in the inspector Files tab when files are sorted by size.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort by Size"
+          }
+        }
+      }
+    },
+    "general.addedLabel": {
+      "comment": "Row label in the inspector's General tab next to the date the torrent was added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added"
+          }
+        }
+      }
+    },
+    "general.commentLabel": {
+      "comment": "Row label in the inspector's General tab next to the comment stored in the .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment"
+          }
+        }
+      }
+    },
+    "general.createdLabel": {
+      "comment": "Row label in the inspector's General tab next to the date the .torrent file was created.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        }
+      }
+    },
+    "general.creatorLabel": {
+      "comment": "Row label in the inspector's General tab next to the program that created the .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creator"
+          }
+        }
+      }
+    },
+    "general.downloadSpeedLabel": {
+      "comment": "Row label in the inspector's General tab next to the current download speed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "general.downloadedLabel": {
+      "comment": "Row label in the inspector's General tab next to the total amount downloaded so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "general.editLabelsHelp": {
+      "comment": "Tooltip of the tag button in the Labels row of the inspector's General tab. Opens the Edit Labels sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Labels…"
+          }
+        }
+      }
+    },
+    "general.editLabelsLabel": {
+      "comment": "Accessibility label of the tag button in the Labels row of the inspector's General tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Labels"
+          }
+        }
+      }
+    },
+    "general.hashLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent's info hash.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hash"
+          }
+        }
+      }
+    },
+    "general.labelsLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent's labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "general.lastActivityLabel": {
+      "comment": "Row label in the inspector's General tab next to when data was last sent or received (for example 5 minutes ago).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last activity"
+          }
+        }
+      }
+    },
+    "general.location.sectionTitle": {
+      "comment": "Heading of the section in the inspector's General tab with the download folder, labels and priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location & Labels"
+          }
+        }
+      }
+    },
+    "general.locationLabel": {
+      "comment": "Row label in the inspector's General tab next to the folder the torrent's data is stored in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        }
+      }
+    },
+    "general.magnetLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent's magnet link.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnet"
+          }
+        }
+      }
+    },
+    "general.metadata.sectionTitle": {
+      "comment": "Heading of the section in the inspector's General tab with fixed facts about the torrent (size, pieces, hash).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metadata"
+          }
+        }
+      }
+    },
+    "general.nameLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "general.noCommentValue": {
+      "comment": "Shown in the Comment row of the inspector's General tab when the torrent has no comment.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "general.noLabelsValue": {
+      "comment": "Shown in the Labels row of the inspector's General tab when the torrent has no labels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "general.noMagnetValue": {
+      "comment": "Shown in the Magnet row of the inspector's General tab when no magnet link is available.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "general.peers.connectedCount": {
+      "comment": "Part of the Peers row in the inspector's General tab: peers connected now out of all peers known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(connected)lld connected of %2$(available)lld"
+          }
+        }
+      }
+    },
+    "general.peers.seedCount": {
+      "comment": "Part of the Peers row in the inspector's General tab: number of connected peers that have the whole torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seeds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "general.peersLabel": {
+      "comment": "Row label in the inspector's General tab next to the peer and seed counts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peers"
+          }
+        }
+      }
+    },
+    "general.piecesLabel": {
+      "comment": "Row label in the inspector's General tab next to the number and size of pieces (for example 1,024 × 4 MB).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pieces"
+          }
+        }
+      }
+    },
+    "general.priorityAccessibilityLabel": {
+      "comment": "Accessibility label of the Priority row in the inspector's General tab. The placeholder is the current priority (for example High).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority: %1$(priority)@"
+          }
+        }
+      }
+    },
+    "general.priorityLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent priority picker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "general.priorityPicker": {
+      "comment": "Label of the torrent priority pop-up menu in the inspector's General tab. Hidden on screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "general.privateLabel": {
+      "comment": "Row label in the inspector's General tab next to Yes or No: whether the torrent is private (tracker only, no DHT or PEX).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private"
+          }
+        }
+      }
+    },
+    "general.progress.pieceCount": {
+      "comment": "Part of the progress caption in the inspector's General tab: pieces downloaded out of all pieces in the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(have)lld of %2$#@total@"
+          },
+          "substitutions": {
+            "total": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld piece"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld pieces"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "general.progress.sizeCaption": {
+      "comment": "Part of the progress caption in the inspector's General tab. The placeholders are the formatted amount downloaded and the formatted total size (for example 1.2 GB of 4 GB).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(downloaded)@ of %2$(total)@"
+          }
+        }
+      }
+    },
+    "general.ratioLabel": {
+      "comment": "Row label in the inspector's General tab next to the upload to download ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "general.renameHelp": {
+      "comment": "Tooltip of the pencil button next to the torrent name in the inspector's General tab. Opens the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "general.renameLabel": {
+      "comment": "Accessibility label of the pencil button next to the torrent name in the inspector's General tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Torrent"
+          }
+        }
+      }
+    },
+    "general.setLocationHelp": {
+      "comment": "Tooltip of the folder button next to the location in the inspector's General tab. Opens the Set Location sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location…"
+          }
+        }
+      }
+    },
+    "general.setLocationLabel": {
+      "comment": "Accessibility label of the folder button next to the location in the inspector's General tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location"
+          }
+        }
+      }
+    },
+    "general.sizeLabel": {
+      "comment": "Row label in the inspector's General tab next to the total size of the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "general.stateLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent's status badge (for example Downloading or Paused).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "State"
+          }
+        }
+      }
+    },
+    "general.timeLeftLabel": {
+      "comment": "Row label in the inspector's General tab next to the estimated time until the download finishes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time left"
+          }
+        }
+      }
+    },
+    "general.trackerLabel": {
+      "comment": "Row label in the inspector's General tab next to the torrent's main tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
+        }
+      }
+    },
+    "general.transfer.sectionTitle": {
+      "comment": "Heading of the transfer section (speeds, ratio, peers) in the inspector's General tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer"
+          }
+        }
+      }
+    },
+    "general.uploadSpeedLabel": {
+      "comment": "Row label in the inspector's General tab next to the current upload speed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload"
+          }
+        }
+      }
+    },
+    "general.uploadedLabel": {
+      "comment": "Row label in the inspector's General tab next to the total amount uploaded so far.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaded"
+          }
+        }
+      }
+    },
+    "noSelection.message": {
+      "comment": "Message of the inspector's empty state when no torrent is selected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a torrent to see its details."
+          }
+        }
+      }
+    },
+    "noSelection.title": {
+      "comment": "Title of the inspector's empty state when no torrent is selected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Selection"
+          }
+        }
+      }
+    },
+    "peers.empty.message": {
+      "comment": "Message of the empty state in the inspector's Peers tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No peers are connected right now."
+          }
+        }
+      }
+    },
+    "peers.empty.title": {
+      "comment": "Title of the empty state in the inspector's Peers tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Peers"
+          }
+        }
+      }
+    },
+    "peers.peerColumn": {
+      "comment": "Column header in the inspector's Peers tab for the peer's address and client.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer"
+          }
+        }
+      }
+    },
+    "peers.speedAccessibilityLabel": {
+      "comment": "Accessibility label of a peer's speed cell in the inspector's Peers tab. The placeholders are the formatted download and upload speeds (for example 1.2 MB/s).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Down %1$(download)@, up %2$(upload)@"
+          }
+        }
+      }
+    },
+    "peers.speedColumn": {
+      "comment": "Column header in the inspector's Peers tab for the download and upload speed of each peer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "trackers.actionsHelp": {
+      "comment": "Tooltip of the actions menu button on a tracker card in the inspector's Trackers tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker actions"
+          }
+        }
+      }
+    },
+    "trackers.actionsLabel": {
+      "comment": "Accessibility label of the actions menu button on a tracker card in the inspector's Trackers tab. The placeholder is the tracker's host name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for %1$(host)@"
+          }
+        }
+      }
+    },
+    "trackers.addButton": {
+      "comment": "Button in the inspector's Trackers tab that opens the Add Tracker sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Tracker…"
+          }
+        }
+      }
+    },
+    "trackers.changeURLMenuItem": {
+      "comment": "Menu item on a tracker card in the inspector's Trackers tab that opens a sheet to change the tracker's announce URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change Announce URL…"
+          }
+        }
+      }
+    },
+    "trackers.moveToNewTierMenuItem": {
+      "comment": "Menu item on a tracker card in the inspector's Trackers tab that moves the tracker into a new tier of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to New Tier"
+          }
+        }
+      }
+    },
+    "trackers.moveToTierMenu": {
+      "comment": "Submenu on a tracker card in the inspector's Trackers tab listing the tiers the tracker can be moved to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Tier"
+          }
+        }
+      }
+    },
+    "trackers.newTierMenuItem": {
+      "comment": "Item in the Move to Tier submenu in the inspector's Trackers tab that moves the tracker into a new tier of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Tier"
+          }
+        }
+      }
+    },
+    "trackers.noTrackers": {
+      "comment": "Shown in the inspector's Trackers tab when the torrent has no trackers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No trackers"
+          }
+        }
+      }
+    },
+    "trackers.privateNote": {
+      "comment": "Note at the top of the inspector Trackers tab for a private torrent. DHT and PEX are peer discovery protocols; keep the abbreviations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the trackers below are used. DHT, PEX and local peer discovery are off."
+          }
+        }
+      }
+    },
+    "trackers.privateNoticeTitle": {
+      "comment": "Heading of the notice in the inspector's Trackers tab explaining that the torrent is private.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private torrent"
+          }
+        }
+      }
+    },
+    "trackers.reannounceMenuItem": {
+      "comment": "Menu item on a tracker card in the inspector's Trackers tab that asks the trackers for more peers now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reannounce to Trackers"
+          }
+        }
+      }
+    },
+    "trackers.removeLastConfirm.cancelButton": {
+      "comment": "Cancel button of the dialog shown before removing the only tracker of a private torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "trackers.removeLastConfirm.message": {
+      "comment": "Message of the dialog shown before removing the only tracker of a private torrent. DHT, PEX and local peer discovery are BitTorrent feature names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a private torrent, so DHT, PEX and local peer discovery are off. Without its only tracker it can't find peers."
+          }
+        }
+      }
+    },
+    "trackers.removeLastConfirm.removeButton": {
+      "comment": "Destructive confirm button of the dialog shown before removing the only tracker of a private torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Tracker"
+          }
+        }
+      }
+    },
+    "trackers.removeLastConfirm.title": {
+      "comment": "Title of the confirmation shown before removing the only tracker of a private torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the last tracker?"
+          }
+        }
+      }
+    },
+    "trackers.removeMenuItem": {
+      "comment": "Menu item on a tracker card in the inspector's Trackers tab that removes the tracker from the torrent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Tracker"
+          }
+        }
+      }
+    },
+    "trackers.stats.downloadCount": {
+      "comment": "Part of the stats line on a tracker card in the inspector's Trackers tab: completed downloads the tracker reports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld download"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld downloads"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trackers.stats.leecherCount": {
+      "comment": "Part of the stats line on a tracker card in the inspector's Trackers tab: leechers (peers still downloading) the tracker reports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld leecher"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld leechers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trackers.stats.seedCount": {
+      "comment": "Part of the stats line on a tracker card in the inspector's Trackers tab: seeds the tracker reports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld seeds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trackers.tierHeading": {
+      "comment": "Heading above a group of trackers in the inspector's Trackers tab. The placeholder is the tier number, starting at 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tier %1$(number)lld"
+          }
+        }
+      }
+    },
+    "trackers.tierMenuItem": {
+      "comment": "Item in the Move to Tier submenu in the inspector's Trackers tab. The placeholder is the tier number, starting at 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tier %1$(number)lld"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

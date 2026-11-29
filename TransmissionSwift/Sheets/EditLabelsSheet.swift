@@ -26,7 +26,7 @@ struct EditLabelsSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Edit Labels")
+            Text(.Sheets.editLabelsTitle)
                 .font(.headline)
             Text(subtitle)
                 .font(.caption)
@@ -44,8 +44,8 @@ struct EditLabelsSheet: View {
             }
 
             SheetButtonRow(
-                "Apply",
-                busyTitle: "Applying…",
+                .Sheets.editLabelsApplyButton,
+                busyTitle: .Sheets.editLabelsApplyingButton,
                 isBusy: isSaving,
                 canConfirm: canApply,
                 onCancel: { isPresented = false },
@@ -109,7 +109,7 @@ struct EditLabelsSheet: View {
     }
 
     private var subtitle: String {
-        String(localized: "\(ids.count) torrents selected")
+        String(localized: .Sheets.editLabelsSelectedCount(count: ids.count))
     }
 
     private func apply() async {

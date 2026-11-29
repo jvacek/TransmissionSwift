@@ -140,8 +140,7 @@ struct MappingEditorSheet: View {
         else { return nil }
         let effectiveBundleID = model.applicationBundleID ?? defaultHandlerBundleIDCache
         guard effectiveBundleID == "com.apple.Safari" else { return nil }
-        return
-            "Safari doesn't handle basic-auth URLs correctly and will re-prompt for credentials. Pick a different app (e.g. Chrome)."
+        return String(localized: .Preferences.mappingEditorSafariAuthWarning)
     }
 
     private var trimmedName: String {
@@ -173,20 +172,21 @@ struct MappingEditorSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(model.existing == nil ? "Add Mapping" : "Edit Mapping")
+            Text(model.existing == nil ? .Preferences.mappingEditorAddTitle : .Preferences.mappingEditorEditTitle)
                 .font(.headline)
 
-            TextField("Name", text: $model.name, prompt: Text(verbatim: "\(String(localized: "e.g.")) Finder"))
-                .textFieldStyle(.roundedBorder)
+            TextField(
+                .Preferences.mappingEditorNameField, text: $model.name,
+                prompt: Text(.Preferences.mappingEditorExamplePlaceholder(example: "Finder"))
+            )
+            .textFieldStyle(.roundedBorder)
 
             VStack(alignment: .leading, spacing: 6) {
                 TextField(
-                    "Template",
+                    .Preferences.mappingEditorTemplateField,
                     text: $model.template,
                     prompt: Text(
-                        verbatim:
-                            "\(String(localized: "e.g.", comment: "Introduces the example template in the mapping editor")) file:///Volumes/transmission/{folder}"
-                    )
+                        .Preferences.mappingEditorExamplePlaceholder(example: "file:///Volumes/transmission/{folder}"))
                 )
                 .textFieldStyle(.roundedBorder)
                 .font(.system(.body, design: .monospaced))
@@ -207,11 +207,11 @@ struct MappingEditorSheet: View {
                             }
                         }
                     } label: {
-                        Text("Presets")
+                        Text(.Preferences.mappingEditorPresetsMenu)
                     }
                     .controlSize(.small)
 
-                    Menu("Insert placeholder") {
+                    Menu(.Preferences.mappingEditorInsertPlaceholderMenu) {
                         ForEach(Array(OpenMappingPlaceholders.groups.enumerated()), id: \.element.id) {
                             index, group in
                             if index > 0 { Divider() }
@@ -231,7 +231,7 @@ struct MappingEditorSheet: View {
                     }
                     .buttonStyle(.borderless)
                     .controlSize(.small)
-                    .help("Placeholder reference")
+                    .help(.Preferences.mappingEditorPlaceholderReferenceHelp)
                     .popover(isPresented: $showPlaceholderHelp, arrowEdge: .top) {
                         PlaceholderReferenceView(groups: OpenMappingPlaceholders.groups)
                     }
@@ -242,16 +242,16 @@ struct MappingEditorSheet: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Preview")
+                    Text(.Preferences.mappingEditorPreviewCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button("Test") { test() }
+                    Button(.Preferences.mappingEditorPreviewTestButton) { test() }
                         // previewURL is password-free and already computed for the
                         // preview text, so this does not read the Keychain.
                         .disabled(trimmedTemplate.isEmpty || previewURL == nil)
                         .controlSize(.small)
-                        .help("Opens the preview URL in the chosen app")
+                        .help(.Preferences.mappingEditorPreviewTestHelp)
                 }
                 if let url = previewURL {
                     Text(previewDisplayString ?? url.absoluteString)
@@ -261,13 +261,14 @@ struct MappingEditorSheet: View {
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                 } else if trimmedTemplate.isEmpty {
-                    Text("Enter a template to see a preview.")
+                    Text(.Preferences.mappingEditorPreviewEmptyMessage)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
                     let schemeExample = "https://"
                     Text(
-                        "This template can't form a valid URL. Check the placeholders and the scheme; for example, \(schemeExample) needs \(OpenMappingPlaceholders.Token.host)."
+                        .Preferences.mappingEditorPreviewInvalidError(
+                            scheme: schemeExample, token: OpenMappingPlaceholders.Token.host)
                     )
                     .font(.caption)
                     .foregroundStyle(.red)
@@ -281,25 +282,25 @@ struct MappingEditorSheet: View {
             }
 
             HStack {
-                Text("Action")
+                Text(.Preferences.mappingEditorActionLabel)
                 Spacer()
-                Picker("Action", selection: $model.action) {
-                    Text("Reveal in Finder").tag(OpenMappingAction.finder)
-                    Text("Open").tag(OpenMappingAction.open)
+                Picker(.Preferences.mappingEditorActionLabel, selection: $model.action) {
+                    Text(.Preferences.mappingEditorActionFinder).tag(OpenMappingAction.finder)
+                    Text(.Preferences.mappingEditorActionOpen).tag(OpenMappingAction.open)
                 }
                 .pickerStyle(.menu)
                 .labelsHidden()
                 .help(
-                    "Reveal selects the item in Finder. Open passes the URL to the system handler or an app you choose"
+                    .Preferences.mappingEditorActionHelp
                 )
             }
 
             if model.action == .open {
                 HStack {
-                    Text("Open with")
+                    Text(.Preferences.mappingEditorOpenWithLabel)
                     Spacer()
-                    Picker("Open with", selection: $model.applicationBundleID) {
-                        Text("Let the system handle it").tag(String?.none)
+                    Picker(.Preferences.mappingEditorOpenWithLabel, selection: $model.applicationBundleID) {
+                        Text(.Preferences.mappingEditorOpenWithSystemDefault).tag(String?.none)
                         if !handlerAppsCache.isEmpty {
                             Divider()
                             ForEach(handlerAppsCache) { app in
@@ -309,31 +310,35 @@ struct MappingEditorSheet: View {
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
-                    .help("The app that receives the URL. Unset means the system default for the scheme.")
-                    Button("Choose App…") { chooseApp() }
+                    .help(.Preferences.mappingEditorOpenWithHelp)
+                    Button(.Preferences.mappingEditorChooseAppButton) { chooseApp() }
                         .controlSize(.small)
                 }
                 if model.action == .open && templateScheme == "file" {
                     HStack(alignment: .top, spacing: 10) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("File access")
+                            Text(.Preferences.mappingEditorFileAccessCaption)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                             let paths = model.accessGrantedPaths
                             if paths.isEmpty {
-                                Text("macOS needs permission to hand local files to another app.")
+                                Text(.Preferences.mappingEditorFileAccessMessage)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             } else {
                                 ForEach(paths, id: \.self) { path in
-                                    Text("Access granted to \(path)")
+                                    Text(.Preferences.mappingEditorFileAccessGrantedPath(path: path))
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
                             }
                         }
                         Spacer()
-                        Button(model.accessBookmarks.isEmpty ? "Pre-approve directory…" : "Add directory…") {
+                        Button(
+                            model.accessBookmarks.isEmpty
+                                ? .Preferences.mappingEditorFileAccessPreapproveButton
+                                : .Preferences.mappingEditorFileAccessAddButton
+                        ) {
                             chooseAccessFolder()
                         }
                         .controlSize(.small)
@@ -357,15 +362,15 @@ struct MappingEditorSheet: View {
             }
 
             SheetButtonRow(
-                model.existing == nil ? "Add" : "Save",
+                model.existing == nil ? .Preferences.mappingEditorAddButton : .Preferences.mappingEditorSaveButton,
                 canConfirm: canSave,
                 onCancel: onDismiss,
                 onConfirm: save
             ) {
                 EditorSheetActions(
                     isDirty: isDirty,
-                    duplicateHelp: "Make a copy of this mapping",
-                    removalTitle: "Remove Mapping?",
+                    duplicateHelp: .Preferences.mappingEditorDuplicateHelp,
+                    removalTitle: .Preferences.mappingsPrefsRemoveConfirmTitle,
                     removalMessage: MappingsPrefsPane.removalMessage(
                         for: model.existing?.name ?? model.name),
                     onDuplicate: onDuplicate,
@@ -377,16 +382,16 @@ struct MappingEditorSheet: View {
         .task(id: handlerRefreshKey) {
             refreshHandlerCache()
         }
-        .alert("Allow access to local files?", isPresented: $showAccessAlert) {
-            Button("Pre-approve directory…") {
+        .alert(.Preferences.mappingEditorAccessAlertTitle, isPresented: $showAccessAlert) {
+            Button(.Preferences.mappingEditorAccessAlertPreapproveButton) {
                 chooseAccessFolder { stored in
                     if stored { commitSave() }
                 }
             }
-            Button("Save without access") {
+            Button(.Preferences.mappingEditorAccessAlertSkipButton) {
                 commitSave()
             }
-            Button("Cancel", role: .cancel) {}
+            Button(.Preferences.mappingEditorAccessAlertCancelButton, role: .cancel) {}
         } message: {
             Text(accessPromptMessage)
         }
@@ -423,8 +428,8 @@ struct MappingEditorSheet: View {
     /// (ENABLE_USER_SELECTED_FILES) covers reading the app's bundle ID.
     private func chooseApp() {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "Choose App")
-        panel.prompt = String(localized: "Choose")
+        panel.title = String(localized: .Preferences.mappingEditorChooseAppPanelTitle)
+        panel.prompt = String(localized: .Preferences.mappingEditorChooseAppPanelPrompt)
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
@@ -446,10 +451,9 @@ struct MappingEditorSheet: View {
     /// bookmark recorded.
     private func chooseAccessFolder(then completion: ((Bool) -> Void)? = nil) {
         let panel = NSOpenPanel()
-        panel.title = String(localized: "Allow Access")
-        panel.message =
-            "Choose a folder that “\(model.name)” may open files from. If you approve it now, macOS won't ask later."
-        panel.prompt = String(localized: "Allow")
+        panel.title = String(localized: .Preferences.mappingEditorAccessPanelTitle)
+        panel.message = String(localized: .Preferences.mappingEditorAccessPanelMessage(name: model.name))
+        panel.prompt = String(localized: .Preferences.mappingEditorAccessPanelPrompt)
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -471,7 +475,8 @@ struct MappingEditorSheet: View {
                 }
                 completion?(true)
             } catch {
-                model.testMessage = String(localized: "Could not save access permission: \(error.localizedDescription)")
+                model.testMessage = String(
+                    localized: .Preferences.mappingEditorAccessPanelSaveError(error: error.localizedDescription))
                 model.testFailed = true
                 completion?(false)
             }
@@ -487,11 +492,9 @@ struct MappingEditorSheet: View {
 
     private var accessPromptMessage: String {
         if let dir = sampleDownloadDir, !dir.isEmpty {
-            return
-                "This mapping opens local files. Allow access to the download folder \(dir) so macOS can hand them to another app? You can choose a different folder, or skip this and macOS will ask on first use."
+            return String(localized: .Preferences.mappingEditorAccessAlertMessageWithFolder(folder: dir))
         }
-        return
-            "This mapping opens local files. macOS needs permission to hand them to another app. Approve a folder now, or macOS will ask on first use."
+        return String(localized: .Preferences.mappingEditorAccessAlertMessage)
     }
 
     private func test() {
@@ -500,13 +503,12 @@ struct MappingEditorSheet: View {
         switch model.action {
         case .finder:
             guard url.scheme == "file", FileManager.default.fileExists(atPath: url.path) else {
-                model.testMessage =
-                    "Nothing to reveal at \(url.path). Reveal in Finder only works for files that exist on this Mac (a local daemon or mounted volume)."
+                model.testMessage = String(localized: .Preferences.mappingEditorTestNothingToReveal(path: url.path))
                 model.testFailed = true
                 return
             }
             MappingLauncher.revealInFinder(url)
-            model.testMessage = String(localized: "Revealed in Finder.")
+            model.testMessage = String(localized: .Preferences.mappingEditorTestRevealed)
             model.testFailed = false
         case .open:
             let hasApp = !(model.applicationBundleID ?? "").isEmpty
@@ -514,10 +516,12 @@ struct MappingEditorSheet: View {
                 outcome in
                 switch outcome {
                 case .opened:
-                    model.testMessage = hasApp ? "Opened." : "Opened in the default app."
+                    model.testMessage = String(
+                        localized: hasApp
+                            ? .Preferences.mappingEditorTestOpened : .Preferences.mappingEditorTestOpenedInDefaultApp)
                     model.testFailed = false
                 case .failed(let message):
-                    model.testMessage = String(localized: "Could not open: \(message)")
+                    model.testMessage = String(localized: .Preferences.mappingEditorTestOpenError(error: message))
                     model.testFailed = true
                 }
             }

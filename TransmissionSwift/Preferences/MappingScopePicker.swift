@@ -17,13 +17,13 @@ struct MappingScopePicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Applies to")
+                Text(.Preferences.mappingScopeLabel)
                 Spacer()
-                Picker("Applies to", selection: choice) {
-                    Text("All Servers").tag(Choice.all)
-                    Text("All Remote Servers").tag(Choice.remote)
-                    Text("All Local Servers").tag(Choice.local)
-                    Text("Selected Servers").tag(Choice.selected)
+                Picker(.Preferences.mappingScopeLabel, selection: choice) {
+                    Text(.Preferences.mappingScopeOptionAll).tag(Choice.all)
+                    Text(.Preferences.mappingScopeOptionRemote).tag(Choice.remote)
+                    Text(.Preferences.mappingScopeOptionLocal).tag(Choice.local)
+                    Text(.Preferences.mappingScopeOptionSelected).tag(Choice.selected)
                 }
                 .pickerStyle(.menu)
                 .labelsHidden()
@@ -36,7 +36,7 @@ struct MappingScopePicker: View {
 
             if case .only = scope {
                 if profileStore.profiles.isEmpty {
-                    Text("No servers configured yet.")
+                    Text(.Preferences.mappingScopeNoServersMessage)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {
@@ -55,7 +55,7 @@ struct MappingScopePicker: View {
                         }
                     }
                     if !scope.targetsAnyServer {
-                        Text("Select at least one server.")
+                        Text(.Preferences.mappingScopeNoneSelectedError)
                             .font(.caption)
                             .foregroundStyle(.red)
                     }
@@ -109,15 +109,13 @@ struct MappingScopePicker: View {
     private var help: String {
         switch scope {
         case .all:
-            return String(localized: "Matches every server, including servers you add later.")
+            return String(localized: .Preferences.mappingScopeAllHelp)
         case .remote:
-            return
-                "Matches servers outside your local network, such as a seedbox or a public address. Includes servers you add later."
+            return String(localized: .Preferences.mappingScopeRemoteHelp)
         case .local:
-            return
-                "Matches localhost and your local network: private addresses (10.x, 172.16.x to 172.31.x, 192.168.x), link-local addresses, and .local names. Includes servers you add later."
+            return String(localized: .Preferences.mappingScopeLocalHelp)
         case .only:
-            return String(localized: "Matches only the servers you tick below.")
+            return String(localized: .Preferences.mappingScopeSelectedHelp)
         }
     }
 }

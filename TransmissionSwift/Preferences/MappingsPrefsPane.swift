@@ -24,7 +24,7 @@ struct MappingsPrefsPane: View {
         Form {
             Section {
                 if mappingStore.mappings.isEmpty {
-                    Text("No mappings yet.")
+                    Text(.Preferences.mappingsPrefsEmptyMessage)
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(mappingStore.mappings) { mapping in
@@ -35,20 +35,20 @@ struct MappingsPrefsPane: View {
                 Button {
                     editingModel = MappingEditorModel(existing: nil)
                 } label: {
-                    Label("Add Mapping…", systemImage: "plus")
+                    Label(.Preferences.mappingsPrefsAddButton, systemImage: "plus")
                 }
                 .buttonStyle(.borderless)
             }
         }
         .formStyle(.grouped)
         .alert(
-            "Couldn't Update Mappings",
+            .Preferences.mappingsPrefsErrorAlertTitle,
             isPresented: Binding(
                 get: { saveError != nil },
                 set: { if !$0 { saveError = nil } }
             )
         ) {
-            Button("OK") { saveError = nil }
+            Button(.Preferences.mappingsPrefsErrorAlertOkButton) { saveError = nil }
         } message: {
             Text(saveError ?? "")
         }
@@ -86,12 +86,12 @@ struct MappingsPrefsPane: View {
                 })
         }
         .removalConfirmation(
-            "Remove Mapping?", item: $pendingRemoval,
+            .Preferences.mappingsPrefsRemoveConfirmTitle, item: $pendingRemoval,
             message: { Self.removalMessage(for: $0.name) }, onRemove: remove)
     }
 
     static func removalMessage(for name: String) -> String {
-        String(localized: "“\(name)” will be deleted. This can't be undone.")
+        String(localized: .Preferences.mappingsPrefsRemoveConfirmMessage(name: name))
     }
 
     private func row(_ mapping: OpenMapping) -> some View {
@@ -116,16 +116,16 @@ struct MappingsPrefsPane: View {
                 Image(systemName: "info.circle")
             }
             .buttonStyle(.borderless)
-            .help("Mapping Details")
-            .accessibilityLabel("Details for \(mapping.name)")
+            .help(.Preferences.mappingsPrefsDetailsHelp)
+            .accessibilityLabel(.Preferences.mappingsPrefsDetailsLabel(name: mapping.name))
         }
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { edit(mapping) }
         .contextMenu {
-            Button("Edit…") { edit(mapping) }
-            Button("Duplicate") { duplicate(mapping) }
+            Button(.Preferences.mappingsPrefsMenuEdit) { edit(mapping) }
+            Button(.Preferences.mappingsPrefsMenuDuplicate) { duplicate(mapping) }
             Divider()
-            Button("Remove…", role: .destructive) { pendingRemoval = mapping }
+            Button(.Preferences.mappingsPrefsMenuRemove, role: .destructive) { pendingRemoval = mapping }
         }
     }
 
@@ -154,15 +154,15 @@ struct MappingsPrefsPane: View {
     private func scopeLabel(_ scope: MappingServerScope) -> String {
         switch scope {
         case .all:
-            return String(localized: "All Servers")
+            return String(localized: .Preferences.mappingsPrefsScopeAll)
         case .local:
-            return String(localized: "All Local Servers")
+            return String(localized: .Preferences.mappingsPrefsScopeLocal)
         case .remote:
-            return String(localized: "All Remote Servers")
+            return String(localized: .Preferences.mappingsPrefsScopeRemote)
         case .only(let ids):
             let labels = profileStore.profiles.filter { ids.contains($0.id) }.map(\.label)
             switch labels.count {
-            case 0: return String(localized: "No servers")
+            case 0: return String(localized: .Preferences.mappingsPrefsScopeNoServers)
             case 1: return labels[0]
             default: return "\(labels[0]) +\(labels.count - 1)"
             }

@@ -36,7 +36,7 @@ enum MappingOpener {
         } catch {
             if MappingTemplate.needsPassword(mapping.template) {
                 store.lastActionError = .failed(
-                    message: String(localized: "Couldn't read the saved password from the Keychain."))
+                    message: String(localized: .Support.openMappingKeychainError))
                 return
             }
             password = nil
@@ -55,7 +55,7 @@ enum MappingOpener {
                 file: file)
         else {
             store.lastActionError = .failed(
-                message: String(localized: "Could not build a URL from “\(mapping.template)”"))
+                message: String(localized: .Support.openMappingInvalidTemplate(template: mapping.template)))
             return
         }
 
@@ -108,7 +108,9 @@ enum MappingOpener {
     private static func revealInFinder(_ url: URL, store: TorrentStore) {
         guard url.scheme == "file" else {
             store.lastActionError = .failed(
-                message: String(localized: "“Reveal in Finder” needs a file:// URL, got \(url.scheme ?? "none")."))
+                message: String(
+                    localized: url.scheme.map { .Support.openMappingRevealNeedsFileURL(scheme: $0) }
+                        ?? .Support.openMappingRevealNeedsFileURLNoScheme))
             return
         }
         MappingLauncher.revealInFinder(url)
@@ -141,10 +143,10 @@ enum MappingOpener {
     ) {
         let folder = url.deletingLastPathComponent()
         let panel = NSOpenPanel()
-        panel.title = String(localized: "Allow Access")
-        panel.message =
-            "“\(mapping.name)” opens files in \(folder.path). Choose the folder to allow access."
-        panel.prompt = String(localized: "Allow")
+        panel.title = String(localized: .Support.openMappingAllowAccessTitle)
+        panel.message = String(
+            localized: .Support.openMappingAllowAccessMessage(name: mapping.name, folder: folder.path))
+        panel.prompt = String(localized: .Support.openMappingAllowAccessButton)
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -166,7 +168,8 @@ enum MappingOpener {
                 dispatch(url, mapping: mapping, store: store)
             } catch {
                 store.lastActionError = .failed(
-                    message: String(localized: "Could not save access permission: \(error.localizedDescription)"))
+                    message: String(localized: .Support.openMappingSaveAccessFailed(detail: error.localizedDescription))
+                )
             }
         }
     }

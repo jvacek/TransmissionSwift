@@ -123,7 +123,7 @@ struct ServerPathField: View {
     @Binding var path: String
     let defaultDirectory: String?
     let folders: [String]
-    var placeholder: String = "ISOs or /media/torrents"
+    var placeholder: String = String(localized: .Components.serverPathFieldPlaceholder)
     /// Torrent name appended to the "Full path" line so it reads as the complete
     /// path the torrent will be created at. Nil omits it (e.g. bulk Set
     /// Location).
@@ -185,19 +185,19 @@ struct ServerPathField: View {
             if startsWithTilde {
                 // Escaped: an unescaped "~" pair parses as Markdown strikethrough.
                 warning(
-                    "The server does not expand \\~, so this creates a folder named “\\~”. Enter the full path instead."
+                    .Components.serverPathFieldTildeWarning
                 )
             } else if isRootTarget {
-                warning("The filesystem root is an unusual location.")
+                warning(.Components.serverPathFieldRootWarning)
             } else if isNewFolder {
-                caption("New folder: the daemon needs it to exist and be writable.")
+                caption(.Components.serverPathFieldNewFolderCaption)
             }
             disclosureToggle
             if helpExpanded {
                 if base != nil {
-                    caption("Relative to the default download folder. Below is the fully expanded path:")
+                    caption(.Components.serverPathFieldRelativeCaption)
                 } else {
-                    caption("The default download folder is unknown, so enter a full path starting with /.")
+                    caption(.Components.serverPathFieldUnknownBaseCaption)
                 }
                 // Without a known default folder a relative entry has nothing to
                 // resolve against, so only a rooted path is a real full path.
@@ -222,7 +222,7 @@ struct ServerPathField: View {
                 Image(systemName: "chevron.right")
                     .imageScale(.small)
                     .rotationEffect(.degrees(helpExpanded ? 90 : 0))
-                Text("More about paths")
+                Text(.Components.serverPathFieldMoreHelpButton)
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -230,10 +230,11 @@ struct ServerPathField: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityValue(helpExpanded ? "Expanded" : "Collapsed")
+        .accessibilityValue(
+            helpExpanded ? .Components.serverPathFieldExpandedValue : .Components.serverPathFieldCollapsedValue)
     }
 
-    private func caption(_ text: LocalizedStringKey) -> some View {
+    private func caption(_ text: LocalizedStringResource) -> some View {
         Text(text)
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -241,7 +242,7 @@ struct ServerPathField: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func warning(_ text: LocalizedStringKey) -> some View {
+    private func warning(_ text: LocalizedStringResource) -> some View {
         Label(text, systemImage: "exclamationmark.triangle")
             .font(.caption)
             .foregroundStyle(.orange)
@@ -261,7 +262,7 @@ struct ServerPathField: View {
                 knownFoldersMenu
             }
         }
-        .help("Relative to the default download folder. Start with / for a full path.")
+        .help(.Components.serverPathFieldFieldHelp)
         .padding(.leading, 8)
         .padding(.trailing, 4)
         .padding(.vertical, 4)
@@ -287,7 +288,7 @@ struct ServerPathField: View {
         } label: {
             HStack(spacing: 3) {
                 Image(systemName: "folder")
-                Text("Known folders")
+                Text(.Components.serverPathFieldKnownFoldersMenu)
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -295,8 +296,8 @@ struct ServerPathField: View {
         .menuStyle(.borderlessButton)
         .fixedSize()
         .disabled(isDisabled)
-        .help("Jump to a folder the daemon already uses")
-        .accessibilityLabel("Known folders")
+        .help(.Components.serverPathFieldKnownFoldersHelp)
+        .accessibilityLabel(.Components.serverPathFieldKnownFoldersMenu)
     }
 }
 

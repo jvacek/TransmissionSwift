@@ -79,9 +79,9 @@ struct TagsInputField: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(draftIsEmpty)
-                .accessibilityLabel("Add label")
+                .accessibilityLabel(.Components.tagsInputAddLabel)
 
-                TextField("Add label…", text: $draft)
+                TextField(.Components.tagsInputAddPlaceholder, text: $draft)
                     .textFieldStyle(.plain)
                     .focused($fieldFocused)
                     .onSubmit(commit)
@@ -111,7 +111,7 @@ struct TagsInputField: View {
         let rows = displayedSuggestions
         let list = VStack(alignment: .leading, spacing: 0) {
             if draftIsEmpty {
-                Text("Your existing labels. Type to filter.")
+                Text(.Components.tagsInputSuggestionsCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 8)
@@ -214,7 +214,7 @@ private struct TagChip: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(color?.pillForeground ?? .secondary)
-            .accessibilityLabel("Remove label \(tag)")
+            .accessibilityLabel(.Components.tagsInputRemoveLabel(name: tag))
         }
         .font(.callout)
         .padding(.leading, 8)

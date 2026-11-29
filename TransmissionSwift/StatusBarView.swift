@@ -26,23 +26,23 @@ struct StatusBarView: View {
             case .connecting:
                 Group {
                     if let name = profileStore.activeProfile?.label {
-                        Text("Connecting to \(name)…")
+                        Text(.App.statusBarConnectingToServer(name: name))
                     } else {
-                        Text("Connecting…")
+                        Text(.App.statusBarConnecting)
                     }
                 }
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
                 Spacer(minLength: 8)
             case .awaitingKeychain:
-                Text("Waiting for keychain access…")
+                Text(.App.statusBarAwaitingKeychain)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Spacer(minLength: 8)
             case .disconnected:
                 Image(systemName: "exclamationmark.triangle.fill")
                     .foregroundStyle(.red)
-                Text("Disconnected")
+                Text(.App.statusBarDisconnected)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 8)
             case .connected:
@@ -83,7 +83,7 @@ struct StatusBarView: View {
         }
         .buttonStyle(.borderless)
         .controlSize(.small)
-        .help("Report a bug on GitHub")
+        .help(.App.statusBarReportBugHelp)
         .foregroundStyle(Color(NSColor.secondaryLabelColor))
         .accessibilityIdentifier("statusBar.reportBug")
     }
@@ -98,7 +98,7 @@ struct StatusBarView: View {
         }
         .buttonStyle(.borderless)
         .controlSize(.small)
-        .help("Support TransmissionSwift")
+        .help(.App.statusBarDonateHelp)
         .foregroundStyle(.pink)
         .accessibilityIdentifier("statusBar.donate")
     }
@@ -112,26 +112,21 @@ struct StatusBarView: View {
             }
             .buttonStyle(.borderless)
             .controlSize(.small)
-            .help("Server statistics")
+            .help(.App.statusBarServerStatsHelp)
             .foregroundStyle(Color(NSColor.secondaryLabelColor))
             .accessibilityIdentifier("statusBar.serverStats")
             .popover(isPresented: $showServerStats, arrowEdge: .bottom) {
                 ServerStatsPopoverView()
             }
-            Text(
-                verbatim: [
-                    String(localized: "\(store.list.torrents.count) torrents"),
-                    String(localized: "\(activeCount) active"),
-                ].joined(separator: " · ")
-            )
-            .foregroundStyle(.secondary)
-            .monospacedDigit()
-            .accessibilityIdentifier("statusBar.count")
+            Text(.App.statusBarTorrentSummary(torrents: store.list.torrents.count, active: activeCount))
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .accessibilityIdentifier("statusBar.count")
             if store.isReconnecting {
-                Label("Reconnecting…", systemImage: "arrow.triangle.2.circlepath")
+                Label(.App.statusBarReconnectingLabel, systemImage: "arrow.triangle.2.circlepath")
                     .font(.caption)
                     .foregroundStyle(.orange)
-                    .help("The server isn't answering. Retrying automatically.")
+                    .help(.App.statusBarReconnectingHelp)
                     .accessibilityIdentifier("statusBar.reconnecting")
             }
         }
@@ -148,7 +143,7 @@ struct StatusBarView: View {
             }
             .buttonStyle(.borderless)
             .disabled(!store.actionsEnabled)
-            .help("Alternative speed limits")
+            .help(.App.statusBarAltSpeedHelp)
             .foregroundStyle(
                 store.session.isAlternativeSpeedEnabled
                     ? Color(NSColor.controlAccentColor) : Color(NSColor.secondaryLabelColor)
@@ -158,13 +153,16 @@ struct StatusBarView: View {
                 Button {
                     Task { await store.session.refreshFreeSpace() }
                 } label: {
-                    Label("\(ColumnFormatters.humanizedSize(freeSpace)) free", systemImage: "internaldrive")
-                        .foregroundStyle(.secondary)
+                    Label(
+                        .App.statusBarFreeSpace(size: ColumnFormatters.humanizedSize(freeSpace)),
+                        systemImage: "internaldrive"
+                    )
+                    .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.borderless)
-                .help("Click to refresh free space")
+                .help(.App.statusBarFreeSpaceHelp)
             }
-            Text("Ratio \(overallRatio, format: .number.precision(.fractionLength(2)))")
+            Text(.App.statusBarRatio(ratio: (overallRatio).formatted(.number.precision(.fractionLength(2)))))
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
         }

@@ -10,7 +10,8 @@ import TransmissionCore
 /// takes one of these, so the user picks which daemon it targets; leaving it
 /// blank falls back to the active profile.
 struct ServerEntity: AppEntity, Identifiable, Hashable, Sendable {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Server")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("serverEntity.typeName", defaultValue: "Server", table: "Intents"))
     static let defaultQuery = ServerEntityQuery()
 
     let id: String
@@ -26,7 +27,7 @@ struct ServerEntity: AppEntity, Identifiable, Hashable, Sendable {
     }
 
     var displayRepresentation: DisplayRepresentation {
-        DisplayRepresentation(title: "\(label)")
+        DisplayRepresentation(title: LocalizedStringResource(stringLiteral: label))
     }
 }
 

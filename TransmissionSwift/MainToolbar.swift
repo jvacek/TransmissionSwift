@@ -37,19 +37,19 @@ private struct AddToolbarGroup: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button("Add", systemImage: "plus") {
+            Button(.App.toolbarAddButton, systemImage: "plus") {
                 store.openAddSheet()
             }
             .disabled(!store.actionsEnabled)
-            .help("Add torrent file")
+            .help(.App.toolbarAddHelp)
             .accessibilityIdentifier("toolbar.add")
         }
         ToolbarItem(placement: .primaryAction) {
-            Button("Add Link", systemImage: "link") {
+            Button(.App.toolbarAddLinkButton, systemImage: "link") {
                 store.openAddSheet(mode: .link)
             }
             .disabled(!store.actionsEnabled)
-            .help("Add magnet link or URL")
+            .help(.App.toolbarAddLinkHelp)
             .accessibilityIdentifier("toolbar.addLink")
         }
     }
@@ -65,38 +65,38 @@ private struct SelectionToolbarGroup: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button("Resume", systemImage: "play.fill") {
+            Button(.App.toolbarResumeButton, systemImage: "play.fill") {
                 store.perform(.resume, ids: selection)
             }
             .disabled(!store.actionsEnabled || !store.list.selectionStartStop.canStart)
-            .help("Resume selected torrents")
+            .help(.App.toolbarResumeHelp)
             .accessibilityIdentifier("toolbar.resume")
         }
         .visibilityPriority(.low)
         ToolbarItem(placement: .primaryAction) {
-            Button("Pause", systemImage: "pause.fill") {
+            Button(.App.toolbarPauseButton, systemImage: "pause.fill") {
                 store.perform(.pause, ids: selection)
             }
             .disabled(!store.actionsEnabled || !store.list.selectionStartStop.canStop)
-            .help("Pause selected torrents")
+            .help(.App.toolbarPauseHelp)
             .accessibilityIdentifier("toolbar.pause")
         }
         .visibilityPriority(.low)
         ToolbarItem(placement: .primaryAction) {
-            Button("Remove", systemImage: "trash", role: .destructive) {
+            Button(.App.toolbarRemoveButton, systemImage: "trash", role: .destructive) {
                 store.perform(.remove, ids: selection)
             }
             .disabled(!store.actionsEnabled || store.list.selectedTorrentIDs.isEmpty)
-            .help("Remove selected torrents")
+            .help(.App.toolbarRemoveHelp)
             .accessibilityIdentifier("toolbar.remove")
         }
         .visibilityPriority(.low)
         ToolbarItem(placement: .primaryAction) {
-            Button("Set Location", systemImage: "folder") {
+            Button(.App.toolbarSetLocationButton, systemImage: "folder") {
                 store.perform(.setLocation, ids: selection)
             }
             .disabled(!store.actionsEnabled || store.list.selectedTorrentIDs.isEmpty)
-            .help("Set download location for selected torrents")
+            .help(.App.toolbarSetLocationHelp)
             .accessibilityIdentifier("toolbar.setLocation")
         }
         .visibilityPriority(.low)
@@ -166,8 +166,8 @@ private struct ToolbarSearchField: View {
                 }
                 .frame(width: 220)
             } else {
-                Button("Search", systemImage: "magnifyingglass") { open() }
-                    .help("Search torrents")
+                Button(.App.toolbarSearchButton, systemImage: "magnifyingglass") { open() }
+                    .help(.App.toolbarSearchHelp)
                     .accessibilityIdentifier("toolbar.searchButton")
             }
         }
@@ -196,7 +196,7 @@ private struct SearchFieldView: NSViewRepresentable {
 
     func makeNSView(context: Context) -> NSSearchField {
         let field = NSSearchField()
-        field.placeholderString = String(localized: "Search torrents")
+        field.placeholderString = String(localized: .App.toolbarSearchPlaceholder)
         field.sendsSearchStringImmediately = true
         field.delegate = context.coordinator
         field.setAccessibilityIdentifier("toolbar.search")

@@ -34,20 +34,17 @@ struct InspectorTrackersTab: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if torrent.isPrivate {
-                    PrivateTorrentNote(
-                        message:
-                            "Only the trackers below are used. DHT, PEX and local peer discovery are off."
-                    )
+                    PrivateTorrentNote(message: .Inspector.trackersPrivateNote)
                 }
                 if torrent.trackers.isEmpty {
-                    Text("No trackers")
+                    Text(.Inspector.trackersNoTrackers)
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
                 ForEach(tiers, id: \.tier) { group in
                     VStack(alignment: .leading, spacing: 6) {
                         if tiers.count > 1 {
-                            Text("Tier \(group.tier + 1)")
+                            Text(.Inspector.trackersTierHeading(number: group.tier + 1))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.secondary)
                         }
@@ -57,7 +54,7 @@ struct InspectorTrackersTab: View {
                     }
                 }
                 if store.actionsEnabled {
-                    Button("Add Tracker…", systemImage: "plus") {
+                    Button(.Inspector.trackersAddButton, systemImage: "plus") {
                         isAddingTracker = true
                     }
                     .buttonStyle(.borderless)
@@ -75,7 +72,7 @@ struct InspectorTrackersTab: View {
             AddTrackerSheet(torrent: torrent, editing: tracker)
         }
         .confirmationDialog(
-            "Remove the last tracker?",
+            .Inspector.trackersRemoveLastConfirmTitle,
             isPresented: Binding(
                 get: { pendingPrivateRemoval != nil },
                 set: { if !$0 { pendingPrivateRemoval = nil } }
@@ -83,11 +80,11 @@ struct InspectorTrackersTab: View {
             titleVisibility: .visible,
             presenting: pendingPrivateRemoval
         ) { tracker in
-            Button("Remove Tracker", role: .destructive) { remove(tracker) }
-            Button("Cancel", role: .cancel) {}
+            Button(.Inspector.trackersRemoveLastConfirmRemoveButton, role: .destructive) { remove(tracker) }
+            Button(.Inspector.trackersRemoveLastConfirmCancelButton, role: .cancel) {}
         } message: { _ in
             Text(
-                "This is a private torrent, so DHT, PEX and local peer discovery are off. Without its only tracker it can't find peers."
+                .Inspector.trackersRemoveLastConfirmMessage
             )
         }
         // Make sure icons exist for this torrent's trackers — no-op for hosts
@@ -117,8 +114,8 @@ struct InspectorTrackersTab: View {
                 .buttonStyle(.borderless)
                 .menuIndicator(.hidden)
                 .fixedSize()
-                .help("Tracker actions")
-                .accessibilityLabel("Actions for \(tracker.host)")
+                .help(.Inspector.trackersActionsHelp)
+                .accessibilityLabel(.Inspector.trackersActionsLabel(host: tracker.host))
                 .accessibilityIdentifier("inspector.trackers.menu")
             }
         }
@@ -156,18 +153,18 @@ struct InspectorTrackersTab: View {
     /// new backup.
     @ViewBuilder
     private func trackerMenu(for tracker: Tracker) -> some View {
-        Button("Reannounce to Trackers") {
+        Button(.Inspector.trackersReannounceMenuItem) {
             Task { await store.actions.reannounce([torrent.id]) }
         }
         Divider()
-        Button("Change Announce URL…") {
+        Button(.Inspector.trackersChangeURLMenuItem) {
             editingTracker = tracker
         }
         Button(role: .destructive) {
             requestRemoval(of: tracker)
         } label: {
             // Role alone does not redden every menu style.
-            Text("Remove Tracker").foregroundStyle(.red)
+            Text(.Inspector.trackersRemoveMenuItem).foregroundStyle(.red)
         }
         if let last = tiers.last {
             let otherTiers = tiers.map(\.tier).filter { $0 != tracker.tier }
@@ -179,19 +176,19 @@ struct InspectorTrackersTab: View {
                 // Tiers get a submenu of their own: a public torrent can list
                 // dozens of them, and they would swamp the card's own actions.
                 if otherTiers.isEmpty {
-                    Button("Move to New Tier") {
+                    Button(.Inspector.trackersMoveToNewTierMenuItem) {
                         move(tracker, toTier: last.tier + 1)
                     }
                 } else {
-                    Menu("Move to Tier") {
+                    Menu(.Inspector.trackersMoveToTierMenu) {
                         ForEach(otherTiers, id: \.self) { tier in
-                            Button("Tier \(tier + 1)") {
+                            Button(.Inspector.trackersTierMenuItem(number: tier + 1)) {
                                 move(tracker, toTier: tier)
                             }
                         }
                         if canStartNewTier {
                             Divider()
-                            Button("New Tier") {
+                            Button(.Inspector.trackersNewTierMenuItem) {
                                 move(tracker, toTier: last.tier + 1)
                             }
                         }
@@ -214,7 +211,7 @@ struct InspectorTrackersTab: View {
 /// ordinary text colours: a saturated amber caption fails contrast on the light
 /// themes, so the tint and the icon carry the warning instead.
 private struct PrivateTorrentNote: View {
-    let message: String
+    let message: LocalizedStringResource
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
@@ -224,7 +221,7 @@ private struct PrivateTorrentNote: View {
                 .padding(.top, 1)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Private torrent")
+                Text(.Inspector.trackersPrivateNoticeTitle)
                     .font(.caption.weight(.semibold))
                 Text(message)
                     .font(.caption)
@@ -285,9 +282,9 @@ private struct TrackerCard<Actions: View>: View {
 
     private var statsLine: String {
         [
-            String(localized: "\(tracker.seedCount) seeds"),
-            String(localized: "\(tracker.leechCount) leechers"),
-            String(localized: "\(tracker.downloadCount) downloads"),
+            String(localized: .Inspector.trackersStatsSeedCount(count: tracker.seedCount)),
+            String(localized: .Inspector.trackersStatsLeecherCount(count: tracker.leechCount)),
+            String(localized: .Inspector.trackersStatsDownloadCount(count: tracker.downloadCount)),
         ].joined(separator: " · ")
     }
 }
@@ -308,7 +305,7 @@ private struct AddTrackerSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(editing == nil ? "Add Tracker" : "Change Tracker URL")
+            Text(editing == nil ? .Inspector.addTrackerAddTitle : .Inspector.addTrackerChangeTitle)
                 .font(.headline)
             Text(hint)
                 .font(.caption)
@@ -316,13 +313,10 @@ private struct AddTrackerSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if torrent.isPrivate {
-                PrivateTorrentNote(
-                    message:
-                        "Use the announce URL from the tracker you got this torrent from. Another tracker won't have this torrent, and a public one won't count toward your ratio."
-                )
+                PrivateTorrentNote(message: .Inspector.addTrackerPrivateNote)
             }
 
-            TextField("Announce URL", text: $announce)
+            TextField(.Inspector.addTrackerUrlField, text: $announce)
                 .textFieldStyle(.roundedBorder)
                 .font(.callout.monospaced())
                 .disabled(isSaving)
@@ -346,8 +340,8 @@ private struct AddTrackerSheet: View {
             }
 
             SheetButtonRow(
-                editing == nil ? "Add" : "Change",
-                busyTitle: editing == nil ? "Adding…" : "Changing…",
+                editing == nil ? .Inspector.addTrackerAddButton : .Inspector.addTrackerChangeButton,
+                busyTitle: editing == nil ? .Inspector.addTrackerAddingButton : .Inspector.addTrackerChangingButton,
                 isBusy: isSaving,
                 canConfirm: canSubmit,
                 onCancel: { dismiss() },
@@ -365,9 +359,9 @@ private struct AddTrackerSheet: View {
     private var hint: String {
         if editing == nil {
             let sample = "https://tracker.example.org/announce"
-            return String(localized: "The announce URL, e.g. \(sample)")
+            return String(localized: .Inspector.addTrackerAddHint(example: sample))
         }
-        return String(localized: "The new announce URL for this tracker. It keeps its tier.")
+        return String(localized: .Inspector.addTrackerChangeHint)
     }
 
     private var validationError: String? {
@@ -416,7 +410,7 @@ nonisolated func trackerAnnounceValidation(
     _ input: String, existing: [Tracker], replacing: Tracker? = nil
 ) -> String? {
     let announce = normalizedTrackerAnnounce(input)
-    if announce.isEmpty { return String(localized: "Enter an announce URL.") }
+    if announce.isEmpty { return String(localized: .Inspector.addTrackerEmptyError) }
     guard let url = URL(string: announce),
         let scheme = url.scheme?.lowercased(),
         ["http", "https", "udp"].contains(scheme),
@@ -424,16 +418,16 @@ nonisolated func trackerAnnounceValidation(
         !host.isEmpty
     else {
         let sample = "https://tracker.example.org/announce"
-        return String(localized: "Enter a full announce URL, like \(sample).")
+        return String(localized: .Inspector.addTrackerInvalidError(example: sample))
     }
     if let replacing, replacing.announce.caseInsensitiveCompare(announce) == .orderedSame {
-        return String(localized: "Enter a different announce URL.")
+        return String(localized: .Inspector.addTrackerUnchangedError)
     }
     if existing.contains(where: {
         $0.announce != replacing?.announce
             && $0.announce.caseInsensitiveCompare(announce) == .orderedSame
     }) {
-        return String(localized: "This tracker is already in the list.")
+        return String(localized: .Inspector.addTrackerDuplicateError)
     }
     return nil
 }

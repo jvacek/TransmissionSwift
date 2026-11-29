@@ -402,8 +402,8 @@ struct TorrentTableRepresentable: NSViewRepresentable {
             let openItem = { (mapping: OpenMapping) in
                 let title =
                     mapping.action == .finder
-                    ? String(localized: "Reveal in \(mapping.name)")
-                    : String(localized: "Open with \(mapping.name)")
+                    ? String(localized: .TorrentList.torrentListContextMenuRevealIn(app: mapping.name))
+                    : String(localized: .TorrentList.torrentListContextMenuOpenWith(app: mapping.name))
                 let symbol: String =
                     mapping.action == .finder ? "folder" : "arrow.up.right.square"
                 let item = NSMenuItem(
@@ -437,10 +437,13 @@ struct TorrentTableRepresentable: NSViewRepresentable {
                         submenu.addItem(priorityItem)
                         index += 1
                     }
-                    let container = NSMenuItem(title: String(localized: "Priority"), action: nil, keyEquivalent: "")
+                    let container = NSMenuItem(
+                        title: String(localized: .TorrentList.torrentListContextMenuPriorityMenu), action: nil,
+                        keyEquivalent: "")
                     container.image = NSImage(
                         systemSymbolName: "arrow.up.arrow.down",
-                        accessibilityDescription: String(localized: "Priority"))
+                        accessibilityDescription: String(
+                            localized: .TorrentList.torrentListContextMenuPriorityIconLabel))
                     container.submenu = submenu
                     // Every priority entry shares one enablement, so the first
                     // is representative of the whole submenu.
@@ -448,21 +451,25 @@ struct TorrentTableRepresentable: NSViewRepresentable {
                     menu.addItem(container)
                     continue
                 case .resume:
-                    let item = actionItem(String(localized: "Resume"), "play.fill", .resume)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuResume), "play.fill", .resume)
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .pause:
-                    let item = actionItem(String(localized: "Pause"), "pause.fill", .pause)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuPause), "pause.fill", .pause)
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .separator:
                     menu.addItem(.separator())
                 case .verify:
-                    let item = actionItem(String(localized: "Verify Local Data"), "checkmark.shield", .verify)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuVerify), "checkmark.shield", .verify)
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .reannounce:
-                    let item = actionItem(String(localized: "Reannounce to Trackers"), "megaphone", .reannounce)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuReannounce), "megaphone", .reannounce)
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .mapping(let mapping):
@@ -470,27 +477,33 @@ struct TorrentTableRepresentable: NSViewRepresentable {
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .editLabels:
-                    let item = actionItem(String(localized: "Edit Labels…"), "tag", .editLabels)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuEditLabels), "tag", .editLabels)
                     item.tag = Self.editLabelsItemTag
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .setLocation:
-                    let item = actionItem(String(localized: "Set Location…"), "folder", .setLocation)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuSetLocation), "folder", .setLocation)
                     item.tag = Self.setLocationItemTag
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .rename:
-                    let item = actionItem(String(localized: "Rename…"), "pencil", .rename)
+                    let item = actionItem(
+                        String(localized: .TorrentList.torrentListContextMenuRename), "pencil", .rename)
                     item.tag = Self.renameItemTag
                     item.isEnabled = spec.isEnabled
                     menu.addItem(item)
                 case .remove:
                     menu.addItem(
-                        destructiveItem(String(localized: "Remove\u{2026}"), "trash", .remove, spec.isEnabled))
+                        destructiveItem(
+                            String(localized: .TorrentList.torrentListContextMenuRemove), "trash", .remove,
+                            spec.isEnabled))
                 case .removeAndDeleteData:
                     menu.addItem(
                         destructiveItem(
-                            String(localized: "Remove and Delete Data\u{2026}"), "trash.fill", .removeAndDeleteData,
+                            String(localized: .TorrentList.torrentListContextMenuRemoveAndDelete), "trash.fill",
+                            .removeAndDeleteData,
                             spec.isEnabled))
                 }
                 index += 1
@@ -572,14 +585,14 @@ struct TorrentTableRepresentable: NSViewRepresentable {
             }
             menu.addItem(.separator())
             let hideItem = NSMenuItem(
-                title: String(localized: "Hide This Column"),
+                title: String(localized: .TorrentList.torrentListHeaderMenuHideColumn),
                 action: #selector(TorrentTableRepresentable.Coordinator.hideClickedColumn(_:)),
                 keyEquivalent: "")
             hideItem.target = self
             hideItem.tag = Self.hideColumnItemTag
             menu.addItem(hideItem)
             let resetItem = NSMenuItem(
-                title: String(localized: "Reset Columns"),
+                title: String(localized: .TorrentList.torrentListHeaderMenuResetColumns),
                 action: #selector(TorrentTableRepresentable.Coordinator.resetColumnsToDefaults(_:)),
                 keyEquivalent: "")
             resetItem.target = self
@@ -654,7 +667,7 @@ struct TorrentTableRepresentable: NSViewRepresentable {
             }
             guard let hideItem = menu.items.first(where: { $0.tag == Self.hideColumnItemTag }) else { return }
             guard let index = invokedHeaderColumnIndex(in: tableView) else {
-                hideItem.title = String(localized: "Hide This Column")
+                hideItem.title = String(localized: .TorrentList.torrentListHeaderMenuHideColumn)
                 hideItem.representedObject = nil
                 hideItem.isEnabled = false
                 return
@@ -663,7 +676,7 @@ struct TorrentTableRepresentable: NSViewRepresentable {
             let title =
                 TorrentTableColumns.all.first(where: { $0.identifier == column.identifier })
                 .map { String(localized: $0.title) } ?? column.identifier.rawValue
-            hideItem.title = String(localized: "Hide “\(title)”")
+            hideItem.title = String(localized: .TorrentList.torrentListHeaderMenuHideNamedColumn(column: title))
             hideItem.representedObject = column.identifier.rawValue
             hideItem.isEnabled = !column.isHidden && visibleCount > 1
         }

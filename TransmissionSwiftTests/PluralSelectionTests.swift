@@ -10,33 +10,23 @@ import Testing
 struct PluralSelectionTests {
     @Test("the catalog supplies the singular for a count")
     func singular() {
-        #expect(String(localized: "\(1) torrents selected") == "1 torrent selected")
-        #expect(String(localized: "\(3) torrents selected") == "3 torrents selected")
+        #expect(String(localized: .Sheets.setLocationSubtitle(count: 1)) == "1 torrent selected")
+        #expect(String(localized: .Sheets.setLocationSubtitle(count: 3)) == "3 torrents selected")
     }
 
     @Test("each count in a two-count line pluralises on its own")
     func twoCounts() {
-        // The separator lives in code; the two facts are separate entries.
-        let mixed = {
-            [
-                String(localized: "\(1) torrents selected"),
-                String(localized: "in \(1) different folders"),
-            ].joined(separator: " · ")
-        }
-        #expect(mixed() == "1 torrent selected · in 1 different folder")
-
-        let many = {
-            [
-                String(localized: "\(3) torrents selected"),
-                String(localized: "in \(5) different folders"),
-            ].joined(separator: " · ")
-        }
-        #expect(many() == "3 torrents selected · in 5 different folders")
+        #expect(
+            String(localized: .Sheets.setLocationSubtitleMixed(torrents: 1, folders: 1))
+                == "1 torrent selected · in 1 different folder")
+        #expect(
+            String(localized: .Sheets.setLocationSubtitleMixed(torrents: 3, folders: 5))
+                == "3 torrents selected · in 5 different folders")
     }
 
     @Test("a count that drives a substitution keeps the other count intact")
     func twoCountsOnePlural() {
-        #expect(String(localized: "\(1) of \(1) pieces") == "1 of 1 piece")
-        #expect(String(localized: "\(450) of \(800) pieces") == "450 of 800 pieces")
+        #expect(String(localized: .Inspector.generalProgressPieceCount(have: 1, total: 1)) == "1 of 1 piece")
+        #expect(String(localized: .Inspector.generalProgressPieceCount(have: 450, total: 800)) == "450 of 800 pieces")
     }
 }

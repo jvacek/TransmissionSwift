@@ -47,9 +47,9 @@ struct DeveloperPrefsPane: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Snapshots", systemImage: "camera")
+                    Label(.Preferences.developerPrefsSnapshotsTitle, systemImage: "camera")
                     Text(
-                        "Saves the connected server's state as one JSON file for bug reports."
+                        .Preferences.developerPrefsSnapshotsMessage
                     )
                     .foregroundStyle(.secondary)
                     .font(.callout)
@@ -58,28 +58,29 @@ struct DeveloperPrefsPane: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             Section {
-                Toggle("Only capture torrents visible with current filters", isOn: $respectFilters)
-                Toggle("Limit torrent count", isOn: $limitEnabled)
+                Toggle(.Preferences.developerPrefsScopeRespectFiltersToggle, isOn: $respectFilters)
+                Toggle(.Preferences.developerPrefsScopeLimitCountToggle, isOn: $limitEnabled)
                 if limitEnabled {
-                    NumberRow(title: "Max torrents", value: $limitValue, format: .number)
+                    NumberRow(
+                        title: .Preferences.developerPrefsScopeMaxTorrentsLabel, value: $limitValue, format: .number)
                 }
             } header: {
-                Text("Scope")
+                Text(.Preferences.developerPrefsScopeSectionTitle)
             } footer: {
                 Text(
-                    "By default a capture covers the 10 torrents you're looking at, with your filters and sort order applied. Turn both options off to capture everything."
+                    .Preferences.developerPrefsScopeFooter
                 )
             }
             Section {
-                Toggle("Include torrent names", isOn: $includeNames)
-                Toggle("Anonymise tracker names", isOn: $anonymizeTrackers)
-                Toggle("Include infohashes", isOn: $includeHashes)
-                Toggle("Preserve timestamps", isOn: $preserveTimestamps)
+                Toggle(.Preferences.developerPrefsAnonymiseNamesToggle, isOn: $includeNames)
+                Toggle(.Preferences.developerPrefsAnonymiseTrackersToggle, isOn: $anonymizeTrackers)
+                Toggle(.Preferences.developerPrefsAnonymiseHashesToggle, isOn: $includeHashes)
+                Toggle(.Preferences.developerPrefsAnonymiseTimestampsToggle, isOn: $preserveTimestamps)
             } header: {
-                Text("Anonymisation")
+                Text(.Preferences.developerPrefsAnonymiseSectionTitle)
             } footer: {
                 Text(
-                    "Passkeys are always removed."
+                    .Preferences.developerPrefsAnonymiseFooter
                 )
             }
             Section {
@@ -93,14 +94,16 @@ struct DeveloperPrefsPane: View {
                         } else {
                             Image(systemName: "camera.fill")
                         }
-                        Text(isCapturing ? "Capturing…" : "Capture Snapshot…")
+                        Text(
+                            isCapturing
+                                ? .Preferences.developerPrefsCapturingButton : .Preferences.developerPrefsCaptureButton)
                     }
                 }
                 .disabled(isCapturing || !isConnected)
                 .accessibilityIdentifier("captureSnapshotButton")
             } footer: {
                 if !isConnected {
-                    Text("Connect to a server first. Capture needs a live connection.")
+                    Text(.Preferences.developerPrefsNotConnectedFooter)
                 }
             }
         }
@@ -111,15 +114,16 @@ struct DeveloperPrefsPane: View {
             case .saved(let url, let capture):
                 let captured = String(
                     localized:
-                        "Captured \(capture.torrentCount) torrents out of \(torrentStore.list.torrents.count)."
+                        .Preferences.developerPrefsCapturedCount(
+                            captured: capture.torrentCount, total: torrentStore.list.torrents.count)
                 )
                 return Alert(
-                    title: Text("Snapshot Saved"),
+                    title: Text(.Preferences.developerPrefsSavedAlertTitle),
                     message: Text(
                         verbatim: "\(captured)\n\(capture.summary.summaryText)\n\n\(url.path)")
                 )
             case .failed(let message):
-                return Alert(title: Text("Capture Failed"), message: Text(message))
+                return Alert(title: Text(.Preferences.developerPrefsFailedAlertTitle), message: Text(message))
             }
         }
     }
@@ -131,7 +135,7 @@ struct DeveloperPrefsPane: View {
 
     private func captureSnapshot() {
         let panel = NSSavePanel()
-        panel.title = String(localized: "Save Snapshot")
+        panel.title = String(localized: .Preferences.developerPrefsSavePanelTitle)
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = Self.defaultSnapshotName()
         panel.canCreateDirectories = true
@@ -171,28 +175,28 @@ extension SnapshotRedactionSummary {
     fileprivate var summaryText: String {
         var parts: [String] = []
         if trackerURLs > 0 {
-            parts.append(String(localized: "\(trackerURLs) tracker links"))
+            parts.append(String(localized: .Preferences.developerPrefsRedactedTrackerLinks(count: trackerURLs)))
         }
         if passkeysStripped > 0 {
-            parts.append(String(localized: "\(passkeysStripped) passkeys"))
+            parts.append(String(localized: .Preferences.developerPrefsRedactedPasskeys(count: passkeysStripped)))
         }
         if peerIPs > 0 {
-            parts.append(String(localized: "\(peerIPs) peer addresses"))
+            parts.append(String(localized: .Preferences.developerPrefsRedactedPeerAddresses(count: peerIPs)))
         }
-        if names > 0 { parts.append(String(localized: "\(names) names")) }
-        if hashes > 0 { parts.append(String(localized: "\(hashes) hashes")) }
-        if paths > 0 { parts.append(String(localized: "\(paths) paths")) }
+        if names > 0 { parts.append(String(localized: .Preferences.developerPrefsRedactedNames(count: names))) }
+        if hashes > 0 { parts.append(String(localized: .Preferences.developerPrefsRedactedHashes(count: hashes))) }
+        if paths > 0 { parts.append(String(localized: .Preferences.developerPrefsRedactedPaths(count: paths))) }
         if freeTextFields > 0 {
-            parts.append(String(localized: "\(freeTextFields) messages"))
+            parts.append(String(localized: .Preferences.developerPrefsRedactedMessages(count: freeTextFields)))
         }
         let redacted =
             parts.isEmpty
-            ? String(localized: "Nothing was redacted.")
+            ? String(localized: .Preferences.developerPrefsRedactedNothing)
             : String(
-                localized: "Redacted \(ListFormatter.localizedString(byJoining: parts)).",
-                comment: "The list holds counts such as “3 tracker links”.")
+                localized: .Preferences.developerPrefsRedactedSummary(
+                    items: ListFormatter.localizedString(byJoining: parts)))
         guard timestampsShifted else { return redacted }
-        return "\(redacted) \(String(localized: "Timestamps were shifted."))"
+        return "\(redacted) \(String(localized: .Preferences.developerPrefsRedactedTimestampsShifted))"
     }
 }
 

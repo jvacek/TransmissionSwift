@@ -12,8 +12,8 @@ struct UpdatesPrefsPane: View {
     var body: some View {
         Form {
             Section {
-                Toggle("Check for updates on startup", isOn: $checkForUpdates)
-                Toggle("Include pre-release versions", isOn: $includePrereleases)
+                Toggle(.Preferences.updatesPrefsCheckOnStartupToggle, isOn: $checkForUpdates)
+                Toggle(.Preferences.updatesPrefsPrereleasesToggle, isOn: $includePrereleases)
             }
         }
         .formStyle(.grouped)

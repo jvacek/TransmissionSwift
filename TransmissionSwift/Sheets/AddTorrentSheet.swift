@@ -88,7 +88,7 @@ struct AddTorrentSheet: View {
     /// known-folders list expand the sheet dynamically.
     private var sheetContent: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Add Torrent")
+            Text(.Sheets.addTorrentTitle)
                 .font(.headline)
             modePicker
             sourceSection
@@ -98,8 +98,8 @@ struct AddTorrentSheet: View {
             }
             optionsSection
             SheetButtonRow(
-                "Add",
-                busyTitle: "Adding…",
+                .Sheets.addTorrentAddButton,
+                busyTitle: .Sheets.addTorrentAddingButton,
                 isBusy: isAdding,
                 canConfirm: isValid,
                 onCancel: { isPresented = false },
@@ -148,7 +148,7 @@ struct AddTorrentSheet: View {
 
     private var fileSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            AddTorrentSectionLabel(title: "Torrent File", systemImage: "doc.fill")
+            AddTorrentSectionLabel(title: .Sheets.addTorrentTorrentFileSectionTitle, systemImage: "doc.fill")
             sourceBox(
                 HStack(spacing: 10) {
                     if let url = fileURL {
@@ -156,16 +156,16 @@ struct AddTorrentSheet: View {
                             .lineLimit(1)
                             .truncationMode(.middle)
                     } else {
-                        Label("No file selected", systemImage: "doc")
+                        Label(.Sheets.addTorrentTorrentFileNoFileSelected, systemImage: "doc")
                             .foregroundStyle(.secondary)
                     }
                     if isLoadingFile {
                         ProgressView()
                             .controlSize(.small)
-                            .accessibilityLabel("Reading torrent file")
+                            .accessibilityLabel(.Sheets.addTorrentTorrentFileReadingLabel)
                     }
                     Spacer()
-                    Button("Choose…") { showFileImporter = true }
+                    Button(.Sheets.addTorrentTorrentFileChooseButton) { showFileImporter = true }
                         .buttonStyle(.glass)
                         .buttonBorderShape(.capsule)
                 }
@@ -175,14 +175,11 @@ struct AddTorrentSheet: View {
 
     private var linkSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            AddTorrentSectionLabel(title: "Magnet Link or URL", systemImage: "link")
+            AddTorrentSectionLabel(title: .Sheets.addTorrentLinkSectionTitle, systemImage: "link")
             sourceBox(
                 TextField(
                     text: $linkString,
-                    prompt: Text(
-                        verbatim:
-                            "magnet:… \(String(localized: "or", comment: "Conjunction between the two example link formats in the add-torrent field")) https://…"
-                    )
+                    prompt: Text(.Sheets.addTorrentLinkPlaceholder(magnetExample: "magnet:…", webExample: "https://…"))
                 ) {
                     EmptyView()
                 }
@@ -207,7 +204,7 @@ struct AddTorrentSheet: View {
         VStack(alignment: .leading, spacing: 10) {
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 10) {
                 GridRow(alignment: .top) {
-                    Text("Destination")
+                    Text(.Sheets.addTorrentDestinationLabel)
                     ServerPathField(
                         path: $destination,
                         defaultDirectory: store.list.downloadDirectory,
@@ -216,23 +213,23 @@ struct AddTorrentSheet: View {
                 }
                 Divider().gridCellColumns(2)
                 GridRow {
-                    Text("Labels")
+                    Text(.Sheets.addTorrentLabelsLabel)
                     TagsInputField(tags: $tags, suggestions: store.list.facets.labels.map(\.name))
-                        .help("Type a label and press Return, or pick one from the list.")
+                        .help(.Sheets.addTorrentLabelsHelp)
                 }
                 Divider().gridCellColumns(2)
                 GridRow {
-                    Text("Priority")
+                    Text(.Sheets.addTorrentPriorityLabel)
                     prioritySegments
                 }
             }
             Divider()
-            fullWidthToggle("Start when added", isOn: $startWhenAdded)
+            fullWidthToggle(.Sheets.addTorrentStartWhenAddedToggle, isOn: $startWhenAdded)
             // Links have no local file, so the cleanup option only makes
             // sense (and only shows) for file adds.
             if mode == .file {
                 Divider()
-                fullWidthToggle("Delete .torrent file after adding", isOn: $deleteSourceFile)
+                fullWidthToggle(.Sheets.addTorrentDeleteSourceFileToggle, isOn: $deleteSourceFile)
             }
             if let saveError {
                 Divider()
@@ -251,7 +248,7 @@ struct AddTorrentSheet: View {
 
     /// A grouped-form toggle row: label leading, switch trailing. A bare
     /// switch-style `Toggle` keeps its switch next to the label outside a Form.
-    private func fullWidthToggle(_ title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
+    private func fullWidthToggle(_ title: LocalizedStringResource, isOn: Binding<Bool>) -> some View {
         HStack {
             Text(title)
             Spacer()
@@ -374,8 +371,8 @@ extension UTType {
 extension AddTorrentInputMode {
     fileprivate var label: String {
         switch self {
-        case .file: String(localized: "File")
-        case .link: String(localized: "Magnet / URL")
+        case .file: String(localized: .Sheets.addTorrentSourceFile)
+        case .link: String(localized: .Sheets.addTorrentSourceLink)
         }
     }
 }

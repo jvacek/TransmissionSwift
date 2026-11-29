@@ -7,17 +7,23 @@ import TransmissionCore
 
 /// Pauses torrents on a server. Leave Torrents empty to pause them all.
 struct PauseTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Pause Torrents"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "pauseTorrents.title", defaultValue: "Pause Torrents", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Pauses torrents on a Transmission server. Leave Torrents empty to pause them all.")
+            LocalizedStringResource(
+                "pauseTorrents.description",
+                defaultValue: "Pauses torrents on a Transmission server. Leave Torrents empty to pause them all.",
+                table: "Intents"))
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("pauseTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Torrents")
+    @Parameter(
+        title: LocalizedStringResource("pauseTorrents.torrents.parameter", defaultValue: "Torrents", table: "Intents"))
     var torrents: [TorrentEntity]?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -30,24 +36,30 @@ struct PauseTorrentsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
         let dialog = IntentDialog(
-            stringLiteral: String(localized: "Paused \(targets.count) torrents on \(profile.label)."))
+            stringLiteral: String(localized: .Intents.pauseTorrentsResult(count: targets.count, server: profile.label)))
         return .result(dialog: dialog)
     }
 }
 
 /// Resumes torrents on a server. Leave Torrents empty to resume them all.
 struct ResumeTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Resume Torrents"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "resumeTorrents.title", defaultValue: "Resume Torrents", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Resumes torrents on a Transmission server. Leave Torrents empty to resume them all.")
+            LocalizedStringResource(
+                "resumeTorrents.description",
+                defaultValue: "Resumes torrents on a Transmission server. Leave Torrents empty to resume them all.",
+                table: "Intents"))
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("resumeTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Torrents")
+    @Parameter(
+        title: LocalizedStringResource("resumeTorrents.torrents.parameter", defaultValue: "Torrents", table: "Intents"))
     var torrents: [TorrentEntity]?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -60,7 +72,8 @@ struct ResumeTorrentsIntent: AppIntent {
             throw IntentError(message: error.localizedDescription)
         }
         let dialog = IntentDialog(
-            stringLiteral: String(localized: "Resumed \(targets.count) torrents on \(profile.label)."))
+            stringLiteral: String(localized: .Intents.resumeTorrentsResult(count: targets.count, server: profile.label))
+        )
         return .result(dialog: dialog)
     }
 }

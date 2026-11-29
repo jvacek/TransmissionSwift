@@ -1,0 +1,1536 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "about.tagline": {
+      "comment": "One-line description of the app under the app name in the About window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A native macOS remote control for the Transmission BitTorrent daemon."
+          }
+        }
+      }
+    },
+    "about.unknownValue": {
+      "comment": "Shown in the About window in place of the version or build number when the app bundle does not report it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "about.version": {
+      "comment": "Version line in the About window. The first placeholder is the app version (for example 1.2), the second is the build number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$(version)@ (%2$(build)@)"
+          }
+        }
+      }
+    },
+    "aboutWindow.title": {
+      "comment": "Title of the About window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About TransmissionSwift"
+          }
+        }
+      }
+    },
+    "actionError.okButton": {
+      "comment": "Button that dismisses the alert shown when a torrent action fails.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "actionError.title": {
+      "comment": "Fallback title of the alert shown when a torrent action fails and the error has no title of its own.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action Failed"
+          }
+        }
+      }
+    },
+    "connection.invalidServerURL": {
+      "comment": "Reason shown in the main window when the saved server address cannot be turned into a URL.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid server URL"
+          }
+        }
+      }
+    },
+    "connection.keychainReadFailed": {
+      "comment": "Reason shown in the main window when the saved server password cannot be read from the Keychain, for example because it is locked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the saved password from the Keychain."
+          }
+        }
+      }
+    },
+    "connection.noServerConfigured": {
+      "comment": "Reason shown in the main window when no server is set up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No server configured"
+          }
+        }
+      }
+    },
+    "crashConsent.declineButton": {
+      "comment": "Button in the crash report prompt that turns crash reports down for now.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Now"
+          }
+        }
+      }
+    },
+    "crashConsent.enableButton": {
+      "comment": "Default button in the crash report prompt that turns crash reports on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable Crash Reports"
+          }
+        }
+      }
+    },
+    "crashConsent.message": {
+      "comment": "Text of the crash report prompt in the main window. The placeholder is a separate paragraph explaining what reports contain.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send anonymous crash reports? %1$(privacySummary)@"
+          }
+        }
+      }
+    },
+    "crashConsent.settingsCaption": {
+      "comment": "Small caption under the crash report prompt, saying the choice can be changed in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in Settings."
+          }
+        }
+      }
+    },
+    "crashConsent.title": {
+      "comment": "Heading of the prompt in the main window that asks whether to send crash reports.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help improve TransmissionSwift"
+          }
+        }
+      }
+    },
+    "crashReporting.privacySummary": {
+      "comment": "Explains what anonymous crash reports contain and leave out. Shown in the crash report prompt and in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
+          }
+        }
+      }
+    },
+    "mainWindow.awaitingKeychain": {
+      "comment": "Placeholder in the main window while waiting for macOS to allow access to the saved server password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for keychain access…"
+          }
+        }
+      }
+    },
+    "mainWindow.connecting": {
+      "comment": "Placeholder in the main window while connecting, when the server has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        }
+      }
+    },
+    "mainWindow.connecting.cancelButton": {
+      "comment": "Button in the main window that cancels the connection attempt in progress.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "mainWindow.connecting.cancelledReason": {
+      "comment": "Reason shown in the Connection Lost view after the user cancelled the connection attempt.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled by user"
+          }
+        }
+      }
+    },
+    "mainWindow.connectingToServer": {
+      "comment": "Placeholder in the main window while connecting to a server. The placeholder is the server's name as set in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %1$(name)@…"
+          }
+        }
+      }
+    },
+    "mainWindow.disconnected.message": {
+      "comment": "Description in the Connection Lost view. The placeholders are the server host name, its port number, and the error reason on a new line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not connect to %1$(host)@:%2$(port)@.\n%3$(reason)@"
+          }
+        }
+      }
+    },
+    "mainWindow.disconnected.messageNoServer": {
+      "comment": "Description in the Connection Lost view when no server is selected. The placeholder is the error reason, on a new line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not connect.\n%1$(reason)@"
+          }
+        }
+      }
+    },
+    "mainWindow.disconnected.reconnectButton": {
+      "comment": "Button in the Connection Lost view that tries to connect to the server again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnect"
+          }
+        }
+      }
+    },
+    "mainWindow.disconnected.serverSettingsButton": {
+      "comment": "Button in the Connection Lost view that opens the Servers pane in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Settings…"
+          }
+        }
+      }
+    },
+    "mainWindow.disconnected.title": {
+      "comment": "Title of the main window view shown when the app cannot reach the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection Lost"
+          }
+        }
+      }
+    },
+    "mainWindow.noResults.clearSearchButton": {
+      "comment": "Button in the empty search results view that clears the search field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Search"
+          }
+        }
+      }
+    },
+    "mainWindow.noResults.message": {
+      "comment": "Description under the empty search results title in the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the spelling or search for something else."
+          }
+        }
+      }
+    },
+    "mainWindow.noResults.resetFiltersButton": {
+      "comment": "Button in the empty search results view that clears the search and every sidebar filter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Filters"
+          }
+        }
+      }
+    },
+    "mainWindow.noResults.title": {
+      "comment": "Title shown in the main window when a search finds no torrents. The placeholder is the text the user searched for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Results for “%1$(query)@”"
+          }
+        }
+      }
+    },
+    "mainWindow.noServers.addServerButton": {
+      "comment": "Button in the No Servers view that opens the Servers pane in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Server…"
+          }
+        }
+      }
+    },
+    "mainWindow.noServers.message": {
+      "comment": "Description under the No Servers title in the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a Transmission server in Settings to connect and start managing torrents."
+          }
+        }
+      }
+    },
+    "mainWindow.noServers.title": {
+      "comment": "Title shown in the main window when no server has been set up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Servers"
+          }
+        }
+      }
+    },
+    "mainWindow.noTorrents.addLinkButton": {
+      "comment": "Button in the empty torrent list view that opens the Add Torrent sheet for a magnet link or web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Link…"
+          }
+        }
+      }
+    },
+    "mainWindow.noTorrents.addTorrentButton": {
+      "comment": "Button in the empty torrent list view that opens the Add Torrent sheet for a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Torrent…"
+          }
+        }
+      }
+    },
+    "mainWindow.noTorrents.message": {
+      "comment": "Description under the empty torrent list title in the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a torrent file, magnet link, or URL to get started."
+          }
+        }
+      }
+    },
+    "mainWindow.noTorrents.title": {
+      "comment": "Title shown in the main window when the server has no torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Torrents Yet"
+          }
+        }
+      }
+    },
+    "menu.app.about": {
+      "comment": "Item in the app menu that opens the About window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About TransmissionSwift"
+          }
+        }
+      }
+    },
+    "menu.app.checkForUpdates": {
+      "comment": "Item in the app menu that checks for a newer version of the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check for Updates…"
+          }
+        }
+      }
+    },
+    "menu.app.preferences": {
+      "comment": "Item in the app menu that opens the Settings window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferences…"
+          }
+        }
+      }
+    },
+    "menu.edit.copyMagnetLink": {
+      "comment": "Item in the Edit menu that copies the magnet links of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Magnet Link"
+          }
+        }
+      }
+    },
+    "menu.edit.find": {
+      "comment": "Item in the Edit menu that moves focus to the torrent search field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find…"
+          }
+        }
+      }
+    },
+    "menu.file.addLink": {
+      "comment": "Item in the File menu that opens the Add Torrent sheet for a magnet link or web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Link…"
+          }
+        }
+      }
+    },
+    "menu.file.addTorrent": {
+      "comment": "Item in the File menu that opens the Add Torrent sheet for a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Torrent…"
+          }
+        }
+      }
+    },
+    "menu.help.reportBug": {
+      "comment": "Item in the Help menu that opens the bug report form on GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report Bug…"
+          }
+        }
+      }
+    },
+    "menu.server.noServers": {
+      "comment": "Disabled text in the Server menu when no server has been set up.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers configured"
+          }
+        }
+      }
+    },
+    "menu.server.serverSettings": {
+      "comment": "Last item in the Server menu; opens the Servers pane in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Settings…"
+          }
+        }
+      }
+    },
+    "menu.server.title": {
+      "comment": "Name of the Server menu in the menu bar, which lists the saved servers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "menu.torrent.editLabels": {
+      "comment": "Item in the Torrent menu that opens the Edit Labels sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Labels…"
+          }
+        }
+      }
+    },
+    "menu.torrent.pause": {
+      "comment": "Item in the Torrent menu that pauses the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "menu.torrent.priority": {
+      "comment": "Submenu in the Torrent menu that sets the bandwidth priority of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priority"
+          }
+        }
+      }
+    },
+    "menu.torrent.priorityHigh": {
+      "comment": "Item in the Torrent > Priority submenu: high bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        }
+      }
+    },
+    "menu.torrent.priorityLow": {
+      "comment": "Item in the Torrent > Priority submenu: low bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        }
+      }
+    },
+    "menu.torrent.priorityNormal": {
+      "comment": "Item in the Torrent > Priority submenu: normal bandwidth priority.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "menu.torrent.reannounce": {
+      "comment": "Item in the Torrent menu that asks the trackers for more peers for the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reannounce to Trackers"
+          }
+        }
+      }
+    },
+    "menu.torrent.remove": {
+      "comment": "Item in the Torrent menu that removes the selected torrents and keeps their data (asks for confirmation first).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "menu.torrent.removeAndDeleteData": {
+      "comment": "Item in the Torrent menu that removes the selected torrents and deletes their downloaded data (asks for confirmation first).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove and Delete Data…"
+          }
+        }
+      }
+    },
+    "menu.torrent.rename": {
+      "comment": "Item in the Torrent menu that opens the Rename Torrent sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "menu.torrent.resume": {
+      "comment": "Item in the Torrent menu that resumes the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "menu.torrent.setLocation": {
+      "comment": "Item in the Torrent menu that opens the Set Location sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location…"
+          }
+        }
+      }
+    },
+    "menu.torrent.title": {
+      "comment": "Name of the Torrent menu in the menu bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torrent"
+          }
+        }
+      }
+    },
+    "menu.torrent.toggleAll": {
+      "comment": "Item in the Torrent menu that starts every stopped torrent and stops every running one.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start or Stop All"
+          }
+        }
+      }
+    },
+    "menu.torrent.toggleSelected": {
+      "comment": "Item in the Torrent menu that starts each selected torrent that is stopped and stops each one that is running.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start or Stop Selected"
+          }
+        }
+      }
+    },
+    "menu.torrent.verify": {
+      "comment": "Item in the Torrent menu that rechecks the downloaded data of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify Local Data"
+          }
+        }
+      }
+    },
+    "menu.view.hideInspector": {
+      "comment": "Item in the View menu that hides the torrent details panel (the inspector).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Inspector"
+          }
+        }
+      }
+    },
+    "menu.view.hideSidebar": {
+      "comment": "Item in the View menu that hides the sidebar of the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Sidebar"
+          }
+        }
+      }
+    },
+    "menu.view.showInspector": {
+      "comment": "Item in the View menu that shows the torrent details panel (the inspector).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Inspector"
+          }
+        }
+      }
+    },
+    "menu.view.showSidebar": {
+      "comment": "Item in the View menu that shows the sidebar of the main window.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Sidebar"
+          }
+        }
+      }
+    },
+    "removeConfirm.cancelButton": {
+      "comment": "Cancel button of the dialog that asks before removing torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "removeConfirm.deleteDataMessage": {
+      "comment": "Message of the remove confirmation dialog when the downloaded files will also be deleted.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The torrents and their downloaded data will be deleted from the server."
+          }
+        }
+      }
+    },
+    "removeConfirm.fallbackTitle": {
+      "comment": "Title of the remove confirmation dialog when the number of torrents is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Torrents"
+          }
+        }
+      }
+    },
+    "removeConfirm.keepDataMessage": {
+      "comment": "Message of the remove confirmation dialog when the downloaded files stay on the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The torrents will be removed from the list. Downloaded data stays on the server."
+          }
+        }
+      }
+    },
+    "removeConfirm.removeButton": {
+      "comment": "Destructive confirm button of the dialog that asks before removing torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "removeConfirm.title": {
+      "comment": "Title of the dialog that asks before removing torrents. The placeholder is the number of torrents to remove.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Remove %1$(count)lld Torrent?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Remove %1$(count)lld Torrents?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "serverListError.okButton": {
+      "comment": "Button that dismisses the alert shown when the saved server list could not be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "serverListError.title": {
+      "comment": "Title of the alert shown when the saved server list could not be read at launch.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server List Not Loaded"
+          }
+        }
+      }
+    },
+    "serverStats.activeTimeLabel": {
+      "comment": "Row label in the server statistics popover for how long the daemon has been running.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active time"
+          }
+        }
+      }
+    },
+    "serverStats.allTimeSection": {
+      "comment": "Section heading in the server statistics popover for cumulative figures across all daemon sessions.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All time"
+          }
+        }
+      }
+    },
+    "serverStats.currentSection": {
+      "comment": "Section heading in the server statistics popover for figures since the daemon last started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current session"
+          }
+        }
+      }
+    },
+    "serverStats.downloadedLabel": {
+      "comment": "Row label in the server statistics popover for the amount of data downloaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "serverStats.filesAddedLabel": {
+      "comment": "Row label in the server statistics popover for the number of torrents added.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files added"
+          }
+        }
+      }
+    },
+    "serverStats.ratioLabel": {
+      "comment": "Row label in the server statistics popover for the upload to download ratio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio"
+          }
+        }
+      }
+    },
+    "serverStats.sessionsLabel": {
+      "comment": "Row label in the All time section of the server statistics popover for how many times the daemon has been started.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        }
+      }
+    },
+    "serverStats.unavailable": {
+      "comment": "Shown in the server statistics popover when no statistics are available.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics unavailable"
+          }
+        }
+      }
+    },
+    "serverStats.unavailableCaption": {
+      "comment": "Caption under the unavailable message in the server statistics popover.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server did not report its transfer statistics."
+          }
+        }
+      }
+    },
+    "serverStats.uploadedLabel": {
+      "comment": "Row label in the server statistics popover for the amount of data uploaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaded"
+          }
+        }
+      }
+    },
+    "serverSwitcher.label": {
+      "comment": "Caption of the server menu in the main window toolbar, used when the toolbar shows icons with text.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "serverSwitcher.noServer": {
+      "comment": "Shown as the server name in the main window toolbar server menu when no server is selected.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Server"
+          }
+        }
+      }
+    },
+    "serverSwitcher.serverSettingsMenuItem": {
+      "comment": "Last item in the toolbar server menu; opens the Servers pane in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server Settings…"
+          }
+        }
+      }
+    },
+    "sidebar.defaultFolder": {
+      "comment": "Sidebar filter for torrents in the server's default download folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Folder"
+          }
+        }
+      }
+    },
+    "sidebar.foldersSection": {
+      "comment": "Section heading in the sidebar for filtering torrents by download folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders"
+          }
+        }
+      }
+    },
+    "sidebar.labelsSection": {
+      "comment": "Section heading in the sidebar for filtering torrents by label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Labels"
+          }
+        }
+      }
+    },
+    "sidebar.noLabel": {
+      "comment": "Sidebar filter for torrents without any label.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No label"
+          }
+        }
+      }
+    },
+    "sidebar.statusSection": {
+      "comment": "Section heading in the sidebar for filtering torrents by state (downloading, seeding and so on).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "sidebar.trackersSection": {
+      "comment": "Section heading in the sidebar for filtering torrents by tracker.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackers"
+          }
+        }
+      }
+    },
+    "statusBar.altSpeedHelp": {
+      "comment": "Tooltip of the status bar button that turns the alternative (turtle) speed limits on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternative speed limits"
+          }
+        }
+      }
+    },
+    "statusBar.awaitingKeychain": {
+      "comment": "Status bar text while waiting for macOS to allow access to the saved server password.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for keychain access…"
+          }
+        }
+      }
+    },
+    "statusBar.connecting": {
+      "comment": "Status bar text at the bottom of the main window while connecting, when the server has no name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        }
+      }
+    },
+    "statusBar.connectingToServer": {
+      "comment": "Status bar text at the bottom of the main window while connecting. The placeholder is the server's name as set in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %1$(name)@…"
+          }
+        }
+      }
+    },
+    "statusBar.disconnected": {
+      "comment": "Status bar text when the app is not connected to the server.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected"
+          }
+        }
+      }
+    },
+    "statusBar.donateHelp": {
+      "comment": "Tooltip of the heart button in the status bar that opens the page for supporting the app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support TransmissionSwift"
+          }
+        }
+      }
+    },
+    "statusBar.freeSpace": {
+      "comment": "Status bar button showing free disk space in the server's download folder. The placeholder is a formatted size, for example 120 GB.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(size)@ free"
+          }
+        }
+      }
+    },
+    "statusBar.freeSpaceHelp": {
+      "comment": "Tooltip of the free space button in the status bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to refresh free space"
+          }
+        }
+      }
+    },
+    "statusBar.ratio": {
+      "comment": "Status bar text showing the overall upload to download ratio. The placeholder is a decimal number, for example 1.25.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ratio %1$(ratio)@"
+          }
+        }
+      }
+    },
+    "statusBar.reconnectingHelp": {
+      "comment": "Tooltip of the Reconnecting label in the status bar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server isn't answering. Retrying automatically."
+          }
+        }
+      }
+    },
+    "statusBar.reconnectingLabel": {
+      "comment": "Status bar label shown while the app retries a server that stopped answering.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecting…"
+          }
+        }
+      }
+    },
+    "statusBar.reportBugHelp": {
+      "comment": "Tooltip of the ladybug button in the status bar that opens the bug report form on GitHub.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report a bug on GitHub"
+          }
+        }
+      }
+    },
+    "statusBar.serverStatsHelp": {
+      "comment": "Tooltip of the status bar button that opens the server statistics popover.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server statistics"
+          }
+        }
+      }
+    },
+    "statusBar.torrentSummary": {
+      "comment": "Status bar at the bottom of the main window. First number: torrents on the server; second: how many of them are active.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@torrents@ · %2$#@active@"
+          },
+          "substitutions": {
+            "torrents": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrent"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld torrents"
+                    }
+                  }
+                }
+              }
+            },
+            "active": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld active"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld active"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "toolbar.addButton": {
+      "comment": "Toolbar button in the main window that opens the Add Torrent sheet for a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "toolbar.addHelp": {
+      "comment": "Tooltip of the toolbar button that adds a .torrent file.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add torrent file"
+          }
+        }
+      }
+    },
+    "toolbar.addLinkButton": {
+      "comment": "Toolbar button in the main window that opens the Add Torrent sheet for a magnet link or web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Link"
+          }
+        }
+      }
+    },
+    "toolbar.addLinkHelp": {
+      "comment": "Tooltip of the toolbar button that adds a magnet link or web address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add magnet link or URL"
+          }
+        }
+      }
+    },
+    "toolbar.pauseButton": {
+      "comment": "Toolbar button in the main window that pauses the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "toolbar.pauseHelp": {
+      "comment": "Tooltip of the toolbar button that pauses the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause selected torrents"
+          }
+        }
+      }
+    },
+    "toolbar.removeButton": {
+      "comment": "Toolbar button in the main window that removes the selected torrents (asks for confirmation first).",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "toolbar.removeHelp": {
+      "comment": "Tooltip of the toolbar button that removes the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove selected torrents"
+          }
+        }
+      }
+    },
+    "toolbar.resumeButton": {
+      "comment": "Toolbar button in the main window that resumes the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "toolbar.resumeHelp": {
+      "comment": "Tooltip of the toolbar button that resumes the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume selected torrents"
+          }
+        }
+      }
+    },
+    "toolbar.searchButton": {
+      "comment": "Toolbar button in the main window that opens the torrent search field when the toolbar is too narrow to show it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "toolbar.searchHelp": {
+      "comment": "Tooltip of the toolbar button that opens the torrent search field.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search torrents"
+          }
+        }
+      }
+    },
+    "toolbar.searchPlaceholder": {
+      "comment": "Placeholder of the search field in the main window toolbar that filters the torrent list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search torrents"
+          }
+        }
+      }
+    },
+    "toolbar.setLocationButton": {
+      "comment": "Toolbar button in the main window that opens the Set Location sheet for the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Location"
+          }
+        }
+      }
+    },
+    "toolbar.setLocationHelp": {
+      "comment": "Tooltip of the toolbar button that changes the download folder of the selected torrents.",
+      "extractionState": "manual",
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set download location for selected torrents"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.1"
+}

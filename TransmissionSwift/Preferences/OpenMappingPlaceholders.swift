@@ -23,86 +23,86 @@ enum OpenMappingPlaceholders {
     /// drift apart.
     static let groups: [PlaceholderGroup] = [
         PlaceholderGroup(
-            title: "File",
+            title: .Preferences.mappingPlaceholdersFileGroup,
             items: [
                 PlaceholderItem(
                     token: Token.file,
                     summary:
-                        "The file or folder being opened, relative to the folder the torrent is saved under."
+                        .Preferences.mappingPlaceholdersFileSummary
                 ),
                 PlaceholderItem(
                     token: Token.fileAbsolute,
                     summary:
-                        "Same as \(Token.file), but prefixed with the torrent's full download folder (absolute path)."
+                        .Preferences.mappingPlaceholdersFileAbsoluteSummary(token: Token.file)
                 ),
             ]
         ),
         PlaceholderGroup(
-            title: "Torrent",
+            title: .Preferences.mappingPlaceholdersTorrentGroup,
             items: [
                 PlaceholderItem(
                     token: "{folder}",
                     summary:
-                        "The folder the torrent is saved under, relative to the daemon's default download folder."
+                        .Preferences.mappingPlaceholdersFolderSummary
                 ),
-                PlaceholderItem(token: "{path}", summary: "The torrent's full download folder."),
+                PlaceholderItem(token: "{path}", summary: .Preferences.mappingPlaceholdersPathSummary),
             ]
         ),
         PlaceholderGroup(
-            title: "Server",
+            title: .Preferences.mappingPlaceholdersServerGroup,
             items: [
-                PlaceholderItem(token: Token.host, summary: "Server host."),
-                PlaceholderItem(token: "{port}", summary: "Server port."),
-                PlaceholderItem(token: "{user}", summary: "Server username (empty when unset)."),
+                PlaceholderItem(token: Token.host, summary: .Preferences.mappingPlaceholdersHostSummary),
+                PlaceholderItem(token: "{port}", summary: .Preferences.mappingPlaceholdersPortSummary),
+                PlaceholderItem(token: "{user}", summary: .Preferences.mappingPlaceholdersUserSummary),
                 PlaceholderItem(
                     token: "{password}",
                     summary:
-                        "Raw password. Avoid it when it can contain / or %. Prefer \(Token.passwordEncoded)."
+                        .Preferences.mappingPlaceholdersPasswordSummary(token: Token.passwordEncoded)
                 ),
                 PlaceholderItem(
                     token: Token.passwordEncoded,
-                    summary: "Percent-encoded password, safe to embed for basic auth."),
+                    summary: .Preferences.mappingPlaceholdersPasswordEncodedSummary),
                 PlaceholderItem(
-                    token: "{download-dir}", summary: "The daemon's default download folder."),
+                    token: "{download-dir}", summary: .Preferences.mappingPlaceholdersDownloadDirSummary),
             ]
         ),
     ]
 
     static let presets: [MappingPreset] = [
         MappingPreset(
-            label: "Reveal in Finder (from local daemon)",
+            label: .Preferences.mappingPresetsFinderLocalLabel,
             defaultName: "Finder",
             template: "file:///{download-dir}/{folder}/{file}",
             action: .finder,
-            explanation: "Reveal the torrent's file or folder in Finder. The daemon runs on this Mac."
+            explanation: .Preferences.mappingPresetsFinderLocalExplanation
         ),
         MappingPreset(
-            label: "Reveal in Finder (mounted volume)",
+            label: .Preferences.mappingPresetsFinderMountedLabel,
             defaultName: "Finder",
             template: "file:///Volumes/transmission/{folder}/{file}",
             action: .finder,
-            explanation: "Reveal the file or folder in Finder. The daemon's download folder is mounted on this Mac."
+            explanation: .Preferences.mappingPresetsFinderMountedExplanation
         ),
         MappingPreset(
-            label: "Open with default app",
-            defaultName: String(localized: "Default app"),
+            label: .Preferences.mappingPresetsDefaultAppLabel,
+            defaultName: String(localized: .Preferences.mappingPresetsDefaultAppName),
             template: "file:///{fileAbsolute}",
             action: .open,
-            explanation: "Open the file with its default macOS app (e.g. Music for mp3, TextEdit for txt)."
+            explanation: .Preferences.mappingPresetsDefaultAppExplanation
         ),
         MappingPreset(
-            label: "Open in Cyberduck",
+            label: .Preferences.mappingPresetsCyberduckLabel,
             defaultName: "Cyberduck",
             template: "sftp://{user}@{host}/{fileAbsolute}",
             action: .open,
-            explanation: "Open the file or download folder over SFTP in Cyberduck."
+            explanation: .Preferences.mappingPresetsCyberduckExplanation
         ),
         MappingPreset(
-            label: "Open in Swizzin web",
+            label: .Preferences.mappingPresetsSwizzinLabel,
             defaultName: "Swizzin Web",
             template: "https://{user}:{password-encoded}@{host}/transmission.downloads/{folder}/{file}",
             action: .open,
-            explanation: "Open the file in swizzin's web downloads view (basic auth)."
+            explanation: .Preferences.mappingPresetsSwizzinExplanation
         ),
     ]
 }
@@ -158,14 +158,18 @@ struct PlaceholderReferenceView: View {
                 }
                 Divider()
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("How \(OpenMappingPlaceholders.Token.file) resolves")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text("Torrent list, single-file torrent: the file itself, e.g. \("myfile.txt")")
-                    Text("Torrent list, multi-file torrent: the torrent's folder, e.g. \(("Series1/"))")
-                    Text("Files tab, one file selected: that file, e.g. \(("Series1/Episode1"))")
                     Text(
-                        "\(OpenMappingPlaceholders.Token.fileAbsolute) is the same path, prefixed with the torrent's download folder."
+                        .Preferences.mappingPlaceholdersReferenceResolvesTitle(
+                            token: OpenMappingPlaceholders.Token.file)
+                    )
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    Text(.Preferences.mappingPlaceholdersReferenceSingleFile(example: "myfile.txt"))
+                    Text(.Preferences.mappingPlaceholdersReferenceMultiFile(example: ("Series1/")))
+                    Text(.Preferences.mappingPlaceholdersReferenceFilesTab(example: ("Series1/Episode1")))
+                    Text(
+                        .Preferences.mappingPlaceholdersReferenceAbsolute(
+                            token: OpenMappingPlaceholders.Token.fileAbsolute)
                     )
                 }
                 .font(.caption)

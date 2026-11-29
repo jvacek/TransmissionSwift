@@ -14,13 +14,13 @@ struct ServerStatsPopoverView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let stats = store.session.sessionStats {
-                section("Current session", stats.currentStats, showsSessionCount: false)
+                section(.App.serverStatsCurrentSection, stats.currentStats, showsSessionCount: false)
                 Divider()
-                section("All time", stats.cumulativeStats, showsSessionCount: true)
+                section(.App.serverStatsAllTimeSection, stats.cumulativeStats, showsSessionCount: true)
             } else {
-                Text("Statistics unavailable")
+                Text(.App.serverStatsUnavailable)
                     .foregroundStyle(.secondary)
-                Text("The server did not report its transfer statistics.")
+                Text(.App.serverStatsUnavailableCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -31,23 +31,23 @@ struct ServerStatsPopoverView: View {
     }
 
     private func section(
-        _ title: LocalizedStringKey, _ stats: SessionStats.Stats, showsSessionCount: Bool
+        _ title: LocalizedStringResource, _ stats: SessionStats.Stats, showsSessionCount: Bool
     ) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title)
                 .font(.headline)
-            row("Downloaded", ColumnFormatters.humanizedSize(stats.downloadedBytes))
-            row("Uploaded", ColumnFormatters.humanizedSize(stats.uploadedBytes))
-            row("Ratio", ratioText(stats))
-            row("Files added", "\(stats.filesAdded)")
-            row("Active time", ColumnFormatters.humanizedDuration(stats.secondsActive))
+            row(.App.serverStatsDownloadedLabel, ColumnFormatters.humanizedSize(stats.downloadedBytes))
+            row(.App.serverStatsUploadedLabel, ColumnFormatters.humanizedSize(stats.uploadedBytes))
+            row(.App.serverStatsRatioLabel, ratioText(stats))
+            row(.App.serverStatsFilesAddedLabel, "\(stats.filesAdded)")
+            row(.App.serverStatsActiveTimeLabel, ColumnFormatters.humanizedDuration(stats.secondsActive))
             if showsSessionCount {
-                row("Sessions", "\(stats.sessionCount)")
+                row(.App.serverStatsSessionsLabel, "\(stats.sessionCount)")
             }
         }
     }
 
-    private func row(_ label: LocalizedStringKey, _ value: String) -> some View {
+    private func row(_ label: LocalizedStringResource, _ value: String) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(label)
                 .foregroundStyle(.secondary)

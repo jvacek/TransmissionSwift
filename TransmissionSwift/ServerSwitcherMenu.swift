@@ -11,7 +11,7 @@ struct ServerSwitcherMenu: View {
     @Environment(ServerProfileStore.self) private var profileStore
     let onOpenSettings: () -> Void
 
-    private var name: String { profileStore.activeProfile?.label ?? String(localized: "No Server") }
+    private var name: String { profileStore.activeProfile?.label ?? String(localized: .App.serverSwitcherNoServer) }
 
     var body: some View {
         Menu {
@@ -26,12 +26,12 @@ struct ServerSwitcherMenu: View {
                 }
             }
             Divider()
-            Button("Server Settings…", action: onOpenSettings)
+            Button(.App.serverSwitcherServerSettingsMenuItem, action: onOpenSettings)
         } label: {
             // Titled "Server" for the toolbar's Icon and Text caption, but drawn
             // with the server's name: the only place the window shows it, as
             // the title is kept out of the toolbar (see `navigationTitle`).
-            Label("Server", systemImage: "server.rack")
+            Label(.App.serverSwitcherLabel, systemImage: "server.rack")
                 .labelStyle(NameLabelStyle(name: name))
         }
         // Capped so a long name truncates instead of widening the window.

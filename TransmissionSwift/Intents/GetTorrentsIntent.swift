@@ -18,16 +18,25 @@ enum TorrentStatusOption: String, AppEnum, CaseIterable, Sendable {
     case queued
     case error
 
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Torrent Status")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(
+        name: LocalizedStringResource("torrentStatus.typeName", defaultValue: "Torrent Status", table: "Intents"))
     static let caseDisplayRepresentations: [TorrentStatusOption: DisplayRepresentation] = [
-        .all: "All",
-        .downloading: "Downloading",
-        .seeding: "Seeding",
-        .active: "Active",
-        .paused: "Paused",
-        .checking: "Checking",
-        .queued: "Queued",
-        .error: "Error",
+        .all: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.all", defaultValue: "All", table: "Intents")),
+        .downloading: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.downloading", defaultValue: "Downloading", table: "Intents")),
+        .seeding: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.seeding", defaultValue: "Seeding", table: "Intents")),
+        .active: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.active", defaultValue: "Active", table: "Intents")),
+        .paused: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.paused", defaultValue: "Paused", table: "Intents")),
+        .checking: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.checking", defaultValue: "Checking", table: "Intents")),
+        .queued: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.queued", defaultValue: "Queued", table: "Intents")),
+        .error: DisplayRepresentation(
+            title: LocalizedStringResource("torrentStatus.error", defaultValue: "Error", table: "Intents")),
     ]
 
     var filter: TorrentStatusFilter {
@@ -47,29 +56,49 @@ enum TorrentStatusOption: String, AppEnum, CaseIterable, Sendable {
 /// Returns a server's torrents as entities, so a shortcut can choose one or
 /// loop over them. Also donates the result to Spotlight.
 struct GetTorrentsIntent: AppIntent {
-    static let title: LocalizedStringResource = "Get Torrents"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "getTorrents.title", defaultValue: "Get Torrents", table: "Intents")
     static var description: IntentDescription? {
         IntentDescription(
-            "Returns torrents from a Transmission server. Filters combine, so a torrent must match every one you set. Blank filters are ignored."
+            LocalizedStringResource(
+                "getTorrents.description",
+                defaultValue:
+                    "Returns torrents from a Transmission server. Filters combine, so a torrent must match every one you set. Blank filters are ignored.",
+                table: "Intents")
         )
     }
     static let openAppWhenRun = false
 
-    @Parameter(title: "Server")
+    @Parameter(title: LocalizedStringResource("getTorrents.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
     @Parameter(
-        title: "Status", description: "Only torrents in this state. Defaults to All.",
+        title: LocalizedStringResource("getTorrents.status.parameter", defaultValue: "Status", table: "Intents"),
+        description: LocalizedStringResource(
+            "getTorrents.status.parameterDescription", defaultValue: "Only torrents in this state. Defaults to All.",
+            table: "Intents"),
         default: .all)
     var status: TorrentStatusOption?
 
-    @Parameter(title: "Label", description: "Only torrents carrying this label.")
+    @Parameter(
+        title: LocalizedStringResource("getTorrents.label.parameter", defaultValue: "Label", table: "Intents"),
+        description: LocalizedStringResource(
+            "getTorrents.label.parameterDescription", defaultValue: "Only torrents carrying this label.",
+            table: "Intents"))
     var label: String?
 
-    @Parameter(title: "Tracker", description: "Only torrents whose primary tracker is this host.")
+    @Parameter(
+        title: LocalizedStringResource("getTorrents.tracker.parameter", defaultValue: "Tracker", table: "Intents"),
+        description: LocalizedStringResource(
+            "getTorrents.tracker.parameterDescription",
+            defaultValue: "Only torrents whose primary tracker is this host.", table: "Intents"))
     var tracker: String?
 
-    @Parameter(title: "Search", description: "Only torrents whose name contains this text.")
+    @Parameter(
+        title: LocalizedStringResource("getTorrents.search.parameter", defaultValue: "Search", table: "Intents"),
+        description: LocalizedStringResource(
+            "getTorrents.search.parameterDescription", defaultValue: "Only torrents whose name contains this text.",
+            table: "Intents"))
     var search: String?
 
     static var parameterSummary: some ParameterSummary {
@@ -110,10 +139,11 @@ struct GetTorrentsIntent: AppIntent {
         let entities = torrents.map { TorrentEntity(torrent: $0, serverID: serverID) }
         guard !entities.isEmpty else {
             return .result(
-                value: entities, dialog: "No matching torrents on \(profile.label).")
+                value: entities, dialog: IntentDialog(.Intents.getTorrentsResultEmpty(server: profile.label)))
         }
         let dialog = IntentDialog(
-            stringLiteral: String(localized: "\(entities.count) torrents on \(profile.label)."))
+            stringLiteral: String(
+                localized: .Intents.getTorrentsResultCount(count: entities.count, server: profile.label)))
         return .result(value: entities, dialog: dialog)
     }
 }

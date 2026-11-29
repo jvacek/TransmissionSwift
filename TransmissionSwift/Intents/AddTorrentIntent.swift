@@ -9,38 +9,52 @@ import UniformTypeIdentifiers
 /// Adds a `.torrent` file to a server, with the options the daemon's
 /// `torrent-add` accepts.
 struct AddTorrentFileIntent: AppIntent {
-    static let title: LocalizedStringResource = "Add Torrent File"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "addTorrentFile.title", defaultValue: "Add Torrent File", table: "Intents")
     static var description: IntentDescription? {
-        IntentDescription("Adds a .torrent file to a Transmission server.")
+        IntentDescription(
+            LocalizedStringResource(
+                "addTorrentFile.description", defaultValue: "Adds a .torrent file to a Transmission server.",
+                table: "Intents"))
     }
     static let openAppWhenRun = false
 
     /// `.data` because App Intents' metadata processor can't resolve the app's
     /// imported `org.bittorrent.torrent` UTI; the daemon rejects non-torrent
     /// payloads anyway.
-    @Parameter(title: "Torrent File", supportedContentTypes: [.data])
+    @Parameter(
+        title: LocalizedStringResource(
+            "addTorrentFile.torrentFile.parameter", defaultValue: "Torrent File", table: "Intents"),
+        supportedContentTypes: [.data])
     var file: IntentFile
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentFile.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Add Paused")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentFile.paused.parameter", defaultValue: "Add Paused", table: "Intents"))
     var paused: Bool?
 
-    @Parameter(title: "Destination Folder")
+    @Parameter(
+        title: LocalizedStringResource(
+            "addTorrentFile.destination.parameter", defaultValue: "Destination Folder", table: "Intents"))
     var destination: String?
 
-    @Parameter(title: "Labels")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentFile.labels.parameter", defaultValue: "Labels", table: "Intents"))
     var labels: [String]?
 
-    @Parameter(title: "Priority", default: .normal)
+    @Parameter(
+        title: LocalizedStringResource("addTorrentFile.priority.parameter", defaultValue: "Priority", table: "Intents"),
+        default: .normal)
     var priority: PriorityOption?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let dialog = try await addTorrent(
             server: server, link: nil, file: file, paused: paused,
             destination: destination, labels: labels, priority: priority)
-        return .result(dialog: "\(dialog)")
+        return .result(dialog: IntentDialog(stringLiteral: dialog))
     }
 }
 
@@ -48,37 +62,50 @@ struct AddTorrentFileIntent: AppIntent {
 /// `AddTorrentFileIntent` because a link and a file are mutually exclusive, and
 /// App Intents can't express "exactly one of these two".
 struct AddMagnetLinkIntent: AppIntent {
-    static let title: LocalizedStringResource = "Add Torrent Link"
+    static let title: LocalizedStringResource = LocalizedStringResource(
+        "addTorrentLink.title", defaultValue: "Add Torrent Link", table: "Intents")
     static var description: IntentDescription? {
-        IntentDescription("Adds a magnet link or torrent URL to a Transmission server.")
+        IntentDescription(
+            LocalizedStringResource(
+                "addTorrentLink.description",
+                defaultValue: "Adds a magnet link or torrent URL to a Transmission server.", table: "Intents"))
     }
     static let openAppWhenRun = false
 
     /// Kept named `magnet` so parameter identifiers in existing Shortcuts stay
     /// valid; the title also accepts an http(s) URL.
-    @Parameter(title: "Magnet Link or URL")
+    @Parameter(
+        title: LocalizedStringResource(
+            "addTorrentLink.link.parameter", defaultValue: "Magnet Link or URL", table: "Intents"))
     var magnet: URL
 
-    @Parameter(title: "Server")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentLink.server.parameter", defaultValue: "Server", table: "Intents"))
     var server: ServerEntity?
 
-    @Parameter(title: "Add Paused")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentLink.paused.parameter", defaultValue: "Add Paused", table: "Intents"))
     var paused: Bool?
 
-    @Parameter(title: "Destination Folder")
+    @Parameter(
+        title: LocalizedStringResource(
+            "addTorrentLink.destination.parameter", defaultValue: "Destination Folder", table: "Intents"))
     var destination: String?
 
-    @Parameter(title: "Labels")
+    @Parameter(
+        title: LocalizedStringResource("addTorrentLink.labels.parameter", defaultValue: "Labels", table: "Intents"))
     var labels: [String]?
 
-    @Parameter(title: "Priority", default: .normal)
+    @Parameter(
+        title: LocalizedStringResource("addTorrentLink.priority.parameter", defaultValue: "Priority", table: "Intents"),
+        default: .normal)
     var priority: PriorityOption?
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let dialog = try await addTorrent(
             server: server, link: magnet.absoluteString, file: nil, paused: paused,
             destination: destination, labels: labels, priority: priority)
-        return .result(dialog: "\(dialog)")
+        return .result(dialog: IntentDialog(stringLiteral: dialog))
     }
 }
 
@@ -119,7 +146,7 @@ private func addTorrent(
         fileURL = url
         source = .file(name: name.isEmpty ? nil : name)
     } else {
-        throw IntentError(message: String(localized: "Provide a magnet link, torrent URL or torrent file."))
+        throw IntentError(message: String(localized: .Intents.addTorrentErrorNoSource))
     }
 
     let startWhenAdded = !(paused ?? false)
@@ -147,14 +174,16 @@ private enum AddedSource {
     /// One whole sentence per case, so translations can reorder freely.
     func dialog(server: String, paused: Bool) -> String {
         switch (self, paused) {
-        case (.magnetLink, false): String(localized: "Added the magnet link to \(server).")
-        case (.magnetLink, true): String(localized: "Added the magnet link to \(server), paused.")
-        case (.torrentURL, false): String(localized: "Added the torrent URL to \(server).")
-        case (.torrentURL, true): String(localized: "Added the torrent URL to \(server), paused.")
-        case (.file(let name?), false): String(localized: "Added “\(name)” to \(server).")
-        case (.file(let name?), true): String(localized: "Added “\(name)” to \(server), paused.")
-        case (.file(nil), false): String(localized: "Added the torrent file to \(server).")
-        case (.file(nil), true): String(localized: "Added the torrent file to \(server), paused.")
+        case (.magnetLink, false): String(localized: .Intents.addTorrentResultMagnetLink(server: server))
+        case (.magnetLink, true): String(localized: .Intents.addTorrentResultMagnetLinkPaused(server: server))
+        case (.torrentURL, false): String(localized: .Intents.addTorrentResultTorrentURL(server: server))
+        case (.torrentURL, true): String(localized: .Intents.addTorrentResultTorrentURLPaused(server: server))
+        case (.file(let name?), false):
+            String(localized: .Intents.addTorrentResultNamedFile(name: name, server: server))
+        case (.file(let name?), true):
+            String(localized: .Intents.addTorrentResultNamedFilePaused(name: name, server: server))
+        case (.file(nil), false): String(localized: .Intents.addTorrentResultFile(server: server))
+        case (.file(nil), true): String(localized: .Intents.addTorrentResultFilePaused(server: server))
         }
     }
 }

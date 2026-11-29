@@ -106,16 +106,16 @@ nonisolated final class AppEnvironment: Sendable {
     /// not be silently replaced by the active profile.
     private static func missingServerMessage(_ server: ServerEntity?) -> String {
         if server != nil {
-            return String(localized: "That server is no longer configured. Pick another one in the shortcut.")
+            return String(localized: .Intents.intentErrorServerRemoved)
         }
-        return String(localized: "No Transmission servers are configured. Add one in TransmissionSwift first.")
+        return String(localized: .Intents.intentErrorNoServers)
     }
 
     /// The mutation half of a resolved service, or a user-facing error when the
     /// source is read-only (snapshot replay).
     func requireMutations(_ service: any TorrentReading) throws -> any TorrentMutating {
         guard let mutations = service.mutations else {
-            throw IntentError(message: String(localized: "This server is read-only."))
+            throw IntentError(message: String(localized: .Intents.intentErrorReadOnlyServer))
         }
         return mutations
     }
@@ -132,7 +132,7 @@ nonisolated final class AppEnvironment: Sendable {
         let mutations = try requireMutations(service)
         let targets = try await TorrentCatalog.targets(torrents, profile: profile, service: service)
         guard !targets.isEmpty else {
-            throw IntentError(message: String(localized: "No matching torrents on \(profile.label)."))
+            throw IntentError(message: String(localized: .Intents.intentErrorNoMatchingTorrents(server: profile.label)))
         }
         return (profile, mutations, targets)
     }
@@ -152,7 +152,7 @@ nonisolated final class AppEnvironment: Sendable {
         }
         if mode == .snapshot, let snapshotFileURL {
             guard let service = try? SnapshotTorrentService(fileURL: snapshotFileURL) else {
-                throw IntentError(message: String(localized: "Couldn't read the snapshot file."))
+                throw IntentError(message: String(localized: .Intents.intentErrorSnapshotUnreadable))
             }
             return service
         }
@@ -166,12 +166,12 @@ nonisolated final class AppEnvironment: Sendable {
     private static func serviceFailureMessage(_ error: any Error, server: String) -> String {
         switch error {
         case TransmissionServiceFactory.Failure.invalidRPCURL:
-            return String(localized: "The server “\(server)” has an invalid RPC address.")
+            return String(localized: .Intents.intentErrorInvalidRPCAddress(server: server))
         case TransmissionServiceFactory.Failure.keychain:
             return String(
-                localized: "Couldn't read the saved password for “\(server)”. Unlock your Keychain and try again.")
+                localized: .Intents.intentErrorKeychainLocked(server: server))
         default:
-            return String(localized: "Couldn't connect to “\(server)”.")
+            return String(localized: .Intents.intentErrorConnectionFailed(server: server))
         }
     }
 }
@@ -194,7 +194,7 @@ nonisolated extension AppEnvironment {
     /// `current`, or a user-facing error when the app hasn't registered yet.
     static func require() throws -> AppEnvironment {
         guard let environment = current else {
-            throw IntentError(message: String(localized: "TransmissionSwift isn't ready. Open the app and try again."))
+            throw IntentError(message: String(localized: .Intents.intentErrorAppNotReady))
         }
         return environment
     }

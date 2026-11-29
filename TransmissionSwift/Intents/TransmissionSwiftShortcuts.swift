@@ -16,7 +16,7 @@ struct TransmissionSwiftShortcuts: AppShortcutsProvider {
                 "Get my Transmission servers in \(.applicationName)",
                 "List my servers in \(.applicationName)",
             ],
-            shortTitle: "Get Servers",
+            shortTitle: LocalizedStringResource("getServers.shortTitle", defaultValue: "Get Servers", table: "Intents"),
             systemImageName: "server.rack")
         AppShortcut(
             intent: GetServerStatsIntent(),
@@ -25,7 +25,8 @@ struct TransmissionSwiftShortcuts: AppShortcutsProvider {
                 "Get server stats in \(.applicationName)",
                 "Get free space in \(.applicationName)",
             ],
-            shortTitle: "Server Info",
+            shortTitle: LocalizedStringResource(
+                "getServerInfo.shortTitle", defaultValue: "Server Info", table: "Intents"),
             systemImageName: "chart.bar")
         AppShortcut(
             intent: PauseTorrentsIntent(),
@@ -33,7 +34,8 @@ struct TransmissionSwiftShortcuts: AppShortcutsProvider {
                 "Pause torrents in \(.applicationName)",
                 "Pause all torrents in \(.applicationName)",
             ],
-            shortTitle: "Pause Torrents",
+            shortTitle: LocalizedStringResource(
+                "pauseTorrents.shortTitle", defaultValue: "Pause Torrents", table: "Intents"),
             systemImageName: "pause")
         AppShortcut(
             intent: ResumeTorrentsIntent(),
@@ -41,7 +43,8 @@ struct TransmissionSwiftShortcuts: AppShortcutsProvider {
                 "Resume torrents in \(.applicationName)",
                 "Resume all torrents in \(.applicationName)",
             ],
-            shortTitle: "Resume Torrents",
+            shortTitle: LocalizedStringResource(
+                "resumeTorrents.shortTitle", defaultValue: "Resume Torrents", table: "Intents"),
             systemImageName: "play")
     }
 }

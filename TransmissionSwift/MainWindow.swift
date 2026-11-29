@@ -191,32 +191,32 @@ struct MainWindow: View {
                 ),
                 presenting: store.actions.pendingRemoval
             ) { _ in
-                Button("Remove", role: .destructive) { store.actions.confirmPendingRemoval() }
-                Button("Cancel", role: .cancel) { store.actions.cancelPendingRemoval() }
+                Button(.App.removeConfirmRemoveButton, role: .destructive) { store.actions.confirmPendingRemoval() }
+                Button(.App.removeConfirmCancelButton, role: .cancel) { store.actions.cancelPendingRemoval() }
             } message: { pending in
                 Text(removeDialogMessage(for: pending))
             }
             .alert(
-                Text(store.lastActionError?.title ?? "Action Failed"),
+                Text(store.lastActionError?.title ?? .App.actionErrorTitle),
                 isPresented: Binding(
                     get: { store.lastActionError != nil },
                     set: { if !$0 { store.lastActionError = nil } }
                 ),
                 presenting: store.lastActionError
             ) { _ in
-                Button("OK", role: .cancel) { store.lastActionError = nil }
+                Button(.App.actionErrorOkButton, role: .cancel) { store.lastActionError = nil }
             } message: { error in
                 Text(error.localizedDescription)
             }
             .alert(
-                "Server List Not Loaded",
+                .App.serverListErrorTitle,
                 isPresented: Binding(
                     get: { profileStore.loadError != nil },
                     set: { if !$0 { profileStore.acknowledgeLoadError() } }
                 ),
                 presenting: profileStore.loadError
             ) { _ in
-                Button("OK", role: .cancel) { profileStore.acknowledgeLoadError() }
+                Button(.App.serverListErrorOkButton, role: .cancel) { profileStore.acknowledgeLoadError() }
             } message: { error in
                 Text(error.localizedDescription)
             }
@@ -308,15 +308,17 @@ struct MainWindow: View {
 
     /// Title / message for the remove confirmation dialog.
     private var removeDialogTitle: String {
-        guard let pending = store.actions.pendingRemoval else { return String(localized: "Remove Torrents") }
-        return String(localized: "Remove \(pending.ids.count) Torrents?")
+        guard let pending = store.actions.pendingRemoval else {
+            return String(localized: .App.removeConfirmFallbackTitle)
+        }
+        return String(localized: .App.removeConfirmTitle(count: pending.ids.count))
     }
 
     private func removeDialogMessage(for pending: PendingRemoval) -> String {
         if pending.deleteLocalData {
-            return String(localized: "The torrents and their downloaded data will be deleted from the server.")
+            return String(localized: .App.removeConfirmDeleteDataMessage)
         }
-        return String(localized: "The torrents will be removed from the list. Downloaded data stays on the server.")
+        return String(localized: .App.removeConfirmKeepDataMessage)
     }
 
     /// Applies a pending "open torrent" request from an App Intent: switch to
@@ -353,23 +355,25 @@ struct MainWindow: View {
             switch store.connection {
             case .connecting:
                 if let label = profileStore.activeProfile?.label {
-                    connectingPlaceholder(message: "Connecting to \(label)…")
+                    connectingPlaceholder(message: .App.mainWindowConnectingToServer(name: label))
                 } else {
-                    connectingPlaceholder(message: "Connecting…")
+                    connectingPlaceholder(message: .App.mainWindowConnecting)
                 }
             case .awaitingKeychain:
-                connectingPlaceholder(message: "Waiting for keychain access…")
+                connectingPlaceholder(message: .App.mainWindowAwaitingKeychain)
             case .disconnected(let reason):
                 disconnectedView(reason: reason)
             case .connected:
                 if !store.list.searchQuery.isEmpty && store.list.visibleTorrents.isEmpty {
                     ContentUnavailableView {
-                        Label("No Results for “\(store.list.searchQuery)”", systemImage: "magnifyingglass")
+                        Label(
+                            .App.mainWindowNoResultsTitle(query: store.list.searchQuery), systemImage: "magnifyingglass"
+                        )
                     } description: {
-                        Text("Check the spelling or search for something else.")
+                        Text(.App.mainWindowNoResultsMessage)
                     } actions: {
-                        Button("Clear Search") { store.list.searchQuery = "" }
-                        Button("Reset Filters") {
+                        Button(.App.mainWindowNoResultsClearSearchButton) { store.list.searchQuery = "" }
+                        Button(.App.mainWindowNoResultsResetFiltersButton) {
                             store.list.searchQuery = ""
                             store.list.resetFilters()
                         }
@@ -383,7 +387,7 @@ struct MainWindow: View {
         }
     }
 
-    private func connectingPlaceholder(message: LocalizedStringKey) -> some View {
+    private func connectingPlaceholder(message: LocalizedStringResource) -> some View {
         // Deliberately NOT a live TorrentListView: a second table bound to the
         // same store during the connecting→connected transition caused
         // coordinators to race each other's selection writes (empty write
@@ -393,8 +397,9 @@ struct MainWindow: View {
         } description: {
             Text(message)
         } actions: {
-            Button("Cancel") {
-                store.simulateConnection(.disconnected(reason: String(localized: "Cancelled by user")))
+            Button(.App.mainWindowConnectingCancelButton) {
+                store.simulateConnection(
+                    .disconnected(reason: String(localized: .App.mainWindowConnectingCancelledReason)))
             }
         }
     }
@@ -402,20 +407,20 @@ struct MainWindow: View {
     private func disconnectedView(reason: String) -> some View {
         let profile = profileStore.activeProfile
         return ContentUnavailableView {
-            Label("Connection Lost", systemImage: "network.slash")
+            Label(.App.mainWindowDisconnectedTitle, systemImage: "network.slash")
         } description: {
             if let profile {
-                Text("Could not connect to \(profile.host):\(String(profile.port)).\n\(reason)")
+                Text(.App.mainWindowDisconnectedMessage(host: profile.host, port: String(profile.port), reason: reason))
             } else {
-                Text("Could not connect.\n\(reason)")
+                Text(.App.mainWindowDisconnectedMessageNoServer(reason: reason))
             }
         } actions: {
-            Button("Reconnect") {
+            Button(.App.mainWindowDisconnectedReconnectButton) {
                 guard let profile else { return }
                 Task { await connection.connect(to: profile) }
             }
             .buttonStyle(.glassProminent)
-            Button("Server Settings…") {
+            Button(.App.mainWindowDisconnectedServerSettingsButton) {
                 openServerSettings()
             }
         }
@@ -423,23 +428,23 @@ struct MainWindow: View {
 
     private var noTorrentsView: some View {
         ContentUnavailableView {
-            Label("No Torrents Yet", systemImage: "arrow.down.circle")
+            Label(.App.mainWindowNoTorrentsTitle, systemImage: "arrow.down.circle")
         } description: {
-            Text("Add a torrent file, magnet link, or URL to get started.")
+            Text(.App.mainWindowNoTorrentsMessage)
         } actions: {
-            Button("Add Torrent…") { store.openAddSheet() }
+            Button(.App.mainWindowNoTorrentsAddTorrentButton) { store.openAddSheet() }
                 .buttonStyle(.glassProminent)
-            Button("Add Link…") { store.openAddSheet(mode: .link) }
+            Button(.App.mainWindowNoTorrentsAddLinkButton) { store.openAddSheet(mode: .link) }
         }
     }
 
     private var noServersView: some View {
         ContentUnavailableView {
-            Label("No Servers", systemImage: "server.rack")
+            Label(.App.mainWindowNoServersTitle, systemImage: "server.rack")
         } description: {
-            Text("Add a Transmission server in Settings to connect and start managing torrents.")
+            Text(.App.mainWindowNoServersMessage)
         } actions: {
-            Button("Add Server…") {
+            Button(.App.mainWindowNoServersAddServerButton) {
                 openServerSettings()
             }
             .buttonStyle(.glassProminent)

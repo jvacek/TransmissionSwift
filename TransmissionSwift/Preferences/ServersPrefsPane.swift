@@ -35,7 +35,7 @@ struct ServersPrefsPane: View {
         Form {
             Section {
                 if profileStore.profiles.isEmpty {
-                    Text("No servers yet.")
+                    Text(.Preferences.serversPrefsEmptyMessage)
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(sortedProfiles) { profile in
@@ -46,27 +46,27 @@ struct ServersPrefsPane: View {
                 Button {
                     editor = .create
                 } label: {
-                    Label("Add Server…", systemImage: "plus")
+                    Label(.Preferences.serversPrefsAddButton, systemImage: "plus")
                 }
                 .buttonStyle(.borderless)
             } header: {
-                Text("Servers")
+                Text(.Preferences.serversPrefsSectionTitle)
             }
         }
         .formStyle(.grouped)
         .alert(
-            "Couldn't Update Servers",
+            .Preferences.serversPrefsErrorAlertTitle,
             isPresented: Binding(
                 get: { actionError != nil },
                 set: { if !$0 { actionError = nil } }
             )
         ) {
-            Button("OK") { actionError = nil }
+            Button(.Preferences.serversPrefsErrorAlertOkButton) { actionError = nil }
         } message: {
             Text(actionError ?? "")
         }
         .removalConfirmation(
-            "Remove Server?", item: $pendingRemovalID,
+            .Preferences.serversPrefsRemoveConfirmTitle, item: $pendingRemovalID,
             message: { _ in Self.removalMessage }, onRemove: removeServer
         )
         .sheet(item: $editor) { target in
@@ -86,7 +86,7 @@ struct ServersPrefsPane: View {
     }
 
     static var removalMessage: String {
-        String(localized: "The saved password will be deleted. Torrents on the daemon are not affected.")
+        String(localized: .Preferences.serversPrefsRemoveConfirmMessage)
     }
 
     /// Duplicate and Remove only exist for a saved server.
@@ -112,7 +112,7 @@ struct ServersPrefsPane: View {
             if isActive {
                 Image(systemName: "checkmark")
                     .foregroundStyle(.secondary)
-                    .help("Active server")
+                    .help(.Preferences.serversPrefsActiveHelp)
             }
             Button {
                 editor = .edit(profile)
@@ -120,19 +120,19 @@ struct ServersPrefsPane: View {
                 Image(systemName: "info.circle")
             }
             .buttonStyle(.borderless)
-            .help("Server Details")
-            .accessibilityLabel("Details for \(profile.label)")
+            .help(.Preferences.serversPrefsDetailsHelp)
+            .accessibilityLabel(.Preferences.serversPrefsDetailsLabel(name: profile.label))
         }
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { editor = .edit(profile) }
         .contextMenu {
             if !isActive {
-                Button("Make Active") { makeActive(profile.id) }
+                Button(.Preferences.serversPrefsMenuMakeActive) { makeActive(profile.id) }
             }
-            Button("Edit…") { editor = .edit(profile) }
-            Button("Duplicate") { duplicate(profile.id) }
+            Button(.Preferences.serversPrefsMenuEdit) { editor = .edit(profile) }
+            Button(.Preferences.serversPrefsMenuDuplicate) { duplicate(profile.id) }
             Divider()
-            Button("Remove…", role: .destructive) { pendingRemovalID = profile.id }
+            Button(.Preferences.serversPrefsMenuRemove, role: .destructive) { pendingRemovalID = profile.id }
         }
     }
 
@@ -160,7 +160,7 @@ struct ServersPrefsPane: View {
                     try keychain.setPassword(password, for: copy.id)
                 }
             } catch {
-                actionError = String(localized: "The copy was created, but its saved password couldn't be copied.")
+                actionError = String(localized: .Preferences.serversPrefsDuplicatePasswordError)
             }
             return copy
         } catch {
@@ -253,26 +253,29 @@ struct ServerProfileForm: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(isCreating ? "Add Server" : "Edit Server")
+            Text(isCreating ? .Preferences.serverEditorAddTitle : .Preferences.serverEditorEditTitle)
                 .font(.headline)
                 .padding(.horizontal, 20)
 
             Form {
-                Section("Connection") {
-                    TextField("Label", text: $fields.label, prompt: Text("Home NAS"))
-                    TextField("Host", text: $fields.host, prompt: Text(verbatim: "localhost"))
+                Section(.Preferences.serverEditorConnectionSectionTitle) {
                     TextField(
-                        "Port",
+                        .Preferences.serverEditorLabelField, text: $fields.label,
+                        prompt: Text(.Preferences.serverEditorLabelPlaceholder))
+                    TextField(
+                        .Preferences.serverEditorHostField, text: $fields.host, prompt: Text(verbatim: "localhost"))
+                    TextField(
+                        .Preferences.serverEditorPortField,
                         value: $fields.port,
                         format: .number.grouping(.never),
                         prompt: Text(verbatim: "9091")
                     )
                     TextField(
-                        "RPC path", text: $fields.rpcPath,
+                        .Preferences.serverEditorRpcPathField, text: $fields.rpcPath,
                         prompt: Text(verbatim: "/transmission/rpc"))
-                    Toggle("Use HTTPS", isOn: $fields.useHTTPS)
+                    Toggle(.Preferences.serverEditorHttpsToggle, isOn: $fields.useHTTPS)
                     HStack(spacing: 8) {
-                        Button("Test Connection") {
+                        Button(.Preferences.serverEditorTestButton) {
                             Task { await runConnectionTest() }
                         }
                         .disabled(isTesting || !isValid)
@@ -290,24 +293,29 @@ struct ServerProfileForm: View {
                     }
                 }
 
-                Section("Authentication") {
-                    TextField("Username", text: $fields.username, prompt: Text("Optional"))
+                Section(.Preferences.serverEditorAuthenticationSectionTitle) {
+                    TextField(
+                        .Preferences.serverEditorUsernameField, text: $fields.username,
+                        prompt: Text(.Preferences.serverEditorOptionalPlaceholder))
                     SecureField(
-                        "Password",
+                        .Preferences.serverEditorPasswordField,
                         text: $fields.password,
-                        prompt: Text(keepsStoredPassword ? "Leave blank to keep" : "Optional")
+                        prompt: Text(
+                            keepsStoredPassword
+                                ? .Preferences.serverEditorKeepPasswordPlaceholder
+                                : .Preferences.serverEditorOptionalPlaceholder)
                     )
                     if hasStoredPassword {
                         HStack {
                             if removesStoredPassword {
-                                Text("The saved password will be removed when you save.")
+                                Text(.Preferences.serverEditorPasswordRemovedCaption)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 Spacer()
-                                Button("Keep Saved Password") { removesStoredPassword = false }
+                                Button(.Preferences.serverEditorKeepPasswordButton) { removesStoredPassword = false }
                             } else {
                                 Spacer()
-                                Button("Remove Saved Password") { removesStoredPassword = true }
+                                Button(.Preferences.serverEditorRemovePasswordButton) { removesStoredPassword = true }
                             }
                         }
                     }
@@ -324,15 +332,15 @@ struct ServerProfileForm: View {
             }
 
             SheetButtonRow(
-                isCreating ? "Add Server" : "Save",
+                isCreating ? .Preferences.serverEditorAddButton : .Preferences.serverEditorSaveButton,
                 canConfirm: canSave,
                 onCancel: onCancel,
                 onConfirm: save
             ) {
                 EditorSheetActions(
                     isDirty: isDirty,
-                    duplicateHelp: "Make a copy of this server",
-                    removalTitle: "Remove Server?",
+                    duplicateHelp: .Preferences.serverEditorDuplicateHelp,
+                    removalTitle: .Preferences.serversPrefsRemoveConfirmTitle,
                     removalMessage: ServersPrefsPane.removalMessage,
                     onDuplicate: onDuplicate,
                     onRemove: onRemove)
@@ -393,7 +401,7 @@ struct ServerProfileForm: View {
         let probe = candidate
         guard let rpcURL = probe.rpcURL else {
             testFailed = true
-            testMessage = String(localized: "Invalid URL")
+            testMessage = String(localized: .Preferences.serverEditorTestInvalidURL)
             return
         }
 
@@ -407,7 +415,7 @@ struct ServerProfileForm: View {
                     pwd = try keychain.password(for: profile.id) ?? ""
                 } catch {
                     testFailed = true
-                    testMessage = String(localized: "Couldn't read the saved password from the Keychain.")
+                    testMessage = String(localized: .Preferences.serverEditorTestKeychainError)
                     return
                 }
             } else {
@@ -422,10 +430,8 @@ struct ServerProfileForm: View {
         do {
             let info = try await client.sessionGet()
             testFailed = false
-            let connected = String(localized: "Connected")
-            let version = String(
-                localized: "Transmission \(info.version) (RPC \(info.rpcVersion))")
-            testMessage = "\(connected) · \(version)"
+            testMessage = String(
+                localized: .Preferences.serverEditorTestConnected(version: info.version, rpcVersion: info.rpcVersion))
         } catch {
             testFailed = true
             testMessage = error.localizedDescription
@@ -455,7 +461,7 @@ struct ServerProfileForm: View {
                 try keychain.setPassword(fields.password, for: profile.id)
             }
         } catch {
-            saveError = String(localized: "The server was saved, but the password couldn't be updated in the Keychain.")
+            saveError = String(localized: .Preferences.serverEditorSavePasswordError)
             return
         }
         onSaved()

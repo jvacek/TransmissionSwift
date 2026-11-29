@@ -31,7 +31,7 @@ struct PreferencesView: View {
     var body: some View {
         NavigationSplitView(columnVisibility: .constant(.all)) {
             List(selection: $selection) {
-                Section("Application") {
+                Section(.Preferences.preferencesSidebarApplicationSection) {
                     ForEach(PrefsTab.applicationTabs) { tab in
                         Label(tab.title, systemImage: tab.systemImage)
                             .tag(tab)
@@ -111,9 +111,9 @@ struct PreferencesView: View {
     /// "Server (Home NAS)" — the server panes act on the active profile.
     private var serverSectionTitle: String {
         if let label = profileStore.activeProfile?.label, !label.isEmpty {
-            return String(localized: "Server (\(label))")
+            return String(localized: .Preferences.preferencesSidebarServerSectionNamed(name: label))
         }
-        return String(localized: "Server")
+        return String(localized: .Preferences.preferencesSidebarServerSection)
     }
 }
 
@@ -138,7 +138,7 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
         case .mappings:
             return String(
                 localized:
-                    "A mapping tells the app how a server's download folders are reachable from this Mac, so the torrent context menu can open them in another app."
+                    .Preferences.preferencesMappingsHelp
             )
         default:
             return nil
@@ -147,15 +147,15 @@ enum PrefsTab: String, Hashable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .general: return String(localized: "General")
-        case .servers: return String(localized: "Servers")
-        case .speed: return String(localized: "Speed")
-        case .transfers: return String(localized: "Transfers")
-        case .network: return String(localized: "Network")
-        case .updates: return String(localized: "Updates")
-        case .developer: return String(localized: "Developer")
-        case .tags: return String(localized: "Labels")
-        case .mappings: return String(localized: "Mappings")
+        case .general: return String(localized: .Preferences.preferencesTabGeneral)
+        case .servers: return String(localized: .Preferences.preferencesTabServers)
+        case .speed: return String(localized: .Preferences.preferencesTabSpeed)
+        case .transfers: return String(localized: .Preferences.preferencesTabTransfers)
+        case .network: return String(localized: .Preferences.preferencesTabNetwork)
+        case .updates: return String(localized: .Preferences.preferencesTabUpdates)
+        case .developer: return String(localized: .Preferences.preferencesTabDeveloper)
+        case .tags: return String(localized: .Preferences.preferencesTabLabels)
+        case .mappings: return String(localized: .Preferences.preferencesTabMappings)
         }
     }
 

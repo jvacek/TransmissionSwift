@@ -30,7 +30,7 @@ struct InspectorGeneralTab: View {
 
     private var transferSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Transfer")
+            Text(.Inspector.generalTransferSectionTitle)
                 .font(.headline)
 
             ProgressBar(value: torrent.displayProgress, tint: Color(nsColor: torrent.progressNSColor))
@@ -51,20 +51,20 @@ struct InspectorGeneralTab: View {
 
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
                 GridRow {
-                    Text("State")
+                    Text(.Inspector.generalStateLabel)
                         .foregroundStyle(.secondary)
                         .gridColumnAlignment(.trailing)
                     statusBadge
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                row("Download", ColumnFormatters.humanizedSpeed(torrent.downloadSpeed))
-                row("Upload", ColumnFormatters.humanizedSpeed(torrent.uploadSpeed))
-                row("Time left", ColumnFormatters.humanizedETA(torrent.eta, status: torrent.status))
-                row("Ratio", ColumnFormatters.ratio(torrent.ratio))
-                row("Peers", peersSummary)
-                row("Downloaded", ColumnFormatters.humanizedSize(torrent.downloadedEver))
-                row("Uploaded", ColumnFormatters.humanizedSize(torrent.uploadedEver))
-                row("Last activity") {
+                row(.Inspector.generalDownloadSpeedLabel, ColumnFormatters.humanizedSpeed(torrent.downloadSpeed))
+                row(.Inspector.generalUploadSpeedLabel, ColumnFormatters.humanizedSpeed(torrent.uploadSpeed))
+                row(.Inspector.generalTimeLeftLabel, ColumnFormatters.humanizedETA(torrent.eta, status: torrent.status))
+                row(.Inspector.generalRatioLabel, ColumnFormatters.ratio(torrent.ratio))
+                row(.Inspector.generalPeersLabel, peersSummary)
+                row(.Inspector.generalDownloadedLabel, ColumnFormatters.humanizedSize(torrent.downloadedEver))
+                row(.Inspector.generalUploadedLabel, ColumnFormatters.humanizedSize(torrent.uploadedEver))
+                row(.Inspector.generalLastActivityLabel) {
                     // Re-evaluated every minute: an idle torrent's poll data stops
                     // changing, so without the timeline "Just now" would never age.
                     TimelineView(.everyMinute) { context in
@@ -80,28 +80,28 @@ struct InspectorGeneralTab: View {
     /// Immutable facts about the torrent itself — what the .torrent encodes.
     private var metadataSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Metadata")
+            Text(.Inspector.generalMetadataSectionTitle)
                 .font(.headline)
 
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
                 nameRow
-                row("Size", ColumnFormatters.humanizedSize(torrent.size))
+                row(.Inspector.generalSizeLabel, ColumnFormatters.humanizedSize(torrent.size))
                 row(
-                    "Pieces",
+                    .Inspector.generalPiecesLabel,
                     "\(torrent.pieces.formatted()) × \(ColumnFormatters.humanizedSize(torrent.pieceSize))")
-                row("Added", torrent.addedAt.formatted(date: .abbreviated, time: .shortened))
+                row(.Inspector.generalAddedLabel, torrent.addedAt.formatted(date: .abbreviated, time: .shortened))
                 if let createdAt = torrent.createdAt {
                     row(
-                        "Created",
+                        .Inspector.generalCreatedLabel,
                         createdAt.formatted(date: .abbreviated, time: .shortened))
                 }
                 if let creator = torrent.creator {
-                    row("Creator", creator)
+                    row(.Inspector.generalCreatorLabel, creator)
                 }
                 commentRow
-                row("Private", torrent.isPrivate ? "Yes" : "No")
+                row(.Inspector.generalPrivateLabel, torrent.isPrivate ? "Yes" : "No")
                 magnetRow
-                row("Hash", torrent.hash, monospaced: true)
+                row(.Inspector.generalHashLabel, torrent.hash, monospaced: true)
             }
             .font(.callout)
         }
@@ -110,7 +110,7 @@ struct InspectorGeneralTab: View {
     /// Where the data lives and how it's organised — mutable, action-adjacent.
     private var locationSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Location & Labels")
+            Text(.Inspector.generalLocationSectionTitle)
                 .font(.headline)
 
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
@@ -126,7 +126,7 @@ struct InspectorGeneralTab: View {
     /// Wraps instead of truncating: the name is the one value worth reading whole.
     private var nameRow: some View {
         GridRow(alignment: .firstTextBaseline) {
-            Text("Name")
+            Text(.Inspector.generalNameLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -141,8 +141,8 @@ struct InspectorGeneralTab: View {
                         Image(systemName: "pencil")
                     }
                     .buttonStyle(.borderless)
-                    .help("Rename…")
-                    .accessibilityLabel("Rename Torrent")
+                    .help(.Inspector.generalRenameHelp)
+                    .accessibilityLabel(.Inspector.generalRenameLabel)
                 }
             }
         }
@@ -150,7 +150,7 @@ struct InspectorGeneralTab: View {
 
     private var locationRow: some View {
         GridRow {
-            Text("Location")
+            Text(.Inspector.generalLocationLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             HStack(spacing: 4) {
@@ -170,8 +170,8 @@ struct InspectorGeneralTab: View {
                         Image(systemName: "folder")
                     }
                     .buttonStyle(.borderless)
-                    .help("Set Location…")
-                    .accessibilityLabel("Set Location")
+                    .help(.Inspector.generalSetLocationHelp)
+                    .accessibilityLabel(.Inspector.generalSetLocationLabel)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -199,22 +199,26 @@ struct InspectorGeneralTab: View {
         let downloaded = Int64(Double(torrent.size) * torrent.progress)
         let size = String(
             localized:
-                "\(ColumnFormatters.humanizedSize(downloaded)) of \(ColumnFormatters.humanizedSize(torrent.size))"
+                .Inspector.generalProgressSizeCaption(
+                    downloaded: ColumnFormatters.humanizedSize(downloaded),
+                    total: ColumnFormatters.humanizedSize(torrent.size))
         )
-        let pieces = String(localized: "\(torrent.havePieces) of \(torrent.pieces) pieces")
+        let pieces = String(
+            localized: .Inspector.generalProgressPieceCount(have: torrent.havePieces, total: torrent.pieces))
         return "\(size) · \(pieces)"
     }
 
     private var peersSummary: String {
         let peers = String(
-            localized: "\(torrent.connectedPeerCount) connected of \(torrent.availablePeerCount)")
-        let seeds = String(localized: "\(torrent.seedCount) seeds")
+            localized: .Inspector.generalPeersConnectedCount(
+                connected: torrent.connectedPeerCount, available: torrent.availablePeerCount))
+        let seeds = String(localized: .Inspector.generalPeersSeedCount(count: torrent.seedCount))
         return "\(peers) · \(seeds)"
     }
 
     private var trackerRow: some View {
         GridRow {
-            Text("Tracker")
+            Text(.Inspector.generalTrackerLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             LinkableText(text: torrent.primaryTracker)
@@ -229,7 +233,7 @@ struct InspectorGeneralTab: View {
 
     private var commentRow: some View {
         GridRow {
-            Text("Comment")
+            Text(.Inspector.generalCommentLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             if let comment = torrent.comment, !comment.isEmpty {
@@ -239,7 +243,7 @@ struct InspectorGeneralTab: View {
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                Text("None")
+                Text(.Inspector.generalNoCommentValue)
                     .font(.callout)
                     .foregroundStyle(.tertiary)
             }
@@ -248,7 +252,7 @@ struct InspectorGeneralTab: View {
 
     private var magnetRow: some View {
         GridRow {
-            Text("Magnet")
+            Text(.Inspector.generalMagnetLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             if let magnet = torrent.magnetLink {
@@ -260,7 +264,7 @@ struct InspectorGeneralTab: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .help(magnet)
             } else {
-                Text("None")
+                Text(.Inspector.generalNoMagnetValue)
                     .font(.callout)
                     .foregroundStyle(.tertiary)
             }
@@ -269,12 +273,12 @@ struct InspectorGeneralTab: View {
 
     private var labelsRow: some View {
         GridRow {
-            Text("Labels")
+            Text(.Inspector.generalLabelsLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             HStack(spacing: 4) {
                 if torrent.labels.isEmpty {
-                    Text("None")
+                    Text(.Inspector.generalNoLabelsValue)
                         .foregroundStyle(.tertiary)
                 } else {
                     ForEach(torrent.labels, id: \.self) { label in
@@ -289,8 +293,8 @@ struct InspectorGeneralTab: View {
                         Image(systemName: "tag")
                     }
                     .buttonStyle(.borderless)
-                    .help("Edit Labels…")
-                    .accessibilityLabel("Edit Labels")
+                    .help(.Inspector.generalEditLabelsHelp)
+                    .accessibilityLabel(.Inspector.generalEditLabelsLabel)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -299,13 +303,13 @@ struct InspectorGeneralTab: View {
 
     private var priorityRow: some View {
         GridRow {
-            Text("Priority")
+            Text(.Inspector.generalPriorityLabel)
                 .foregroundStyle(.secondary)
                 .gridColumnAlignment(.trailing)
             HStack(spacing: 6) {
                 Image(systemName: torrent.priority.systemImage)
                     .foregroundStyle(torrent.priority.displayColor)
-                Picker("Priority", selection: priorityBinding) {
+                Picker(.Inspector.generalPriorityPicker, selection: priorityBinding) {
                     ForEach(TorrentPriority.allCases, id: \.self) { priority in
                         Text(priority.displayLabel).tag(priority)
                     }
@@ -316,7 +320,7 @@ struct InspectorGeneralTab: View {
                 .disabled(!store.actionsEnabled)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel("Priority: \(torrent.priority.displayLabel)")
+            .accessibilityLabel(.Inspector.generalPriorityAccessibilityLabel(priority: torrent.priority.displayLabel))
         }
     }
 
@@ -334,11 +338,11 @@ struct InspectorGeneralTab: View {
         TagPill(label: label, color: tagColors.color(for: label))
     }
 
-    private func row(_ label: LocalizedStringKey, _ value: String, monospaced: Bool = false) -> some View {
+    private func row(_ label: LocalizedStringResource, _ value: String, monospaced: Bool = false) -> some View {
         row(label) { valueText(value, monospaced: monospaced) }
     }
 
-    private func row(_ label: LocalizedStringKey, @ViewBuilder value: () -> some View) -> some View {
+    private func row(_ label: LocalizedStringResource, @ViewBuilder value: () -> some View) -> some View {
         GridRow {
             Text(label)
                 .foregroundStyle(.secondary)
