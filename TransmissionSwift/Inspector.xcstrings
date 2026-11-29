@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Add"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The announce URL, e.g. %1$(example)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce URL，例如 %1$(example)@"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Add Tracker"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加 Tracker"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adding…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在添加…"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Change"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The new announce URL for this tracker. It keeps its tier."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Tracker 的新 Announce URL；层级保持不变。"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Change Tracker URL"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改 Tracker URL"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changing…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在更改…"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "This tracker is already in the list."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 Tracker 已在列表中。"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter an announce URL."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 Announce URL。"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Enter a full announce URL, like %1$(example)@."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入完整的 Announce URL，例如 %1$(example)@。"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use the announce URL from the tracker you got this torrent from. Another tracker won't have this torrent, and a public one won't count toward your ratio."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请使用获取该种子时对应 Tracker 的 Announce URL。其他 Tracker 不会有这个种子，公共 Tracker 也不会计入你的分享率。"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Enter a different announce URL."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入不同的 Announce URL。"
+          }
         }
       }
     },
@@ -162,6 +240,12 @@
       "extractionState": "manual",
       "localizations": {
         "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announce URL"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Announce URL"
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Download %1$(path)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 %1$(path)@"
+          }
         }
       }
     },
@@ -190,6 +280,12 @@
             "state": "translated",
             "value": "Download Selected"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载所选"
+          }
         }
       }
     },
@@ -201,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Download"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载"
           }
         }
       }
@@ -226,6 +328,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld 个文件"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority for %1$(path)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(path)@ 的优先级"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "No file mappings configured"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未配置文件映射"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open with %1$(name)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 %1$(name)@ 打开"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Ascending"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升序"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descending"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "降序"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Order"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顺序"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Reveal in %1$(name)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 %1$(name)@ 中显示"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Don't Download Selected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不下载所选"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Sort By"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序方式"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sort files"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序文件"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Name"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Progress"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Size"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Sort by Name"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按名称排序"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sort by Priority"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按优先级排序"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Sort by Progress"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按进度排序"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sort by Size"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按大小排序"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Added"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加时间"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comment"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注释"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Created"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建时间"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Creator"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建者"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Download"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Downloaded"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Edit Labels…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑标签…"
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit Labels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑标签"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Hash"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哈希"
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Labels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "Last activity"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近活动"
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Location & Labels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置与标签"
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "Location"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置"
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Magnet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "磁力链接"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Metadata"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元数据"
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "None"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "None"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "None"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无"
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$(connected)lld connected of %2$(available)lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$(available)lld 个中已连接 %1$(connected)lld 个"
           }
         }
       }
@@ -718,6 +1066,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld 个种子"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -729,6 +1089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer"
           }
         }
       }
@@ -742,6 +1108,12 @@
             "state": "translated",
             "value": "Pieces"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "块"
+          }
         }
       }
     },
@@ -753,6 +1125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority: %1$(priority)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级：%1$(priority)@"
           }
         }
       }
@@ -766,6 +1144,12 @@
             "state": "translated",
             "value": "Priority"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级"
+          }
         }
       }
     },
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Priority"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级"
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Private"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "私有"
           }
         }
       }
@@ -824,6 +1220,28 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(have)lld / %2$#@total@"
+          },
+          "substitutions": {
+            "total": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 个分片"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -835,6 +1253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$(downloaded)@ of %2$(total)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(downloaded)@ / %2$(total)@"
           }
         }
       }
@@ -848,6 +1272,12 @@
             "state": "translated",
             "value": "Ratio"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享率"
+          }
         }
       }
     },
@@ -859,6 +1289,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名…"
           }
         }
       }
@@ -872,6 +1308,12 @@
             "state": "translated",
             "value": "Rename Torrent"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名种子"
+          }
         }
       }
     },
@@ -883,6 +1325,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set Location…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置位置…"
           }
         }
       }
@@ -896,6 +1344,12 @@
             "state": "translated",
             "value": "Set Location"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置位置"
+          }
         }
       }
     },
@@ -907,6 +1361,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Size"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大小"
           }
         }
       }
@@ -920,6 +1380,12 @@
             "state": "translated",
             "value": "State"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态"
+          }
         }
       }
     },
@@ -932,6 +1398,12 @@
             "state": "translated",
             "value": "Time left"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余时间"
+          }
         }
       }
     },
@@ -940,6 +1412,12 @@
       "extractionState": "manual",
       "localizations": {
         "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Tracker"
@@ -956,6 +1434,12 @@
             "state": "translated",
             "value": "Transfer"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传输"
+          }
         }
       }
     },
@@ -967,6 +1451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Upload"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传"
           }
         }
       }
@@ -980,6 +1470,12 @@
             "state": "translated",
             "value": "Uploaded"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已上传"
+          }
         }
       }
     },
@@ -991,6 +1487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select a torrent to see its details."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择一个种子以查看详情。"
           }
         }
       }
@@ -1004,6 +1506,12 @@
             "state": "translated",
             "value": "No Selection"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未选择"
+          }
         }
       }
     },
@@ -1015,6 +1523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No peers are connected right now."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前没有已连接的 Peer。"
           }
         }
       }
@@ -1028,6 +1542,12 @@
             "state": "translated",
             "value": "No Peers"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 Peer"
+          }
         }
       }
     },
@@ -1036,6 +1556,12 @@
       "extractionState": "manual",
       "localizations": {
         "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Peer"
@@ -1052,6 +1578,12 @@
             "state": "translated",
             "value": "Down %1$(download)@, up %2$(upload)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 %1$(download)@，上传 %2$(upload)@"
+          }
         }
       }
     },
@@ -1063,6 +1595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度"
           }
         }
       }
@@ -1076,6 +1614,12 @@
             "state": "translated",
             "value": "Tracker actions"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker 操作"
+          }
         }
       }
     },
@@ -1087,6 +1631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actions for %1$(host)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(host)@ 的操作"
           }
         }
       }
@@ -1100,6 +1650,12 @@
             "state": "translated",
             "value": "Add Tracker…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加 Tracker…"
+          }
         }
       }
     },
@@ -1111,6 +1667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change Announce URL…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改 Announce URL…"
           }
         }
       }
@@ -1124,6 +1686,12 @@
             "state": "translated",
             "value": "Move to New Tier"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到新层级"
+          }
         }
       }
     },
@@ -1135,6 +1703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Move to Tier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移到层级"
           }
         }
       }
@@ -1148,6 +1722,12 @@
             "state": "translated",
             "value": "New Tier"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新层级"
+          }
         }
       }
     },
@@ -1159,6 +1739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No trackers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 Tracker"
           }
         }
       }
@@ -1172,6 +1758,12 @@
             "state": "translated",
             "value": "Only the trackers below are used. DHT, PEX and local peer discovery are off."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅使用下列 Tracker。DHT、PEX 和本地 Peer 发现已关闭。"
+          }
         }
       }
     },
@@ -1183,6 +1775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Private torrent"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "私有种子"
           }
         }
       }
@@ -1196,6 +1794,12 @@
             "state": "translated",
             "value": "Reannounce to Trackers"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向 Tracker 重新汇报"
+          }
         }
       }
     },
@@ -1207,6 +1811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -1220,6 +1830,12 @@
             "state": "translated",
             "value": "This is a private torrent, so DHT, PEX and local peer discovery are off. Without its only tracker it can't find peers."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是私有种子，因此 DHT、PEX 和本地 Peer 发现已关闭。移除唯一 Tracker 后将无法找到 Peer。"
+          }
         }
       }
     },
@@ -1231,6 +1847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove Tracker"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除 Tracker"
           }
         }
       }
@@ -1244,6 +1866,12 @@
             "state": "translated",
             "value": "Remove the last tracker?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除最后一个 Tracker？"
+          }
         }
       }
     },
@@ -1255,6 +1883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove Tracker"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除 Tracker"
           }
         }
       }
@@ -1276,6 +1910,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%1$(count)lld downloads"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld 次下载"
                 }
               }
             }
@@ -1304,6 +1950,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld 个下载者"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1328,6 +1986,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$(count)lld 个种子"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1340,6 +2010,12 @@
             "state": "translated",
             "value": "Tier %1$(number)lld"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "层级 %1$(number)lld"
+          }
         }
       }
     },
@@ -1351,6 +2027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tier %1$(number)lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "层级 %1$(number)lld"
           }
         }
       }

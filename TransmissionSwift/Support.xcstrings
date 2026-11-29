@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Already in List"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在列表中"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Action Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作失败"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Not connected to a server."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接服务器。"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The connected server couldn't report its port status."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接的服务器无法报告其端口状态。"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "“%1$(name)@” is already in your list."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@”已在列表中。"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The torrent is no longer in the list."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该种子已不在列表中。"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "That torrent file is too large to add."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该种子文件过大，无法添加。"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect to a server before adding a torrent."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先连接服务器再添加种子。"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Announced %1$(time)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已于 %1$(time)@ 汇报"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Announce failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "汇报失败"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Not yet announced"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未汇报"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting to announce"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待汇报"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Working"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Monthly"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On startup"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动时"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Weekly"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "General"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peer"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Trackers"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Just now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Allow"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%1$(name)@” opens files in %2$(folder)@. Choose the folder to allow access."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@”会在 %2$(folder)@ 中打开文件。请选择允许访问的文件夹。"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Allow Access"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许访问"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not find the app for “%1$(bundleID)@”."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到“%1$(bundleID)@”对应的应用。"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Could not build a URL from “%1$(template)@”"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法根据“%1$(template)@”构建 URL"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read the saved password from the Keychain."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从钥匙串读取已保存的密码。"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "No app handles this link."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有 App 能处理此链接。"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No app handles %1$(scheme)@ links."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有应用可处理 %1$(scheme)@ 链接。"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "“Reveal in Finder” needs a file:// URL, got %1$(scheme)@."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“在访达中显示”需要 file:// URL，但得到的是 %1$(scheme)@。"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Reveal in Finder” needs a file:// URL."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“在 Finder 中显示”需要 file:// URL。"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Could not save access permission: %1$(detail)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法保存访问权限：%1$(detail)@"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not read the server's response: %1$(detail)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取服务器的响应：%1$(detail)@"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "The server returned HTTP %1$(status)lld."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回 HTTP %1$(status)lld。"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server sent an unexpected response: %1$(detail)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器返回了意外响应：%1$(detail)@"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "The server reported an error: %1$(message)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器报告错误：%1$(message)@"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server kept rejecting the session. It may be restarting."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器持续拒绝会话，可能正在重启。"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "“%1$(name)@” is already in your list."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$(name)@”已在列表中。"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server rejected the username or password."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器拒绝了用户名或密码。"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Your server list couldn't be read. A copy was saved as %1$(fileName)@ in the app's data folder."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取服务器列表，副本已保存为 App 数据文件夹中的 %1$(fileName)@。"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your server list couldn't be read, and %1$(fileName)@ couldn't be moved aside. Changes to servers won't be saved until you move it out of the app's data folder and relaunch."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取服务器列表，且 %1$(fileName)@ 无法移开。在你将它移出 App 数据文件夹并重启前，服务器更改不会被保存。"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Couldn't check whether the server supports labels. Try again in a moment."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确认服务器是否支持标签，请稍后再试。"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This server (RPC version %1$(rpcVersion)lld) doesn't support labels."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此服务器（RPC 版本 %1$(rpcVersion)lld）不支持标签。"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "No server is connected."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接服务器。"
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server no longer has this torrent."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上已没有此种子。"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Couldn't check whether the server supports editing trackers. Try again in a moment."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确认服务器是否支持编辑 Tracker，请稍后再试。"
+          }
         }
       }
     },
@@ -574,6 +856,12 @@
             "state": "translated",
             "value": "This server (RPC version %1$(rpcVersion)lld) doesn't support editing trackers."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此服务器（RPC 版本 %1$(rpcVersion)lld）不支持编辑 Tracker。"
+          }
         }
       }
     },
@@ -585,6 +873,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snapshot capture requires a live server connection."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "捕获快照需要连接在线服务器。"
           }
         }
       }
@@ -620,6 +914,28 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快照未保存：隐私检查在脱敏后仍发现 %1$#@count@ 疑似可识别信息。这是 App 脱敏逻辑的 bug，与你的服务器无关，请连同此消息一并报告。"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 个值"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -631,6 +947,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The snapshot could not be built: %1$(detail)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法构建快照：%1$(detail)@"
           }
         }
       }
@@ -656,6 +978,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "…还有 %1$(count)lld 个值。"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -667,6 +1001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snapshot replays are read-only, so actions are disabled."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快照回放为只读，操作已禁用。"
           }
         }
       }
@@ -680,6 +1020,12 @@
             "state": "translated",
             "value": "The snapshot does not contain torrent %1$(torrentID)lld."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快照中不包含种子 %1$(torrentID)lld。"
+          }
         }
       }
     },
@@ -692,6 +1038,12 @@
             "state": "translated",
             "value": "Snapshot format version %1$(version)lld is not supported by this build (expected %2$(expectedVersion)lld)."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本不支持快照格式版本 %1$(version)lld（需要 %2$(expectedVersion)lld）。"
+          }
         }
       }
     },
@@ -700,6 +1052,12 @@
       "extractionState": "manual",
       "localizations": {
         "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$(value)@/s"
+          }
+        },
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "%1$(value)@/s"
@@ -716,6 +1074,12 @@
             "state": "translated",
             "value": "Active"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活动"
+          }
         }
       }
     },
@@ -727,6 +1091,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All Torrents"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部种子"
           }
         }
       }
@@ -740,6 +1110,12 @@
             "state": "translated",
             "value": "Checking"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校验中"
+          }
         }
       }
     },
@@ -751,6 +1127,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Downloading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载中"
           }
         }
       }
@@ -764,6 +1146,12 @@
             "state": "translated",
             "value": "Error"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
         }
       }
     },
@@ -775,6 +1163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paused"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
           }
         }
       }
@@ -788,6 +1182,12 @@
             "state": "translated",
             "value": "Queued"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排队中"
+          }
         }
       }
     },
@@ -799,6 +1199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seeding"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "做种中"
           }
         }
       }
@@ -812,6 +1218,12 @@
             "state": "translated",
             "value": "Blue"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝色"
+          }
         }
       }
     },
@@ -823,6 +1235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Green"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绿色"
           }
         }
       }
@@ -836,6 +1254,12 @@
             "state": "translated",
             "value": "Grey"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "灰色"
+          }
         }
       }
     },
@@ -847,6 +1271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orange"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "橙色"
           }
         }
       }
@@ -860,6 +1290,12 @@
             "state": "translated",
             "value": "Purple"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紫色"
+          }
         }
       }
     },
@@ -871,6 +1307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Red"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "红色"
           }
         }
       }
@@ -884,6 +1326,12 @@
             "state": "translated",
             "value": "Yellow"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄色"
+          }
         }
       }
     },
@@ -895,6 +1343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All trackers failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有 Tracker 均失败"
           }
         }
       }
@@ -908,6 +1362,12 @@
             "state": "translated",
             "value": "All trackers failed: %1$(reasons)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有 Tracker 均失败：%1$(reasons)@"
+          }
         }
       }
     },
@@ -919,6 +1379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Error %1$(code)lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误 %1$(code)lld"
           }
         }
       }
@@ -932,6 +1398,12 @@
             "state": "translated",
             "value": "High"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
         }
       }
     },
@@ -943,6 +1415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低"
           }
         }
       }
@@ -956,6 +1434,12 @@
             "state": "translated",
             "value": "Normal"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
         }
       }
     },
@@ -967,6 +1451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校验中"
           }
         }
       }
@@ -980,6 +1470,12 @@
             "state": "translated",
             "value": "Completed"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
         }
       }
     },
@@ -991,6 +1487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Downloading"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载中"
           }
         }
       }
@@ -1004,6 +1506,12 @@
             "state": "translated",
             "value": "Error"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
         }
       }
     },
@@ -1015,6 +1523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paused"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
           }
         }
       }
@@ -1028,6 +1542,12 @@
             "state": "translated",
             "value": "Queued"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排队中"
+          }
         }
       }
     },
@@ -1039,6 +1559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seeding"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "做种中"
           }
         }
       }
@@ -1052,6 +1578,12 @@
             "state": "translated",
             "value": "Error"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
         }
       }
     },
@@ -1064,6 +1596,12 @@
             "state": "translated",
             "value": "Idle"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空闲"
+          }
         }
       }
     },
@@ -1075,6 +1613,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Working"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
           }
         }
       }

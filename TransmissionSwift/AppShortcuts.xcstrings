@@ -1,0 +1,150 @@
+{
+  "sourceLanguage": "en-GB",
+  "strings": {
+    "Get my Transmission servers in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get my Transmission servers in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 获取我的 Transmission 服务器"
+          }
+        }
+      }
+    },
+    "List my servers in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List my servers in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 列出我的服务器"
+          }
+        }
+      }
+    },
+    "Get Transmission server info in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Transmission server info in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 获取 Transmission 服务器信息"
+          }
+        }
+      }
+    },
+    "Get server stats in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get server stats in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 获取服务器统计信息"
+          }
+        }
+      }
+    },
+    "Get free space in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get free space in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 查看剩余空间"
+          }
+        }
+      }
+    },
+    "Pause torrents in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause torrents in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中暂停种子"
+          }
+        }
+      }
+    },
+    "Pause all torrents in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause all torrents in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中暂停所有种子"
+          }
+        }
+      }
+    },
+    "Resume torrents in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume torrents in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中恢复种子"
+          }
+        }
+      }
+    },
+    "Resume all torrents in ${applicationName}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume all torrents in ${applicationName}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中恢复所有种子"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
