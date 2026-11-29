@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "A native macOS remote control for the Transmission BitTorrent daemon."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transmission BitTorrent 守护进程的原生 macOS 远程控制。"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Version %1$(version)@ (%2$(build)@)"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %1$(version)@（%2$(build)@）"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "About TransmissionSwift"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 TransmissionSwift"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Action Failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作失败"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Invalid server URL"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器 URL 无效"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read the saved password from the Keychain."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从钥匙串读取已保存的密码。"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "No server configured"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未配置服务器"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not Now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Enable Crash Reports"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用崩溃报告"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send anonymous crash reports? %1$(privacySummary)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送匿名崩溃报告吗？%1$(privacySummary)@"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "You can change this later in Settings."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "之后可在设置中更改。"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Help improve TransmissionSwift"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助改进 TransmissionSwift"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告包含回溯、应用版本和负载计数（如种子数量、CPU 与内存使用、轮询间隔），绝不包含种子名称、Tracker 主机或服务器地址。"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for keychain access…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待钥匙串访问…"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Connecting…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接…"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Cancelled by user"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已被用户取消"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting to %1$(name)@…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接到 %1$(name)@…"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Could not connect to %1$(host)@:%2$(port)@.\n%3$(reason)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到 %1$(host)@:%2$(port)@。\n%3$(reason)@"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not connect.\n%1$(reason)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接。\n%1$(reason)@"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Reconnect"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新连接"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server Settings…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器设置…"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Connection Lost"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接已断开"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear Search"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜索"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Check the spelling or search for something else."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请检查拼写，或换个关键词搜索。"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset Filters"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置筛选"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "No Results for “%1$(query)@”"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有“%1$(query)@”的结果"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Server…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加服务器…"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Add a Transmission server in Settings to connect and start managing torrents."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设置中添加 Transmission 服务器即可连接并开始管理种子。"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No Servers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有服务器"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Add Link…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加链接…"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Torrent…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加种子…"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Add a torrent file, magnet link, or URL to get started."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加种子文件、磁力链接或 URL 即可开始。"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No Torrents Yet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有种子"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "About TransmissionSwift"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 TransmissionSwift"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check for Updates…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新…"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Preferences…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "偏好设置…"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy Magnet Link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制磁力链接"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Find…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找…"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Link…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加链接…"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Add Torrent…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加种子…"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Report Bug…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告问题…"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "No servers configured"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未配置服务器"
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server Settings…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器设置…"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Server"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器"
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit Labels…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑标签…"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "Pause"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停"
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Priority"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优先级"
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "High"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Normal"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reannounce to Trackers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向 Tracker 重新汇报"
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "Remove…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除…"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove and Delete Data…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除并删除数据…"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Rename…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名…"
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "Set Location…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置位置…"
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Torrent"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "种子"
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "Start or Stop All"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动或停止全部"
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start or Stop Selected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动或停止所选"
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "Verify Local Data"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "校验本地数据"
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hide Inspector"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏检查器"
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Hide Sidebar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏侧边栏"
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show Inspector"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示检查器"
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "Show Sidebar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示侧边栏"
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "The torrents and their downloaded data will be deleted from the server."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "种子及其已下载数据将从服务器删除。"
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove Torrents"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除种子"
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "The torrents will be removed from the list. Downloaded data stays on the server."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "种子将从列表移除；已下载数据保留在服务器上。"
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
           }
         }
       }
@@ -886,6 +1318,18 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "移除 %1$(count)lld 个种子？"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -897,6 +1341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
           }
         }
       }
@@ -910,6 +1360,12 @@
             "state": "translated",
             "value": "Server List Not Loaded"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器列表未加载"
+          }
         }
       }
     },
@@ -921,6 +1377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active time"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "活动时间"
           }
         }
       }
@@ -934,6 +1396,12 @@
             "state": "translated",
             "value": "All time"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部时间"
+          }
         }
       }
     },
@@ -945,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Current session"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前会话"
           }
         }
       }
@@ -958,6 +1432,12 @@
             "state": "translated",
             "value": "Downloaded"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已下载"
+          }
         }
       }
     },
@@ -969,6 +1449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files added"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加文件"
           }
         }
       }
@@ -982,6 +1468,12 @@
             "state": "translated",
             "value": "Ratio"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享率"
+          }
         }
       }
     },
@@ -993,6 +1485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sessions"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会话"
           }
         }
       }
@@ -1006,6 +1504,12 @@
             "state": "translated",
             "value": "Statistics unavailable"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计不可用"
+          }
         }
       }
     },
@@ -1017,6 +1521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server did not report its transfer statistics."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器未报告传输统计。"
           }
         }
       }
@@ -1030,6 +1540,12 @@
             "state": "translated",
             "value": "Uploaded"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已上传"
+          }
         }
       }
     },
@@ -1041,6 +1557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器"
           }
         }
       }
@@ -1054,6 +1576,12 @@
             "state": "translated",
             "value": "No Server"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有服务器"
+          }
         }
       }
     },
@@ -1065,6 +1593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server Settings…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器设置…"
           }
         }
       }
@@ -1078,6 +1612,12 @@
             "state": "translated",
             "value": "Default Folder"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认文件夹"
+          }
         }
       }
     },
@@ -1089,6 +1629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Folders"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件夹"
           }
         }
       }
@@ -1102,6 +1648,12 @@
             "state": "translated",
             "value": "Labels"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标签"
+          }
         }
       }
     },
@@ -1113,6 +1665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No label"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无标签"
           }
         }
       }
@@ -1126,6 +1684,12 @@
             "state": "translated",
             "value": "Status"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "状态"
+          }
         }
       }
     },
@@ -1137,6 +1701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trackers"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tracker"
           }
         }
       }
@@ -1150,6 +1720,12 @@
             "state": "translated",
             "value": "Alternative speed limits"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备用速度限制"
+          }
         }
       }
     },
@@ -1161,6 +1737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for keychain access…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待钥匙串访问…"
           }
         }
       }
@@ -1174,6 +1756,12 @@
             "state": "translated",
             "value": "Connecting…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接…"
+          }
         }
       }
     },
@@ -1185,6 +1773,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting to %1$(name)@…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接到 %1$(name)@…"
           }
         }
       }
@@ -1198,6 +1792,12 @@
             "state": "translated",
             "value": "Disconnected"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已断开"
+          }
         }
       }
     },
@@ -1209,6 +1809,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Support TransmissionSwift"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 TransmissionSwift"
           }
         }
       }
@@ -1222,6 +1828,12 @@
             "state": "translated",
             "value": "%1$(size)@ free"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余 %1$(size)@"
+          }
         }
       }
     },
@@ -1233,6 +1845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Click to refresh free space"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击刷新可用空间"
           }
         }
       }
@@ -1246,6 +1864,12 @@
             "state": "translated",
             "value": "Ratio %1$(ratio)@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "比率 %1$(ratio)@"
+          }
         }
       }
     },
@@ -1257,6 +1881,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The server isn't answering. Retrying automatically."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器没有响应，正在自动重试。"
           }
         }
       }
@@ -1270,6 +1900,12 @@
             "state": "translated",
             "value": "Reconnecting…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新连接…"
+          }
         }
       }
     },
@@ -1282,6 +1918,12 @@
             "state": "translated",
             "value": "Report a bug on GitHub"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 GitHub 上报告问题"
+          }
         }
       }
     },
@@ -1293,6 +1935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server statistics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器统计"
           }
         }
       }
@@ -1348,6 +1996,42 @@
               }
             }
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@torrents@ · %2$#@active@"
+          },
+          "substitutions": {
+            "torrents": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 个种子"
+                    }
+                  }
+                }
+              }
+            },
+            "active": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld 个活动"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1359,6 +2043,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
           }
         }
       }
@@ -1372,6 +2062,12 @@
             "state": "translated",
             "value": "Add torrent file"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加种子文件"
+          }
         }
       }
     },
@@ -1383,6 +2079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add Link"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加链接"
           }
         }
       }
@@ -1396,6 +2098,12 @@
             "state": "translated",
             "value": "Add magnet link or URL"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加磁力链接或 URL"
+          }
         }
       }
     },
@@ -1407,6 +2115,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停"
           }
         }
       }
@@ -1420,6 +2134,12 @@
             "state": "translated",
             "value": "Pause selected torrents"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停所选种子"
+          }
         }
       }
     },
@@ -1431,6 +2151,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
           }
         }
       }
@@ -1444,6 +2170,12 @@
             "state": "translated",
             "value": "Remove selected torrents"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除所选种子"
+          }
         }
       }
     },
@@ -1455,6 +2187,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
           }
         }
       }
@@ -1468,6 +2206,12 @@
             "state": "translated",
             "value": "Resume selected torrents"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续所选种子"
+          }
         }
       }
     },
@@ -1479,6 +2223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索"
           }
         }
       }
@@ -1492,6 +2242,12 @@
             "state": "translated",
             "value": "Search torrents"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索种子"
+          }
         }
       }
     },
@@ -1503,6 +2259,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search torrents"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索种子"
           }
         }
       }
@@ -1516,6 +2278,12 @@
             "state": "translated",
             "value": "Set Location"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置位置"
+          }
         }
       }
     },
@@ -1527,6 +2295,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set download location for selected torrents"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置所选种子的下载位置"
           }
         }
       }
