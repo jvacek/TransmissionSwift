@@ -115,6 +115,10 @@ jobs:
             COMPILER_INDEX_STORE_ENABLE=NO \
             build-for-testing | xcbeautify --renderer github-actions
 
+      # Reads the .stringsdata this build just wrote; see doc/localisation.md.
+      - name: Check copy against the String Catalogs
+        run: python3 scripts/check_string_literals.py ~/Library/Developer/Xcode/DerivedData
+
       - name: Save DerivedData
         # Only from main, so the cache follows main's build products. A key that
         # only changed with project.pbxproj went stale.

@@ -48,6 +48,10 @@ test-packages-strict:
 build:
     set -o pipefail; xcodebuild -project {{ project }} -scheme {{ scheme }} -configuration Debug -destination 'platform=macOS' build | (command -v xcbeautify >/dev/null && xcbeautify || cat)
 
+# Fail if app code passes an English literal where catalogue copy belongs.
+check-strings: build
+    python3 scripts/check_string_literals.py "$(ls -td ~/Library/Developer/Xcode/DerivedData/TransmissionSwift-* | head -1)"
+
 # Run the full app test suite (unit + UI, sandboxed test container).
 test-app: _kill-stale
     set -o pipefail; xcodebuild -project {{ project }} -scheme {{ scheme }} -destination 'platform=macOS' test | (command -v xcbeautify >/dev/null && xcbeautify || cat)
