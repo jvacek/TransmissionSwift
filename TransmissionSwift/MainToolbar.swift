@@ -124,7 +124,8 @@ struct InspectorToggle: ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
             if isDrawn {
                 // Same wording as the View menu item.
-                let title = placement == .column ? "Hide Inspector" : "Show Inspector"
+                let title: LocalizedStringResource =
+                    placement == .column ? .App.menuViewHideInspector : .App.menuViewShowInspector
                 Button(title, systemImage: "sidebar.right") {
                     store.inspector.isVisible.toggle()
                 }
