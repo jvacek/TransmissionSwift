@@ -254,7 +254,8 @@ struct MainWindow: View {
                     // toolbar section, which in Icon and Text mode can't fit
                     // its caption and sends it to the overflow menu.
                     ToolbarItem(placement: .navigation) {
-                        let title = sidebarVisible ? "Hide Sidebar" : "Show Sidebar"
+                        let title: LocalizedStringResource =
+                            sidebarVisible ? .App.menuViewHideSidebar : .App.menuViewShowSidebar
                         Button(title, systemImage: "sidebar.left") { sidebarVisible.toggle() }
                             .help(title)
                             .accessibilityIdentifier("toolbar.sidebar")
