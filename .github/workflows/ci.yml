@@ -146,6 +146,45 @@ jobs:
           path: TestProducts.tar
           retention-days: 1
 
+  build-release:
+    name: Build Release (xcode-27)
+    # The Release configuration compiles its own branches (#if DEBUG is gone,
+    # optimisations and warnings differ), so a Debug-only CI let a missing
+    # symbol reach the release workflow. One arch: only the configuration is
+    # under test here, not the universal slice.
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install xcbeautify
+        run: brew install xcbeautify
+
+      - name: Restore DerivedData
+        # Restore only: build-app saves this cache. Reusing it skips the SPM
+        # resolve; the Release products themselves are compiled fresh.
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/Library/Developer/Xcode/DerivedData
+            !~/Library/Developer/Xcode/DerivedData/*/Logs
+          key: deriveddata-${{ runner.os }}-xcode-27-${{ hashFiles('TransmissionSwift.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-${{ github.sha }}
+          restore-keys: deriveddata-${{ runner.os }}-xcode-27-${{ hashFiles('TransmissionSwift.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-
+
+      - name: Build Release
+        # Same flags release-pipeline.yml builds with, minus the version stamp.
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project TransmissionSwift.xcodeproj \
+            -scheme TransmissionSwift \
+            -configuration Release \
+            -destination 'platform=macOS' \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ENABLE_CODE_COVERAGE=NO \
+            build | xcbeautify --renderer github-actions
+
   test-app:
     name: Test macOS app (${{ matrix.os }})
     needs: build-app
