@@ -2,6 +2,29 @@
 
 Special shoutout to my new sponsors! Thank you very much. [Feel free to join them ;)](https://transmissionswift.jvacek.eu/donate/)
 
+## 0.9.0
+
+29th November 2026
+
+- Inspector
+  - Tracker cards have an actions menu
+  - Rename, Set Location and Edit Labels are icon buttons now
+  - Last Activity no longer flickers on every poll (thanks @dmikhalsky!)
+- Torrent list
+  - Relative dates age on their own
+  - Anything under a minute reads "Just now"
+- Settings
+  - Refresh intervals are named by what they refresh: Full torrent list, Incremental changes, Free space, each with a line under it
+- Support localisation
+  - Sizes, speeds, durations, progress and ratios format the local way ("1,25", "47 %")
+  - Names, labels and tags sort as Finder does, so Č comes after C rather than after Z
+- Other
+  - Simplify the help text on the path when adding a new torrent
+  - Duplicating a server reports when its stored password couldn't be copied
+  - Spotlight entries refresh whenever the server list changes
+  - "Reannounce to Trackers" is spelled the same in the menu, the context menu and Shortcuts
+  - Stabilise text, English (UK) throughout
+
 ## 0.8.2
 
 27th November 2026
