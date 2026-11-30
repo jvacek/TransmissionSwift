@@ -1,7 +1,22 @@
 {
   "sourceLanguage": "en-GB",
   "strings": {
-    "Get torrents on ${server}": {}
+    "Get torrents on ${server}": {
+      "localizations": {
+        "en-GB": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get torrents on ${server}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取 ${server} 上的种子"
+          }
+        }
+      }
+    }
   },
   "version": "1.0"
 }

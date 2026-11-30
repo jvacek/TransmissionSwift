@@ -803,7 +803,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%1$(count)lld 上有 %2$(server)@ 个种子。"
+                  "value": "%2$(server)@ 上有 %1$(count)lld 个种子。"
                 }
               }
             }
@@ -1253,7 +1253,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "已暂停 %1$(count)lld 上的 %2$(server)@ 个种子。"
+                  "value": "已在 %2$(server)@ 上暂停 %1$(count)lld 个种子。"
                 }
               }
             }
@@ -1613,7 +1613,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "已从 %1$(count)lld 移除 %2$(server)@ 个种子。"
+                  "value": "已从 %2$(server)@ 移除 %1$(count)lld 个种子。"
                 }
               }
             }
@@ -1721,7 +1721,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "已继续 %1$(count)lld 上的 %2$(server)@ 个种子。"
+                  "value": "已在 %2$(server)@ 上继续 %1$(count)lld 个种子。"
                 }
               }
             }
@@ -2405,7 +2405,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "已更新 %1$(count)lld 上 %2$(server)@ 个种子的速度限制。"
+                  "value": "已更新 %2$(server)@ 上 %1$(count)lld 个种子的速度限制。"
                 }
               }
             }
@@ -3305,7 +3305,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "正在校验 %1$(count)lld 上的 %2$(server)@ 个种子。"
+                  "value": "正在校验 %2$(server)@ 上的 %1$(count)lld 个种子。"
                 }
               }
             }

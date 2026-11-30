@@ -1384,7 +1384,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "比率限制 %1$(limit)@"
+            "value": "分享率限制 %1$(limit)@"
           }
         }
       }
@@ -1402,7 +1402,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无比率限制"
+            "value": "无分享率限制"
           }
         }
       }

@@ -162,7 +162,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已捕获 %1$#@captured@，服务器共 %2$(total)lld 个。"
+            "value": "已捕获 %1$#@captured@，共 %2$(total)lld 个。"
           },
           "substitutions": {
             "captured": {
@@ -358,7 +358,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无需隐藏任何内容。"
+            "value": "没有需要匿名化的内容。"
           }
         }
       }
@@ -484,7 +484,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已隐藏 %1$(items)@。"
+            "value": "已匿名化 %1$(items)@。"
           }
         }
       }
@@ -916,7 +916,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "显示 Peer 的国家/地区旗帜"
+            "value": "显示 Peer 所在国家/地区的国旗"
           }
         }
       }
@@ -1492,7 +1492,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“显示”在 Finder 中选中该项目；“打开”将 URL 交给系统默认处理程序或你选择的 App"
+            "value": "“显示”在 访达 中选中该项目；“打开”将 URL 交给系统默认处理程序或你选择的 App"
           }
         }
       }
@@ -1564,7 +1564,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择应用…"
+            "value": "选择 App…"
           }
         }
       }
@@ -2536,7 +2536,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Finder 中显示种子的文件或文件夹。守护进程运行在这台 Mac 上。"
+            "value": "在 访达 中显示种子的文件或文件夹。守护进程运行在这台 Mac 上。"
           }
         }
       }
@@ -2572,7 +2572,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Finder 中显示文件或文件夹。守护进程的下载文件夹已挂载到这台 Mac。"
+            "value": "在 访达 中显示文件或文件夹。守护进程的下载文件夹已挂载到这台 Mac。"
           }
         }
       }
@@ -3328,7 +3328,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开"
+            "value": "开放"
           }
         }
       }
@@ -3922,7 +3922,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "标签"
+            "value": "名称"
           }
         }
       }
@@ -5002,7 +5002,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "达到比率后停止做种"
+            "value": "达到分享率后停止做种"
           }
         }
       }
@@ -5092,7 +5092,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "活动天数"
+            "value": "生效日期"
           }
         }
       }
@@ -5110,7 +5110,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "活动窗口"
+            "value": "生效时段"
           }
         }
       }
