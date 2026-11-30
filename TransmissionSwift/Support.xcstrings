@@ -572,7 +572,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“在 Finder 中显示”需要 file:// URL。"
+            "value": "“在 访达 中显示”需要 file:// URL。"
           }
         }
       }
@@ -918,7 +918,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "快照未保存：隐私检查在脱敏后仍发现 %1$#@count@ 疑似可识别信息。这是 App 脱敏逻辑的 bug，与你的服务器无关，请连同此消息一并报告。"
+            "value": "快照未保存：隐私检查在匿名化后仍发现 %1$#@count@ 疑似可识别信息。这是 App 匿名化逻辑的 bug，与你的服务器无关，请连同此消息一并报告。"
           },
           "substitutions": {
             "count": {

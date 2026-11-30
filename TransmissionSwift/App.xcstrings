@@ -1868,7 +1868,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "比率 %1$(ratio)@"
+            "value": "分享率 %1$(ratio)@"
           }
         }
       }
