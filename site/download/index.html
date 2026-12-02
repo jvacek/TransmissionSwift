@@ -3,8 +3,8 @@
 {% set path = "/download/" %}
 {% set sitemap = {"changefreq": "monthly", "priority": "0.9"} %}
 {% set title = "Download TransmissionSwift for macOS" %}
-{% set description = "Download TransmissionSwift, a free native Transmission remote for macOS. Universal (Apple Silicon + Intel) or Apple Silicon only, plus how to open the unsigned build." %}
-{% set og_description = "Free · macOS 26+ · Universal or Apple Silicon only. One-time Gatekeeper approval to open." %}
+{% set description = "Download TransmissionSwift, a free native Transmission remote for macOS. Universal (Apple Silicon + Intel) or Apple Silicon only, or install with Homebrew." %}
+{% set og_description = "Free · macOS 26+ · Universal or Apple Silicon only, or one command with Homebrew." %}
 {% block head %}
 <script type="application/ld+json">
 {
@@ -22,8 +22,17 @@
   <p class="crumbs"><a href="/">TransmissionSwift</a> / Download</p>
 
   <h1>Download TransmissionSwift</h1>
-  <p>Free · macOS 26+ · ~9&nbsp;MB. Pick a build:</p>
+  <p>Free · macOS 26+ · ~9&nbsp;MB. There are two ways to install it, and you only
+    need one of them.</p>
 
+  <h2>Option 1: Homebrew</h2>
+  <pre><code>brew install --cask jvacek/tap/transmission-swift</code></pre>
+  <p class="note">Needs <a href="https://brew.sh">Homebrew</a>. That is the whole
+    install: Homebrew adds the tap, puts the universal build in Applications and
+    clears the quarantine flag, so there is no Gatekeeper step. The app keeps
+    itself up to date after that.</p>
+
+  <h2>Option 2: Download the app</h2>
   <div class="actions space-y">
     <a class="btn" id="dl-universal" href="{{ download_url_universal }}">Download Universal</a>
     <a class="btn secondary" id="dl-arm64" href="{{ download_url_arm64 }}">Download Apple Silicon</a>
@@ -33,9 +42,9 @@
     Apple Silicon build is smaller and fine on any M-series Mac. Both
     self-update via Sparkle.</p>
 
-  <h2>How to open it</h2>
-  <p>Releases are currently unsigned, so macOS Gatekeeper blocks the first
-    launch. It is a one-time step per install:</p>
+  <p>These releases are unsigned, so macOS Gatekeeper blocks the first launch.
+    That is a one-time step per install, and it does not apply if you took the
+    Homebrew route:</p>
   <ol class="steps">
     <li>Unzip the download and move <code>TransmissionSwift.app</code> to your
       Applications folder (or run it straight from Downloads).</li>
@@ -53,10 +62,11 @@
   <p>The same steps are in Apple's
     <a href="https://support.apple.com/en-gb/guide/mac-help/mh40616/mac">support
     article</a> and the project
-    <a href="https://github.com/jvacek/TransmissionSwift#how-to-open-it">README</a>.
-    Once it opens, the
+    <a href="https://github.com/jvacek/TransmissionSwift#how-to-open-it">README</a>.</p>
+
+  <p>Either way, the
     <a href="/guides/remote-transmission-macos/">remote setup guide</a> shows how
-    to connect it to your daemon.</p>
+    to connect the app to your daemon.</p>
 
   <p>Prefer to browse all releases? See the
     <a href="https://github.com/jvacek/TransmissionSwift/releases">GitHub releases</a>.</p>

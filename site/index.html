@@ -186,13 +186,19 @@
 
   <section id="install">
     <h2>Installing</h2>
-    <p>Releases are currently unsigned, so macOS Gatekeeper blocks the first
-      launch. Open the app once, choose <em>Done</em> rather than <em>Move to
-      Trash</em>, then open <em>System Settings → Privacy &amp; Security</em> and
-      click <em>Open Anyway</em>. The
-      <a href="/faq/">FAQ</a> and the
+    <p>Pick one route. You don't need both.</p>
+    <p><strong>Homebrew:</strong>
+      <code>brew install --cask jvacek/tap/transmission-swift</code>.
+      That is the whole install: the cask clears the quarantine flag, so macOS
+      opens the app without a Gatekeeper prompt.</p>
+    <p><strong>Download:</strong> <a href="/download/">get the app</a> and open
+      it. Downloaded releases are unsigned, so macOS Gatekeeper blocks the first
+      launch: choose <em>Done</em> rather than <em>Move to Trash</em>, then open
+      <em>System Settings → Privacy &amp; Security</em> and click <em>Open
+      Anyway</em>. The <a href="/faq/">FAQ</a> and the
       <a href="https://github.com/jvacek/TransmissionSwift#how-to-open-it">README</a>
-      walk through it with screenshots. Once it is installed, the
+      walk through it with screenshots.</p>
+    <p>Either way, the
       <a href="/guides/remote-transmission-macos/">remote setup guide</a> shows
       how to connect it to your daemon.</p>
   </section>

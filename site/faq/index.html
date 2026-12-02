@@ -3,9 +3,9 @@
 {% set path = "/faq/" %}
 {% set sitemap = {"changefreq": "monthly", "priority": "0.7"} %}
 {% set title = "TransmissionSwift FAQ: macOS Transmission remote" %}
-{% set description = "TransmissionSwift FAQ: Gatekeeper and unsigned builds, supported Transmission versions, seedboxes, magnet links, Shortcuts and macOS requirements." %}
+{% set description = "TransmissionSwift FAQ: Homebrew and Gatekeeper, supported Transmission versions, seedboxes, magnet links, Shortcuts and macOS requirements." %}
 {% set og_title = "TransmissionSwift FAQ" %}
-{% set og_description = "Gatekeeper, supported Transmission versions, seedboxes, automation and macOS requirements." %}
+{% set og_description = "Homebrew, Gatekeeper, supported Transmission versions, seedboxes, automation and macOS requirements." %}
 {% block head %}
 <script type="application/ld+json">
 {
@@ -22,7 +22,12 @@
         {
           "@type": "Question",
           "name": "Why does macOS say the app cannot be opened?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Releases are currently unsigned, so Gatekeeper blocks the first launch. Open the app once, choose Done rather than Move to Trash, then go to System Settings, Privacy & Security and click Open Anyway." }
+          "acceptedAnswer": { "@type": "Answer", "text": "This only happens if you downloaded the app; the Homebrew install skips it. Downloaded releases are unsigned, so Gatekeeper blocks the first launch. Open the app once, choose Done rather than Move to Trash, then go to System Settings, Privacy & Security and click Open Anyway." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I install TransmissionSwift with Homebrew?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run brew install --cask jvacek/tap/transmission-swift. That is the whole install: Homebrew clears the quarantine flag, so Gatekeeper does not block the first launch." }
         },
         {
           "@type": "Question",
@@ -91,7 +96,8 @@
 
   <details class="faq">
     <summary>Why does macOS say the app cannot be opened?</summary>
-    <p>Releases are currently unsigned, so Gatekeeper blocks the first launch.
+    <p>This only happens on the download route; the Homebrew install skips it.
+      Downloaded releases are unsigned, so Gatekeeper blocks the first launch.
       Open the app once and choose <em>Done</em>, do <strong>not</strong> choose
       <em>Move to Trash</em>:</p>
     <img src="/imgs/security_bypass/step1.png" alt="macOS Gatekeeper blocking the unsigned TransmissionSwift app on first launch" width="744" height="724" loading="lazy" decoding="async">
@@ -103,6 +109,14 @@
       <a href="https://support.apple.com/en-gb/guide/mac-help/mh40616/mac">support
       article</a> and the project
       <a href="https://github.com/jvacek/TransmissionSwift#how-to-open-it">README</a>.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Can I install TransmissionSwift with Homebrew?</summary>
+    <p>Yes. With <a href="https://brew.sh">Homebrew</a>, run
+      <code>brew install --cask jvacek/tap/transmission-swift</code>. It adds the
+      tap, installs the universal build into Applications and clears the
+      quarantine flag, so Gatekeeper doesn't block the first launch.</p>
   </details>
 
   <details class="faq">

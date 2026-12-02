@@ -59,6 +59,23 @@ It is written in Swift and SwiftUI, compiling down to a ~4MB app with minimal re
 
 ![TransmissionSwift main window showing a list of torrents](imgs/main.png)
 
+## Install
+
+Two routes, and you only need one of them.
+
+**With Homebrew** (no Gatekeeper step):
+
+```shell
+brew install --cask jvacek/tap/transmission-swift
+```
+
+That is the whole install. The cask puts the universal build in Applications and
+clears the quarantine flag, so macOS opens it without a prompt. The app keeps
+itself up to date after that.
+
+**With the download** (unsigned, so macOS makes you approve it once on first
+launch): follow the steps under [How to open it](#how-to-open-it).
+
 ## How to open it
 
 1. [Download latest unsigned release](https://github.com/jvacek/TransmissionSwift/releases)
