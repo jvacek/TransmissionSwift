@@ -1,0 +1,57 @@
+name: Update Homebrew Cask
+
+# Renders the cask from a published stable release and pushes it to
+# jvacek/homebrew-tap. Safe to re-run: an unchanged cask is a no-op. Dispatch
+# it by hand to recover from a failed push after a release.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: false
+        default: ""
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Stable release tag (e.g. v1.0.0). Empty for the latest stable release."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  update-cask:
+    name: Render and push cask
+    runs-on: ubuntu-latest
+    concurrency:
+      group: homebrew-cask
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      # TAP_DEPLOY_KEY is a read-write deploy key on jvacek/homebrew-tap. Not
+      # declared as a required secret: that would fail the whole release
+      # pipeline at startup, rather than just this job, when it is missing.
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${TAP_DEPLOY_KEY:-}" ]; then
+            echo "::error::TAP_DEPLOY_KEY is not set."
+            exit 1
+          fi
+
+          eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          ssh-add - <<< "$TAP_DEPLOY_KEY"
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          scripts/update_cask.sh ${TAG:+"$TAG"}

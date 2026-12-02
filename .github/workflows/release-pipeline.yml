@@ -528,3 +528,15 @@ jobs:
     name: Deploy Pages
     needs: build-release
     uses: ./.github/workflows/deploy-pages.yml
+
+  # Stable releases only: pre-release tags are not semver. A separate job so a
+  # tap failure can never hold back the appcast; re-run this job alone, or
+  # dispatch update-cask.yml, to recover.
+  update-cask:
+    name: Update Homebrew cask
+    needs: build-release
+    if: ${{ !inputs.prerelease }}
+    uses: ./.github/workflows/update-cask.yml
+    with:
+      tag: v${{ inputs.version }}
+    secrets: inherit
