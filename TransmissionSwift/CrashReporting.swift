@@ -104,38 +104,15 @@ enum CrashReporting {
             // Only report stalls a user would notice. The 2s default fires on
             // ordinary main-thread work and buries real errors in the stream.
             options.appHangTimeoutInterval = 5
-            options.beforeSend = groupAppHangs
+            // No client-side fingerprint for hangs: release builds are stripped,
+            // so frame names only exist after Sentry symbolicates the dSYM, and a
+            // key built here put every hang into one issue. Group them server-side.
             // AppKit rethrows an exception raised in layout as a C++ exception,
             // so without this the report has no NSException name or reason.
             options.enableUncaughtNSExceptionReporting = true
             options.environment = environment
             if let release = releaseName { options.releaseName = release }
         }
-    }
-
-    /// Sentry fingerprints an app hang by whichever frame the watchdog sampled,
-    /// so one slow redraw path becomes a new issue every time the sample lands
-    /// somewhere else. Group by the innermost app frame instead: a hang in the
-    /// sidebar's tracker rollup collects in one issue, and the poll loop in
-    /// another, whatever stdlib frame the sample happened to catch. The full
-    /// stack still rides on each event.
-    nonisolated static func groupAppHangs(_ event: Event) -> Event? {
-        guard let hang = event.exceptions?.first(where: { $0.mechanism?.type == "AppHang" })
-        else { return event }
-        let innermost = (hang.stacktrace?.frames ?? [])
-            .last(where: { $0.inApp?.boolValue == true })?
-            .function
-        event.fingerprint = ["app-hang", hangFrameName(innermost)]
-        return event
-    }
-
-    /// The frame name as the grouping key. A closure and the getter it sits in
-    /// are the same hang, so the `closure in ` prefix is not part of the key;
-    /// with no app frame at all every hang shares one bucket.
-    nonisolated static func hangFrameName(_ frame: String?) -> String {
-        guard let frame else { return "unknown" }
-        let prefix = "closure in "
-        return frame.hasPrefix(prefix) ? String(frame.dropFirst(prefix.count)) : frame
     }
 
     /// A debug build reports into its own Sentry environment, so a developer's

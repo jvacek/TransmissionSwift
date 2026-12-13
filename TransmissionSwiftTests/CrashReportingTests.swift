@@ -79,50 +79,6 @@ struct CrashReportingTests {
         #expect(context.values.allSatisfy { $0 is Int || $0 is Double || $0 is Bool })
     }
 
-    /// App hangs arrive with whichever frame the watchdog sampled, so the same
-    /// slow path used to become a new issue per sample. They group by the
-    /// innermost app frame, while ordinary errors keep Sentry's default grouping.
-    @Test func appHangsGroupByInnermostAppFrame() {
-        let hang = Event()
-        let hangException = Exception(value: "App hanging for at least 5000 ms.", type: "App Hanging")
-        hangException.mechanism = Mechanism(type: "AppHang")
-        hangException.stacktrace = SentryStacktrace(
-            frames: [
-                frame("mach_msg2_trap", inApp: false), frame("SidebarView.body.getter", inApp: true),
-                frame("closure in SidebarView.trackerHosts.getter", inApp: true),
-            ],
-            registers: [:])
-        hang.exceptions = [hangException]
-
-        #expect(
-            CrashReporting.groupAppHangs(hang)?.fingerprint
-                == ["app-hang", "SidebarView.trackerHosts.getter"])
-
-        let crash = Event()
-        let crashException = Exception(value: "boom", type: "SwiftError")
-        crashException.mechanism = Mechanism(type: "NSError")
-        crash.exceptions = [crashException]
-
-        #expect(CrashReporting.groupAppHangs(crash)?.fingerprint == nil)
-    }
-
-    /// A hang sampled outside the app entirely has no frame to name, so every
-    /// such hang has to share one bucket instead of splitting per sample.
-    @Test func hangFrameNameFallsBackForUnknownFrames() {
-        #expect(CrashReporting.hangFrameName(nil) == "unknown")
-        #expect(
-            CrashReporting.hangFrameName("TorrentListModel.rebuildVisibleTorrents")
-                == "TorrentListModel.rebuildVisibleTorrents")
-        #expect(CrashReporting.hangFrameName("closure in TorrentStore.startStream") == "TorrentStore.startStream")
-    }
-
-    private func frame(_ function: String, inApp: Bool) -> Frame {
-        let frame = Frame()
-        frame.function = function
-        frame.inApp = NSNumber(value: inApp)
-        return frame
-    }
-
     private func restore(_ defaults: UserDefaults, key: String, value: Any?) {
         if let value {
             defaults.set(value, forKey: key)
