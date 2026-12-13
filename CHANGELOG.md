@@ -2,6 +2,19 @@
 
 Special shoutout to my new sponsors! Thank you very much. [Feel free to join them ;)](https://transmissionswift.jvacek.eu/donate/)
 
+## 0.9.1
+
+13th December 2026
+
+- Rewrite strings to support translations
+  - Simplified Chinese translation (Thanks @ntbowen)
+- Install with Homebrew: `brew install --cask jvacek/tap/transmission-swift`
+- The sidebar and inspector toolbar toggles follow the app language
+- The torrent list no longer rebuilds every visible cell once a minute to age the relative dates
+- Crash and Hang report improvements
+  - App hangs are grouped by where they happen, instead of all landing in one report
+  - The CPU figure attached to reports counts the app's running threads, so it no longer reads 0%
+
 ## 0.9.0
 
 29th November 2026
