@@ -222,14 +222,17 @@ struct TorrentTableRepresentable: NSViewRepresentable {
         }
 
         /// The date cells read "2 min. ago" from the row, so they age with no data
-        /// change to trigger a repaint. Repaint the visible rows once a minute, as
-        /// the inspector's `TimelineView` does; the loop ends with the coordinator.
+        /// change to trigger a repaint. Re-render the visible cells once a minute,
+        /// as the inspector's `TimelineView` does; the loop ends with the
+        /// coordinator. In place, not `reloadData`: rebuilding every visible
+        /// cell of every column showed up in the app-hang stacks, and only the
+        /// cells whose text changed need a render.
         func startDateRefresh() {
             Task { [weak self] in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(60))
                     guard let self, let tableView = self.tableView else { return }
-                    self.reloadVisibleRows(in: tableView)
+                    self.refreshVisibleCells(in: tableView)
                 }
             }
         }
