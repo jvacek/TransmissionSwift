@@ -182,7 +182,7 @@ jobs:
             $BUILD_EXTRA_FLAGS \
             build | xcbeautify --renderer github-actions
 
-      - name: Upload dSYMs to Sentry
+      - name: Require a Sentry token
         # Mandatory: a release whose dSYMs never reach Sentry ships
         # unsymbolicated crash reports, so a missing token fails the run here,
         # before the GitHub release is created below. Upload before signing so
@@ -191,22 +191,30 @@ jobs:
         # settings, so no DSN is needed here.
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: flamerelay
-          SENTRY_PROJECT: transmissionswift
-          SENTRY_URL: https://us.sentry.io
         run: |
-          set -euo pipefail
-
           if [ -z "${SENTRY_AUTH_TOKEN:-}" ]; then
             echo "::error::SENTRY_AUTH_TOKEN is not set; refusing to publish a release without dSYMs."
             exit 1
           fi
 
-          brew install getsentry/tools/sentry-cli
-          dSYM="build/DerivedData/Build/Products/Release/TransmissionSwift.app.dSYM"
-          sentry-cli releases new "$RELEASE_BUILD_VERSION"
-          sentry-cli debug-files upload "$dSYM"
-          sentry-cli releases finalize "$RELEASE_BUILD_VERSION"
+      - name: Create Sentry release
+        uses: getsentry/action-release@v3
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: flamerelay
+          SENTRY_PROJECT: transmissionswift
+          SENTRY_URL: https://us.sentry.io
+        with:
+          # Must match CrashReporting.releaseName ("<version>+<build>"), or
+          # events never attach to this release.
+          release: ${{ env.SHORT_VERSION }}+${{ env.RELEASE_BUILD_VERSION }}
+          dist: ${{ env.RELEASE_BUILD_VERSION }}
+          debug_files: build/DerivedData/Build/Products/Release/TransmissionSwift.app.dSYM
+          # Commits come from Sentry's GitHub integration, against the history
+          # fetched with fetch-depth: 0. The first linked release has no previous
+          # release commit to diff against, so don't fail on it.
+          set_commits: auto
+          ignore_missing: true
 
       - name: Sign, thin and zip bundles
         run: |
