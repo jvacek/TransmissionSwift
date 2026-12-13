@@ -57,6 +57,18 @@ struct CrashReportingTests {
         #expect(metrics.loadAverage1m >= 0)
     }
 
+    /// CPU time must include threads that are still running. The mach basic
+    /// info counted finished threads only, so a hung main thread read as 0%.
+    @Test func cpuSecondsCountLiveThreads() throws {
+        let before = try #require(ProcessMetrics.sample())
+        let deadline = Date().addingTimeInterval(0.3)
+        var spin = 0
+        while Date() < deadline { spin &+= 1 }
+        let after = try #require(ProcessMetrics.sample())
+        #expect(spin > 0)
+        #expect(after.cpuSeconds - before.cpuSeconds >= 0.1)
+    }
+
     /// The event context is a flat dictionary of scalars, and every key is one
     /// the hang triage relies on. A string or nested value here would be a PII
     /// leak vector, so keep the shape pinned.

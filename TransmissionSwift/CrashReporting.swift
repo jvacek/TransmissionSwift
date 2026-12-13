@@ -243,14 +243,10 @@ nonisolated struct ProcessMetrics {
     var loadAverage1m: Double
 
     static func sample() -> ProcessMetrics? {
-        var task = mach_task_basic_info()
-        var taskCount = mach_msg_type_number_t(
-            MemoryLayout<mach_task_basic_info>.size / MemoryLayout<natural_t>.size)
-        let taskResult = withUnsafeMutablePointer(to: &task) { pointer in
-            pointer.withMemoryRebound(to: integer_t.self, capacity: Int(taskCount)) {
-                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &taskCount)
-            }
-        }
+        // getrusage, not MACH_TASK_BASIC_INFO: the mach times cover terminated
+        // threads only, so a busy main thread read as 0% CPU.
+        var usage = rusage()
+        let usageResult = getrusage(RUSAGE_SELF, &usage)
 
         var stats = vm_statistics64()
         var statsCount = mach_msg_type_number_t(
@@ -261,7 +257,7 @@ nonisolated struct ProcessMetrics {
             }
         }
 
-        guard taskResult == KERN_SUCCESS, hostResult == KERN_SUCCESS else { return nil }
+        guard usageResult == 0, hostResult == KERN_SUCCESS else { return nil }
 
         let pageSize = Double(sysconf(_SC_PAGESIZE))
         let compressed = Double(stats.compressor_page_count) * pageSize
@@ -272,8 +268,8 @@ nonisolated struct ProcessMetrics {
         let loadCount = getloadavg(&loadAverage, 3)
 
         return ProcessMetrics(
-            cpuSeconds: Double(task.user_time.seconds) + Double(task.user_time.microseconds) / 1e6
-                + Double(task.system_time.seconds) + Double(task.system_time.microseconds) / 1e6,
+            cpuSeconds: Double(usage.ru_utime.tv_sec) + Double(usage.ru_utime.tv_usec) / 1e6
+                + Double(usage.ru_stime.tv_sec) + Double(usage.ru_stime.tv_usec) / 1e6,
             memoryUsedPercent: physical > 0 ? min(100, used / physical * 100) : 0,
             compressedBytes: compressed,
             loadAverage1m: loadCount > 0 ? loadAverage[0] : 0)
