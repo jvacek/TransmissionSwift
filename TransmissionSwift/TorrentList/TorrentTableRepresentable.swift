@@ -186,9 +186,18 @@ struct TorrentTableRepresentable: NSViewRepresentable {
         private var lastAppliedSortState: SortState?
         private var isNormalizingSortDescriptors = false
         private var isRestoringSelection = false
+        private var visibleRefreshTask: Task<Void, Never>?
+        /// How long the window must stay visible before its dates catch up, so
+        /// flicking past it in Mission Control or ⌘-Tab costs nothing.
+        var visibleRefreshDelay: Duration = .seconds(2)
 
         init(selection: Binding<Set<Torrent.ID>>) {
             selectionBinding = selection
+            super.init()
+            // Any window: the table has none yet when the coordinator is made.
+            NotificationCenter.default.addObserver(
+                self, selector: #selector(windowOcclusionChanged(_:)),
+                name: NSWindow.didChangeOcclusionStateNotification, object: nil)
         }
 
         func updateSelectionBinding(_ binding: Binding<Set<Torrent.ID>>) {
@@ -226,14 +235,33 @@ struct TorrentTableRepresentable: NSViewRepresentable {
         /// as the inspector's `TimelineView` does; the loop ends with the
         /// coordinator. In place, not `reloadData`: rebuilding every visible
         /// cell of every column showed up in the app-hang stacks, and only the
-        /// cells whose text changed need a render.
+        /// cells whose text changed need a render. Skipped while the window is
+        /// hidden; `windowOcclusionChanged` catches up when it returns.
         func startDateRefresh() {
             Task { [weak self] in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(60))
-                    guard let self, let tableView = self.tableView else { return }
-                    self.refreshVisibleCells(in: tableView)
+                    guard let self, self.tableView != nil else { return }
+                    self.refreshDatesIfVisible()
                 }
+            }
+        }
+
+        func refreshDatesIfVisible() {
+            guard let tableView, tableView.window?.occlusionState.contains(.visible) == true
+            else { return }
+            refreshVisibleCells(in: tableView)
+        }
+
+        @objc private func windowOcclusionChanged(_ notification: Notification) {
+            guard let window = tableView?.window, notification.object as? NSWindow === window
+            else { return }
+            visibleRefreshTask?.cancel()
+            guard window.occlusionState.contains(.visible) else { return }
+            visibleRefreshTask = Task { [weak self, visibleRefreshDelay] in
+                try? await Task.sleep(for: visibleRefreshDelay)
+                guard !Task.isCancelled else { return }
+                self?.refreshDatesIfVisible()
             }
         }
 

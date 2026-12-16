@@ -125,4 +125,67 @@ struct TorrentTableCoordinatorTests {
         #expect(text.hasPrefix("magnet:?xt=urn:btih:hash-7"))
         #expect(coordinator.tableView(tableView, pasteboardWriterForRow: 9) == nil)
     }
+
+    /// `refreshVisibleCells` starts by asking for the visible rows, so counting
+    /// that call counts refreshes.
+    private final class CountingTableView: NSTableView {
+        var refreshes = 0
+        override func rows(in rect: NSRect) -> NSRange {
+            refreshes += 1
+            return super.rows(in: rect)
+        }
+    }
+
+    private final class OcclusionWindow: NSWindow {
+        var isShown = false
+        override var occlusionState: NSWindow.OcclusionState { isShown ? .visible : [] }
+        func setShown(_ shown: Bool) {
+            isShown = shown
+            NotificationCenter.default.post(
+                name: NSWindow.didChangeOcclusionStateNotification, object: self)
+        }
+    }
+
+    private func makeWindowedTable() -> (
+        OcclusionWindow, CountingTableView, TorrentTableRepresentable.Coordinator
+    ) {
+        let coordinator = TorrentTableRepresentable.Coordinator(
+            selection: .constant(Set<Torrent.ID>()))
+        coordinator.visibleRefreshDelay = .milliseconds(100)
+        let tableView = CountingTableView()
+        coordinator.tableView = tableView
+        let window = OcclusionWindow(
+            contentRect: .zero, styleMask: [], backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
+        window.contentView = tableView
+        tableView.refreshes = 0
+        return (window, tableView, coordinator)
+    }
+
+    @Test func dateRefresh_skipsAHiddenWindow() {
+        let (window, tableView, coordinator) = makeWindowedTable()
+        coordinator.refreshDatesIfVisible()
+        #expect(tableView.refreshes == 0)
+        window.isShown = true
+        coordinator.refreshDatesIfVisible()
+        #expect(tableView.refreshes == 1)
+    }
+
+    @Test func dateRefresh_catchesUpOnceTheWindowStaysVisible() async throws {
+        let (window, tableView, coordinator) = makeWindowedTable()
+        window.setShown(true)
+        #expect(tableView.refreshes == 0)
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(tableView.refreshes == 1)
+        withExtendedLifetime(coordinator) {}
+    }
+
+    @Test func dateRefresh_ignoresABriefAppearance() async throws {
+        let (window, tableView, coordinator) = makeWindowedTable()
+        window.setShown(true)
+        window.setShown(false)
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(tableView.refreshes == 0)
+        withExtendedLifetime(coordinator) {}
+    }
 }
