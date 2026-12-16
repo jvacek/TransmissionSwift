@@ -92,27 +92,33 @@ enum CrashReporting {
         guard let dsn else { return }
         SentrySDK.start { options in
             options.dsn = dsn
-            options.sendDefaultPii = false
-            options.enableAutoSessionTracking = false
-            // Sentry 9.x defaults both of these ON. Failed-request capture turns
-            // any HTTP 5xx (favicon/tracker fetches) into an error event, and
-            // network breadcrumbs attach request URLs — both would leak tracker
-            // hosts and the daemon address, which `privacySummary` promises we
-            // never send. Keep reports to actual crashes only.
-            options.enableCaptureFailedRequests = false
-            options.enableNetworkTracking = false
-            // Only report stalls a user would notice. The 2s default fires on
-            // ordinary main-thread work and buries real errors in the stream.
-            options.appHangTimeoutInterval = 5
-            // No client-side fingerprint for hangs: release builds are stripped,
-            // so frame names only exist after Sentry symbolicates the dSYM, and a
-            // key built here put every hang into one issue. Group them server-side.
-            // AppKit rethrows an exception raised in layout as a C++ exception,
-            // so without this the report has no NSException name or reason.
-            options.enableUncaughtNSExceptionReporting = true
-            options.environment = environment
-            if let release = releaseName { options.releaseName = release }
+            configure(options)
         }
+    }
+
+    nonisolated static func configure(_ options: Options) {
+        options.sendDefaultPii = false
+        options.enableAutoSessionTracking = false
+        // Sentry 9.x defaults all three of these ON. Failed-request capture
+        // turns any HTTP 5xx (favicon/tracker fetches) into an error event, and
+        // network breadcrumbs attach request URLs — both would leak tracker
+        // hosts and the daemon address, which `privacySummary` promises we
+        // never send. `enableNetworkTracking` only covers tracing; breadcrumbs
+        // have their own switch. Keep reports to actual crashes only.
+        options.enableCaptureFailedRequests = false
+        options.enableNetworkTracking = false
+        options.enableNetworkBreadcrumbs = false
+        // Only report stalls a user would notice. The 2s default fires on
+        // ordinary main-thread work and buries real errors in the stream.
+        options.appHangTimeoutInterval = 5
+        // No client-side fingerprint for hangs: release builds are stripped,
+        // so frame names only exist after Sentry symbolicates the dSYM, and a
+        // key built here put every hang into one issue. Group them server-side.
+        // AppKit rethrows an exception raised in layout as a C++ exception,
+        // so without this the report has no NSException name or reason.
+        options.enableUncaughtNSExceptionReporting = true
+        options.environment = environment
+        if let release = releaseName { options.releaseName = release }
     }
 
     /// A debug build reports into its own Sentry environment, so a developer's

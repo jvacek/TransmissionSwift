@@ -91,6 +91,17 @@ struct CrashReportingTests {
         #expect(context.values.allSatisfy { $0 is Int || $0 is Double || $0 is Bool })
     }
 
+    /// Request URLs carry the daemon address and tracker hosts, which the
+    /// privacy statement says are never sent. The SDK defaults these on.
+    @Test func optionsNeverCaptureRequestURLs() {
+        let options = Options()
+        CrashReporting.configure(options)
+        #expect(!options.enableNetworkBreadcrumbs)
+        #expect(!options.enableNetworkTracking)
+        #expect(!options.enableCaptureFailedRequests)
+        #expect(!options.sendDefaultPii)
+    }
+
     private func restore(_ defaults: UserDefaults, key: String, value: Any?) {
         if let value {
             defaults.set(value, forKey: key)
