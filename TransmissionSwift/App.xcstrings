@@ -260,13 +260,13 @@
         "en-GB": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals. They never include torrent names, tracker hosts, or server addresses."
+            "value": "Reports include a backtrace, the app version, and load counters such as torrent count, CPU and memory use, and poll intervals, and window and display sizes. They never include torrent names, tracker hosts, or server addresses."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "报告包含回溯、应用版本和负载计数（如种子数量、CPU 与内存使用、轮询间隔），绝不包含种子名称、Tracker 主机或服务器地址。"
+            "value": "报告包含回溯、应用版本和负载计数（如种子数量、CPU 与内存使用、轮询间隔）以及窗口和显示器尺寸，绝不包含种子名称、Tracker 主机或服务器地址。"
           }
         }
       }

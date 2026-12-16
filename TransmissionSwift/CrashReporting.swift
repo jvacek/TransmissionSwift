@@ -25,7 +25,8 @@ private nonisolated let logger = Logger(
 /// Deliberately narrow: no PII and no auto session tracking, so a report can
 /// never carry a daemon host, torrent name, or credentials. It does carry load
 /// counters (see `trackRuntimeLoad`) — numbers only, enough to tell a slow app
-/// from a loaded machine.
+/// from a loaded machine — and the main window's layout (see
+/// `WindowLayoutRecorder`).
 enum CrashReporting {
     /// `UserDefaults` key behind the General-pane opt-in toggle.
     nonisolated static let preferenceKey = "sendCrashReports"
@@ -213,6 +214,103 @@ enum CrashReporting {
     nonisolated private static func storedInterval(_ key: String, fallback: Double) -> Double {
         let value = UserDefaults.standard.double(forKey: key)
         return value > 0 ? value : fallback
+    }
+}
+
+/// Records the main window's layout for TRANSMISSIONSWIFT-4A: AppKit throws
+/// "needs another Update Constraints in Window pass" within a second or two of
+/// launch, with no app frame in the stack. The launch state goes into a context,
+/// because the crash beats the first load sample; what moves afterwards goes into
+/// breadcrumbs, so a report shows which width kept changing.
+@MainActor
+final class WindowLayoutRecorder: NSObject {
+    nonisolated static let contextKey = "window.layout"
+    static let shared = WindowLayoutRecorder()
+
+    private var windowID = ""
+    private var lastLayout: [String: String] = [:]
+
+    /// `savedFrame` is the autosaved frame as found, before any repair.
+    func start(windowID: String, savedFrame: String?, repairedFrame: String?) {
+        guard self.windowID.isEmpty, CrashReporting.isConfigured else { return }
+        self.windowID = windowID
+        let context = Self.launchContext(
+            savedFrame: savedFrame, repairedFrame: repairedFrame,
+            screens: NSScreen.screens.map(\.visibleFrame), defaults: .standard)
+        if SentrySDK.isEnabled {
+            SentrySDK.configureScope { $0.setContext(value: context, key: Self.contextKey) }
+        }
+        for name in [
+            NSWindow.didResizeNotification, NSWindow.didChangeScreenNotification,
+            NSWindow.didBecomeKeyNotification, NSWindow.didEndLiveResizeNotification,
+        ] {
+            NotificationCenter.default.addObserver(
+                self, selector: #selector(windowChanged(_:)), name: name, object: nil)
+        }
+    }
+
+    nonisolated static func launchContext(
+        savedFrame: String?, repairedFrame: String?, screens: [CGRect], defaults: UserDefaults
+    ) -> [String: Any] {
+        [
+            "saved_frame": savedFrame ?? "none",
+            "repaired_frame": repairedFrame ?? "none",
+            "displays": screens.map(describe).joined(separator: "; "),
+            "sidebar_visible": defaults.object(forKey: PreferenceKeys.sidebarVisible) as? Bool
+                ?? true,
+            "inspector_visible": defaults.object(forKey: PreferenceKeys.inspectorVisible) as? Bool
+                ?? true,
+            "inspector_width": defaults.double(forKey: PreferenceKeys.inspectorWidth),
+        ]
+    }
+
+    nonisolated static func describe(_ rect: CGRect) -> String {
+        String(format: "%g %g %g %g", rect.minX, rect.minY, rect.width, rect.height)
+    }
+
+    @objc private func windowChanged(_ notification: Notification) {
+        // A live resize reports every step; its end is enough.
+        guard SentrySDK.isEnabled, let window = notification.object as? NSWindow,
+            window.frameAutosaveName == windowID, !window.inLiveResize
+        else { return }
+        let layout = Self.layout(of: window)
+        guard layout != lastLayout else { return }
+        lastLayout = layout
+        let crumb = Breadcrumb(level: .info, category: Self.contextKey)
+        for (key, value) in layout { crumb.setData(value: value, key: key) }
+        SentrySDK.addBreadcrumb(crumb)
+    }
+
+    /// Reads current values only: asking for a fitting size here would run the
+    /// layout pass this is meant to observe.
+    static func layout(of window: NSWindow) -> [String: String] {
+        var layout = [
+            "frame": describe(window.frame),
+            "min_size": describe(CGRect(origin: .zero, size: window.contentMinSize)),
+            "screen": window.screen.map { describe($0.visibleFrame) } ?? "none",
+            "toolbar_mode": window.toolbar.map { String($0.displayMode.rawValue) } ?? "none",
+        ]
+        // The inspector's split holds the sidebar's, so list them outermost first.
+        let splits = window.contentView.map(splitViews) ?? []
+        if !splits.isEmpty {
+            layout["columns"] = splits.map { split in
+                split.arrangedSubviews
+                    .map { split.isSubviewCollapsed($0) ? "-" : String(format: "%g", $0.frame.width) }
+                    .joined(separator: " ")
+            }.joined(separator: " | ")
+        }
+        return layout
+    }
+
+    private static func splitViews(in view: NSView) -> [NSSplitView] {
+        var found: [NSSplitView] = []
+        var queue = [view]
+        while !queue.isEmpty {
+            let next = queue.removeFirst()
+            if let split = next as? NSSplitView { found.append(split) }
+            queue.append(contentsOf: next.subviews)
+        }
+        return found
     }
 }
 

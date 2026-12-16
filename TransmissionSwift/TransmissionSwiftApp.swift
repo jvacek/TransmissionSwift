@@ -52,7 +52,9 @@ struct TransmissionSwiftApp: App {
         // A frame saved on a display that is gone, or before a resolution
         // change, comes back on every launch; macOS 27 can throw while placing
         // one that no longer fits, killing the app during its first layout.
-        RestoredWindowFrame.clampToDisplays(named: Self.mainWindowID)
+        let savedFrame = UserDefaults.standard.string(
+            forKey: RestoredWindowFrame.key(for: Self.mainWindowID))
+        let repairedFrame = RestoredWindowFrame.clampToDisplays(named: Self.mainWindowID)
 
         let args = CommandLine.arguments
 
@@ -82,6 +84,9 @@ struct TransmissionSwiftApp: App {
             UserDefaults.standard.set(false, forKey: PreferenceKeys.sidebarVisible)
         }
         #endif
+
+        WindowLayoutRecorder.shared.start(
+            windowID: Self.mainWindowID, savedFrame: savedFrame, repairedFrame: repairedFrame)
 
         let snapshotPath = Self.parseSnapshotPath(from: args)
         self.snapshotPath = snapshotPath

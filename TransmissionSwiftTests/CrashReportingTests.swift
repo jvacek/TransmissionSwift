@@ -2,9 +2,11 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import AppKit
 import Foundation
 import Sentry
 import Testing
+import TransmissionCore
 
 @testable import TransmissionSwift
 
@@ -101,6 +103,42 @@ struct CrashReportingTests {
         #expect(!options.enableNetworkTracking)
         #expect(!options.enableCaptureFailedRequests)
         #expect(!options.sendDefaultPii)
+    }
+
+    @Test func launchLayoutContextReportsFramesAndColumns() throws {
+        let name = "CrashReportingTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        defaults.set(false, forKey: PreferenceKeys.inspectorVisible)
+        defaults.set(322.0, forKey: PreferenceKeys.inspectorWidth)
+
+        let context = WindowLayoutRecorder.launchContext(
+            savedFrame: "306 148 904 652 0 0 1512 949", repairedFrame: nil,
+            screens: [CGRect(x: 0, y: 0, width: 1512, height: 949)], defaults: defaults)
+
+        #expect(context["saved_frame"] as? String == "306 148 904 652 0 0 1512 949")
+        #expect(context["repaired_frame"] as? String == "none")
+        #expect(context["displays"] as? String == "0 0 1512 949")
+        #expect(context["sidebar_visible"] as? Bool == true)
+        #expect(context["inspector_visible"] as? Bool == false)
+        #expect(context["inspector_width"] as? Double == 322)
+    }
+
+    @Test @MainActor func windowLayoutListsColumnWidths() throws {
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 600, height: 300), styleMask: [],
+            backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
+        let split = NSSplitView(frame: NSRect(x: 0, y: 0, width: 600, height: 300))
+        split.isVertical = true
+        split.addArrangedSubview(NSView(frame: NSRect(x: 0, y: 0, width: 200, height: 300)))
+        split.addArrangedSubview(NSView(frame: NSRect(x: 0, y: 0, width: 390, height: 300)))
+        window.contentView?.addSubview(split)
+
+        let layout = WindowLayoutRecorder.layout(of: window)
+        #expect(layout["frame"]?.hasSuffix("600 300") == true)
+        let columns = try #require(layout["columns"])
+        #expect(columns.split(separator: " ").count == 2)
     }
 
     private func restore(_ defaults: UserDefaults, key: String, value: Any?) {
