@@ -86,6 +86,12 @@ enum CrashReporting {
     nonisolated static func crashForTesting() {
         SentrySDK.crash()
     }
+
+    /// Blocks the main thread past the app-hang threshold.
+    @MainActor
+    static func hangForTesting() {
+        Thread.sleep(forTimeInterval: 8)
+    }
     #endif
 
     nonisolated private static func start() {
@@ -196,6 +202,7 @@ enum CrashReporting {
                     windowVisible: NSApplication.shared.occlusionState.contains(.visible))
                 SentrySDK.configureScope { scope in
                     scope.setContext(value: load.context, key: loadContextKey)
+                    for (key, value) in load.tags { scope.setTag(value: value, key: key) }
                 }
             }
         }
@@ -234,6 +241,12 @@ nonisolated struct RuntimeLoad {
             "app_active": isActive,
             "window_visible": windowVisible,
         ]
+    }
+
+    /// Sentry can't search context values, so the two that separate a hang the
+    /// user saw from one in the background are tags as well.
+    var tags: [String: String] {
+        ["app_active": String(isActive), "window_visible": String(windowVisible)]
     }
 }
 

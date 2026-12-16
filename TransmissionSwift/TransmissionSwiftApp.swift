@@ -61,12 +61,16 @@ struct TransmissionSwiftApp: App {
         CrashReporting.apply()
 
         // Debug-only crash-reporting verification (see CrashReporting): the
-        // first flag crashes after startup, the second only boots the SDK so a
-        // previously captured crash uploads. Neither persists anything.
+        // first flag crashes after startup, the second hangs once the load
+        // sampler has run, the third only boots the SDK so a previously
+        // captured crash uploads. None persists anything.
         #if DEBUG
         if args.contains("--crash-test") {
             CrashReporting.startForTesting()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { CrashReporting.crashForTesting() }
+        } else if args.contains("--hang-test") {
+            CrashReporting.startForTesting()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 12) { CrashReporting.hangForTesting() }
         } else if args.contains("--crash-test-send") {
             CrashReporting.startForTesting()
         }
@@ -89,7 +93,8 @@ struct TransmissionSwiftApp: App {
         // Snapshot replay, ephemeral test profiles and the crash-test hooks are
         // non-interactive: never interrupt them with the first-run consent splash.
         self.disableOnboarding =
-            ephemeral || args.contains("--crash-test") || args.contains("--crash-test-send")
+            ephemeral || args.contains("--crash-test") || args.contains("--hang-test")
+            || args.contains("--crash-test-send")
         let profileURL: URL
         if ephemeral {
             profileURL = FileManager.default.temporaryDirectory

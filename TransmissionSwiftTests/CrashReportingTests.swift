@@ -89,6 +89,7 @@ struct CrashReportingTests {
         #expect(context["app_active"] as? Bool == true)
         #expect(context["window_visible"] as? Bool == false)
         #expect(context.values.allSatisfy { $0 is Int || $0 is Double || $0 is Bool })
+        #expect(load.tags == ["app_active": "true", "window_visible": "false"])
     }
 
     /// Request URLs carry the daemon address and tracker hosts, which the
