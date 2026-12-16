@@ -123,13 +123,22 @@ struct AddTorrentFilesSection: View {
         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
 
+    /// When another `.torrent` is picked, SwiftUI renders the old rows against
+    /// the new files once before `onChange` rebuilds the tree, so a node's
+    /// indices can be past the end. Such a row draws nothing for that pass.
     @ViewBuilder
     private func fileNodeRow(_ node: AddTorrentFileNode, depth: Int) -> some View {
+        if node.fileIndices.allSatisfy(addFiles.indices.contains) {
+            currentFileNodeRow(node, depth: depth)
+        }
+    }
+
+    private func currentFileNodeRow(_ node: AddTorrentFileNode, depth: Int) -> some View {
         Group {
             switch node.kind {
             case .file(let index):
                 AddTorrentFileRow(
-                    file: $addFiles[index],
+                    file: fileBinding(at: index),
                     name: node.name,
                     isSelected: selectedNodeIDs.contains(node.id))
             case .folder:
@@ -151,6 +160,18 @@ struct AddTorrentFilesSection: View {
             }
         }
         .padding(.leading, CGFloat(depth) * 16)
+    }
+
+    /// Unlike `$addFiles[index]`, safe to read after the list has shrunk: a row
+    /// on its way out can still evaluate its binding.
+    private func fileBinding(at index: Int) -> Binding<TorrentAddFile> {
+        let current = addFiles[index]
+        return Binding {
+            addFiles.indices.contains(index) ? addFiles[index] : current
+        } set: { file in
+            guard addFiles.indices.contains(index) else { return }
+            addFiles[index] = file
+        }
     }
 
     /// Flattens the tree to the rows currently visible. We keep this instead of
