@@ -147,7 +147,10 @@ tick:
 pane: the incremental interval is clamped to 1...45 seconds (inside the daemon's
 window, with jitter headroom) and to the full interval. Polling pauses when the
 app is inactive or the window closes, and a new stream starts with a full
-refresh. Editing an interval posts `PollingIntervals.changed`, which cancels the
+refresh. While no window is visible (hidden, minimised or covered, which leaves
+the scene phase alone) only the full refresh runs, so the Dock badge keeps up;
+showing a window again polls at once. A gap longer than the daemon's
+`recently-active` window always forces a full refresh. Editing an interval posts `PollingIntervals.changed`, which cancels the
 current sleep so the new value applies immediately.
 
 The inspector rides the same tick: `InspectorModel.poll()` fetches the selected
@@ -232,3 +235,4 @@ tested without the shared defaults.
 | 2026-11-27 | The main window's autosaved frame is repaired against the current displays in `App.init`, before the window exists: macOS 27 can throw while placing a restored frame from a display that is gone, which crashed the app at launch | Active |
 | 2026-11-28 | Packages hold no user-facing copy: they throw typed errors and expose typed states, and the app target writes every message, using retroactive `LocalizedError` conformances so `localizedDescription` stays the one way to show an error. Keeps translation in one catalogue and lets copy change without touching Core | Active |
 | 2026-11-29 | Copy uses semantic, manually managed keys in one String Catalog per app area (`Sheets`, `Inspector`, `Preferences`, …), read through Xcode's generated symbols (`Text(.Sheets.addTorrentTitle)`), not keys extracted from English literals. One key per meaning, so the same English in two places can translate differently, and copy edits don't orphan translations. App Intents metadata must stay a constant literal, so it uses `LocalizedStringResource("key", defaultValue:, table: "Intents")`; `Localizable` keeps only the parameter summary App Intents extracts itself | Active |
+| 2026-12-16 | Polling drops to the full-list interval while no window is visible: the per-second set kept re-rendering hidden views and showed up in background app hangs | Active |

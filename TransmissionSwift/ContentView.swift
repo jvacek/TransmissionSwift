@@ -74,6 +74,17 @@ struct ContentView: View {
         .onChange(of: torrentStore.connection) { _, new in
             connection.connectionStateChanged(new)
         }
+        // A hidden or covered window keeps its scene phase, so it needs its own
+        // signal: nobody sees the per-second changes, only the Dock badge.
+        .task {
+            let changes = NotificationCenter.default.notifications(
+                named: NSApplication.didChangeOcclusionStateNotification
+            ).map { _ in }
+            await torrentStore.setReducedPolling(!NSApp.occlusionState.contains(.visible))
+            for await _ in changes {
+                await torrentStore.setReducedPolling(!NSApp.occlusionState.contains(.visible))
+            }
+        }
         .onDisappear { torrentStore.pausePolling() }
         .onAppear {
             if hasAppeared { torrentStore.resumePolling() }

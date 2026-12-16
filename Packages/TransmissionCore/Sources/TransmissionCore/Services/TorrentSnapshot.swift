@@ -10,16 +10,24 @@ import Foundation
 struct TorrentSnapshot {
     private(set) var torrents: [Torrent] = []
     private(set) var lastFullPoll: Date?
+    private(set) var lastPoll: Date?
 
     /// Start over for a new connection; the next tick is a full poll.
     mutating func reset() {
         torrents = []
         lastFullPoll = nil
+        lastPoll = nil
     }
 
     mutating func applyFull(_ fresh: [Torrent], at now: Date) {
         torrents = fresh
         lastFullPoll = now
+        lastPoll = now
+    }
+
+    /// An incremental poll was answered, with or without changes.
+    mutating func recordIncrementalPoll(at now: Date) {
+        lastPoll = now
     }
 
     /// Overlay a recently-active response. Unlike a partial keyed on cached ids
@@ -41,9 +49,15 @@ struct TorrentSnapshot {
         torrents = merged
     }
 
-    /// Full list once per refresh interval, and on the first tick.
+    /// Full list once per refresh interval, on the first tick, and after a gap
+    /// longer than the daemon's `recently-active` window covers (a hidden
+    /// window, a sleeping Mac): an incremental poll would miss those changes.
     func isFullPollDue(base: TimeInterval, now: Date) -> Bool {
-        guard let lastFullPoll else { return true }
+        guard let lastFullPoll, let lastPoll else { return true }
         return now.timeIntervalSince(lastFullPoll) >= base
+            || now.timeIntervalSince(lastPoll) > Self.recentlyActiveWindow
     }
+
+    /// The daemon reports 60 seconds back; the rest is headroom for latency.
+    private static let recentlyActiveWindow: TimeInterval = 55
 }

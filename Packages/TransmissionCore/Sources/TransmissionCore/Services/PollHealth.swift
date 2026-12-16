@@ -14,3 +14,10 @@ public enum PollHealth: Sendable, Equatable {
 public protocol PollHealthReporting: Sendable {
     func pollHealth() async -> AsyncStream<PollHealth>
 }
+
+/// Optional capability: a service that can poll less often while nobody is
+/// looking at the list.
+public protocol PollPacing: Sendable {
+    /// Reduced: only the full-list cadence. Switching back polls at once.
+    func setReducedPolling(_ reduced: Bool) async
+}

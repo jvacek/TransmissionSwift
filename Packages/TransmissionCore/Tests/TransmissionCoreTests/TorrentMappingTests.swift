@@ -1014,6 +1014,27 @@ struct RPCTorrentServiceTests {
         #expect(Date().timeIntervalSince(posted) < 1.5)
     }
 
+    @Test("reduced polling drops the incremental ticks and catches up at once")
+    func reducedPolling() async throws {
+        let stub = StubClient()
+        let service = RPCTorrentService(
+            client: stub, pollingInterval: { 60 }, incrementalPollingInterval: { 1 })
+        await service.setReducedPolling(true)
+
+        let stream = await service.torrentsStream()
+        var iterator = stream.makeAsyncIterator()
+        _ = try await iterator.next()
+        try await Task.sleep(for: .milliseconds(1500))
+        #expect(await stub.callCount == 1)
+
+        await stub.setStubTorrents(full: [], incremental: [makeWire(id: 2, status: 4)])
+        let restored = Date()
+        await service.setReducedPolling(false)
+        let next = try #require(try await iterator.next())
+        #expect(next.map(\.id) == [2])
+        #expect(Date().timeIntervalSince(restored) < 0.9)
+    }
+
     @Test("health reports a failed poll and recovery")
     func healthReportsFailures() async throws {
         let stub = StubClient()

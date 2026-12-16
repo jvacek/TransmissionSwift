@@ -91,6 +91,9 @@ public final class TorrentStore {
     /// Bumped whenever a stream is replaced, so a cancelled task that is still
     /// finishing a tick cannot write into the new session's state.
     private var streamGeneration = 0
+    /// Kept here as well as in the service, so a server switched to while the
+    /// window is hidden starts at the same pace.
+    private var isPollingReduced = false
 
     public init(
         service: any TorrentReading,
@@ -129,6 +132,13 @@ public final class TorrentStore {
     public func resumePolling() {
         guard connection == .connecting || connection.isConnected else { return }
         startStream()
+    }
+
+    /// Poll at the full-list interval only, for while the window is hidden.
+    /// Unlike `pausePolling` the Dock badge keeps up. Leaving it refreshes at once.
+    public func setReducedPolling(_ reduced: Bool) async {
+        isPollingReduced = reduced
+        await (service as? any PollPacing)?.setReducedPolling(reduced)
     }
 
     /// Swap the backing service and restart the poll stream. Used when the
@@ -217,6 +227,7 @@ public final class TorrentStore {
                     }
                 }
             }
+            await (capturedService as? any PollPacing)?.setReducedPolling(self.isPollingReduced)
             let stream = await capturedService.torrentsStream()
             guard !Task.isCancelled else { return }
             // freeSpace() also warms the session cache in RPCTorrentService;

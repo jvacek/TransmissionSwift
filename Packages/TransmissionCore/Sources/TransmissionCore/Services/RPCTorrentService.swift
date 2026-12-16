@@ -8,7 +8,7 @@ import TransmissionRPC
 
 private let logger = Logger(subsystem: "net.jvacek.TransmissionSwift", category: "core")
 
-public actor RPCTorrentService: TorrentService, PollHealthReporting {
+public actor RPCTorrentService: TorrentService, PollHealthReporting, PollPacing {
     private let client: any TransmissionClient
     private let pollingInterval: @Sendable () -> TimeInterval
     /// Interval for the daemon's changed set between full polls; clamped to
@@ -24,6 +24,7 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
     /// short instead of waiting out the old interval.
     private var pollSleep: Task<Void, Never>?
     private var consecutiveFailures = 0
+    private var isPollingReduced = false
     /// Last full list plus the incremental changes merged into it.
     private var snapshot = TorrentSnapshot()
     /// Bumped whenever the snapshot is written from outside the loop, so a
@@ -140,10 +141,7 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
 
         var hasConnected = false
         while !Task.isCancelled {
-            let base = pollingInterval()
-            let incremental = PollingIntervals.clampedIncremental(
-                incrementalPollingInterval(), refresh: base)
-            let fullDue = snapshot.isFullPollDue(base: base, now: Date())
+            let fullDue = snapshot.isFullPollDue(base: pollingInterval(), now: Date())
             // A post-mutation refresh writes the snapshot outside this loop; a
             // response already in flight must not land on top of it.
             let generation = snapshotGeneration
@@ -156,6 +154,7 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
                 // response must not re-seed the snapshot the new one reset.
                 guard !Task.isCancelled else { break }
                 if generation == snapshotGeneration {
+                    if !fullDue { snapshot.recordIncrementalPoll(at: Date()) }
                     let fresh = resp.torrents.map { Torrent(wire: $0) }
                     let removed = resp.removed ?? []
                     // An incremental response with nothing changed carries no
@@ -190,10 +189,10 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
                 }
                 failed = true
             }
+            // Read after the request: the pace may have changed while it ran.
+            let pause = tickInterval()
             await sleep(
-                failed
-                    ? max(incremental, retryDelayProvider(consecutiveFailures))
-                    : incremental)
+                failed ? max(pause, retryDelayProvider(consecutiveFailures)) : pause)
         }
         // The health stream is left alone: a cancelled loop exits after
         // `pollHealth()` may already have installed its successor's.
@@ -218,6 +217,18 @@ public actor RPCTorrentService: TorrentService, PollHealthReporting {
 
     private func wakePoll() {
         pollSleep?.cancel()
+    }
+
+    private func tickInterval() -> TimeInterval {
+        let base = pollingInterval()
+        guard !isPollingReduced else { return base }
+        return PollingIntervals.clampedIncremental(incrementalPollingInterval(), refresh: base)
+    }
+
+    public func setReducedPolling(_ reduced: Bool) {
+        guard reduced != isPollingReduced else { return }
+        isPollingReduced = reduced
+        if !reduced { wakePoll() }
     }
 
     /// Whether a poll response carries anything new for the UI. A full poll

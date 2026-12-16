@@ -35,6 +35,19 @@ struct TorrentSnapshotTests {
         #expect(snapshot.isFullPollDue(base: 15, now: now.addingTimeInterval(15)))
     }
 
+    @Test("a gap past the daemon's recently-active window forces a full poll")
+    func fullPollAfterGap() {
+        let now = Date()
+        var snapshot = TorrentSnapshot()
+        snapshot.applyFull([fixture(id: 1, active: true)], at: now)
+        #expect(!snapshot.isFullPollDue(base: 300, now: now.addingTimeInterval(50)))
+        #expect(snapshot.isFullPollDue(base: 300, now: now.addingTimeInterval(70)))
+
+        // An answered incremental poll restarts the gap, not the full interval.
+        snapshot.recordIncrementalPoll(at: now.addingTimeInterval(50))
+        #expect(!snapshot.isFullPollDue(base: 300, now: now.addingTimeInterval(70)))
+    }
+
     @Test("a full poll replaces the list and restarts the interval")
     func fullPollReplaces() {
         var snapshot = TorrentSnapshot()
