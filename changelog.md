@@ -2,6 +2,16 @@
 
 Special shoutout to my new sponsors! Thank you very much. [Feel free to join them ;)](https://transmissionswift.jvacek.eu/donate/)
 
+## 0.9.2
+
+16th December 2026
+
+- Privacy: crash reports no longer include server addresses or tracker URLs
+  - Versions up to 0.9.1 could send them, despite the app saying otherwise. This only affects you if you turned crash reports on
+- Fix a crash when choosing another .torrent with fewer files in the Add Torrent sheet
+- Refresh less often while the window is hidden, and catch up as soon as it's visible again
+- Crash reports include window and display sizes, to track down a crash at launch on macOS 27
+
 ## 0.9.1
 
 13th December 2026
