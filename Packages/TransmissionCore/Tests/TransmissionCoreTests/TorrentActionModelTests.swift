@@ -24,6 +24,53 @@ struct TorrentActionModelTests {
         return (actions, list, service)
     }
 
+    /// Actions over the mock with the fixtures' paused torrent made complete or
+    /// incomplete, plus that torrent's id. The fixtures leave `leftUntilDone` at 0.
+    private func makeWithPausedTorrent(
+        complete: Bool
+    ) async throws -> (TorrentActionModel, MockTorrentService, Torrent.ID) {
+        var torrents = MockFixtures.torrents()
+        let index = try #require(torrents.firstIndex { $0.isStopped })
+        torrents[index].progress = complete ? 1 : 0.34
+        torrents[index].leftUntilDone = complete ? 0 : 1_024
+        let service = MockTorrentService(initial: torrents)
+        let list = TorrentListModel()
+        list.setTorrents(torrents)
+        let actions = TorrentActionModel(list: list, inspector: InspectorModel(list: list))
+        actions.connect(mutations: service)
+        return (actions, service, torrents[index].id)
+    }
+
+    @Test("wanting a file resumes a complete stopped torrent")
+    func wantingFileResumesCompleteStoppedTorrent() async throws {
+        let (actions, service, id) = try await makeWithPausedTorrent(complete: true)
+
+        await actions.setFilesWanted(id, fileIDs: [0], wanted: true)
+
+        let updated = try await service.torrents().first { $0.id == id }
+        #expect(updated?.isStopped == false)
+    }
+
+    @Test("skipping a file leaves a complete stopped torrent stopped")
+    func skippingFileLeavesTorrentStopped() async throws {
+        let (actions, service, id) = try await makeWithPausedTorrent(complete: true)
+
+        await actions.setFilesWanted(id, fileIDs: [0], wanted: false)
+
+        let updated = try await service.torrents().first { $0.id == id }
+        #expect(updated?.isStopped == true)
+    }
+
+    @Test("wanting a file leaves a paused incomplete torrent paused")
+    func wantingFileKeepsIncompletePausedTorrentPaused() async throws {
+        let (actions, service, id) = try await makeWithPausedTorrent(complete: false)
+
+        await actions.setFilesWanted(id, fileIDs: [0], wanted: true)
+
+        let updated = try await service.torrents().first { $0.id == id }
+        #expect(updated?.isStopped == true)
+    }
+
     @Test("start resumes a paused torrent through the service")
     func start() async throws {
         let (actions, _, service) = try await make()
