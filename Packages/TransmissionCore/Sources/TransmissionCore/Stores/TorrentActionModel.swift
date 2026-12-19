@@ -102,10 +102,23 @@ public final class TorrentActionModel {
 
     public func setFilesWanted(_ id: Torrent.ID, fileIDs: [TorrentFile.ID], wanted: Bool) async {
         guard let mutations else { return }
+        // A finished torrent that stopped (done, or seed ratio reached) stays
+        // stopped when a skipped file is checked, so the file never downloads.
+        // Resume it then. A pause set mid-download is left alone. Read before
+        // the change: wanting a file makes `leftUntilDone` non-zero.
+        let resume = wanted && list.torrents.first { $0.id == id }.map(Self.resumesOnFileWanted) == true
         do {
             try await mutations.setFilesWanted(id, fileIDs: fileIDs, wanted: wanted)
+            if resume {
+                try await mutations.start([id])
+            }
             await inspector.refreshIfShowing(id)
         } catch { report(error) }
+    }
+
+    /// Stopped by the same test the Resume action uses, and already complete.
+    static func resumesOnFileWanted(_ torrent: Torrent) -> Bool {
+        torrent.isStopped && torrent.leftUntilDone == 0
     }
 
     public func setFilePriority(
