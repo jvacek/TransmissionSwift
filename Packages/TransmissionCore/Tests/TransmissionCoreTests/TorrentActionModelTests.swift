@@ -25,7 +25,7 @@ struct TorrentActionModelTests {
     }
 
     /// Actions over the mock with the fixtures' paused torrent made complete or
-    /// incomplete, plus that torrent's id. The fixtures leave `leftUntilDone` at 0.
+    /// incomplete, plus that torrent's id.
     private func makeWithPausedTorrent(
         complete: Bool
     ) async throws -> (TorrentActionModel, MockTorrentService, Torrent.ID) {

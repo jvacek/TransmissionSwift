@@ -106,14 +106,19 @@ public final class TorrentActionModel {
         // stopped when a skipped file is checked, so the file never downloads.
         // Resume it then. A pause set mid-download is left alone. Read before
         // the change: wanting a file makes `leftUntilDone` non-zero.
-        let resume = wanted && list.torrents.first { $0.id == id }.map(Self.resumesOnFileWanted) == true
+        let torrent = list.torrents.first { $0.id == id }
+        let resume = wanted && (torrent.map(Self.resumesOnFileWanted) ?? false)
         do {
             try await mutations.setFilesWanted(id, fileIDs: fileIDs, wanted: wanted)
-            if resume {
-                try await mutations.start([id])
-            }
-            await inspector.refreshIfShowing(id)
-        } catch { report(error) }
+        } catch {
+            report(error)
+            return
+        }
+        if resume {
+            do { try await mutations.start([id]) } catch { report(error) }
+        }
+        // Refresh even if the start failed: the file change already landed.
+        await inspector.refreshIfShowing(id)
     }
 
     /// Stopped by the same test the Resume action uses, and already complete.
