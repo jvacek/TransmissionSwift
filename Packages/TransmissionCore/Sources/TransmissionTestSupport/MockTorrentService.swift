@@ -23,6 +23,7 @@ public actor MockTorrentService: TorrentService, PollHealthReporting {
     private var tickTask: Task<Void, Never>?
     private var torrentsError: Error?
     private var removeError: Error?
+    private var startError: Error?
     /// Number of `inspectorData(for:)` calls, so tests can assert how often the
     /// inspector refreshes.
     public private(set) var inspectorFetchCount = 0
@@ -47,6 +48,12 @@ public actor MockTorrentService: TorrentService, PollHealthReporting {
     /// "removal failed" path.
     public func setRemoveError(_ error: Error?) {
         removeError = error
+    }
+
+    /// When set, `start(_:)` throws, letting tests exercise the "resume failed"
+    /// path.
+    public func setStartError(_ error: Error?) {
+        startError = error
     }
 
     /// Begin a 1-second loop that advances progress on downloading torrents.
@@ -130,6 +137,7 @@ public actor MockTorrentService: TorrentService, PollHealthReporting {
     }
 
     public func start(_ ids: [Torrent.ID]) async throws {
+        if let startError { throw startError }
         let set = Set(ids)
         for index in state.indices where set.contains(state[index].id) {
             guard state[index].isStopped || state[index].status == .queued else { continue }

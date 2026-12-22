@@ -71,6 +71,35 @@ struct TorrentActionModelTests {
         #expect(updated?.isStopped == true)
     }
 
+    @Test("a failed resume is reported and still refreshes the inspector's files")
+    func failedResumeStillRefreshesFiles() async throws {
+        var torrents = MockFixtures.torrents()
+        let index = try #require(torrents.firstIndex { $0.isStopped })
+        let id = torrents[index].id
+        let fileID = try #require(torrents[index].files.first?.id)
+        torrents[index].leftUntilDone = 0
+        torrents[index].files[0].wanted = false
+        let service = MockTorrentService(initial: torrents)
+        await service.setStartError(URLError(.timedOut))
+        let list = TorrentListModel()
+        list.setTorrents(torrents)
+        list.selectedTorrentIDs = [id]
+        let inspector = InspectorModel(list: list)
+        inspector.connect(reading: service)
+        await inspector.fetch(for: id)
+        try #require(inspector.detail?.files.first?.wanted == false)
+        let actions = TorrentActionModel(list: list, inspector: inspector)
+        actions.connect(mutations: service)
+        var errors: [ActionError] = []
+        actions.onError = { errors.append($0) }
+
+        await actions.setFilesWanted(id, fileIDs: [fileID], wanted: true)
+
+        #expect(errors.count == 1)
+        #expect(inspector.detail?.files.first?.wanted == true)
+        #expect(inspector.detail?.isStopped == true)
+    }
+
     @Test("start resumes a paused torrent through the service")
     func start() async throws {
         let (actions, _, service) = try await make()
