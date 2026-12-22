@@ -2,6 +2,12 @@
 
 Special shoutout to my new sponsors! Thank you very much. [Feel free to join them ;)](https://transmissionswift.jvacek.eu/donate/)
 
+## 0.9.3
+
+22nd December 2026
+
+- Checking a skipped file on a finished, stopped torrent now resumes it, so the file actually downloads (Thanks @dmikhalsky)
+
 ## 0.9.2
 
 16th December 2026
